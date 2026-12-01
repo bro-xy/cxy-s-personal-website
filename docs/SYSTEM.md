@@ -8,7 +8,7 @@
 
 | 页面 | 访客能看到什么 | 主要维护位置 |
 | --- | --- | --- |
-| 首页 `/` | 小花开场、首屏介绍、英文名和 MBTI、旅行照片、作品集入口、近期活动和生活图集 | `src/content/site.ts`、`src/components/home/` |
+| 首页 `/` | 互动花朵封面、首屏介绍、英文名和 MBTI、精选微课、作品集入口、近期活动和生活图集 | `src/content/site.ts`、`src/components/home/` |
 | 关于我 `/about` | 自我介绍、教育、实习、学生组织、荣誉和技能 | `src/content/about.ts` |
 | 作品集 `/projects` | 微课与动画获奖作品、企业项目、古诗词小程序和公众号作品 | `src/content/projects.ts` |
 | 兼职与副业 `/activities` | 按年份筛选的现场记录、活动照片和其他副业 | `src/content/activities.ts`、`src/components/activities/` |
@@ -24,9 +24,9 @@
 
 ## 开发和发布
 
-项目使用 Next.js App Router、React、TypeScript 和 Tailwind CSS。Framer Motion 用于滚动入场，首页照片和文案使用 CSS 入场动画，桌面照片支持轻微悬停变化。减少动态效果模式下直接显示内容。照片和 PDF 由 `public/` 提供。页面内容主要从 `src/content/` 读取。全站滚动网格由 `src/components/background.tsx` 加载。配色在 `src/app/globals.css`，首页、兼职和简历区的样式在 `src/app/personal.css`。
+项目使用 Next.js App Router、React、TypeScript 和 Tailwind CSS。Framer Motion 用于滚动入场，首页封面由 Three.js 按需渲染。花瓣几何、材质与灯光环境在 `src/components/home/bloom-scene.ts`，封面版式在同目录的 `cover.module.css`。系统开启减少动态效果时显示静止的花朵。WebGL 加载前或不可用时展示同一模型导出的透明封面 `public/images/demos/flower/bloom-cover.webp`。照片和 PDF 由 `public/` 提供。页面内容主要从 `src/content/` 读取。全站滚动网格由 `src/components/background.tsx` 加载。配色在 `src/app/globals.css`，首页、兼职和简历区的样式在 `src/app/personal.css`。
 
-小花开场位于 `src/components/home/flower-intro.tsx`。当前标签页首次浏览首页时出现，可跳过，也可从首页的「重播开场」再次打开。系统启用减少动态效果时直接显示首页。点入后会播放首页的文案和照片入场动画。
+小花开场位于 `src/components/home/flower-intro.tsx`。访客可从首屏花朵下方的「看小花开场」打开，也可以随时跳过。首页「精选微课」从作品集的微课条目读取名称和奖项。
 
 本地用 Node.js 20.9 或更高版本。首次运行时执行 `npm ci`，用 `npm run dev` 预览。改完后运行 `npm run lint` 和 `npm run build`，再检查受影响页面在桌面和手机上的显示。修改活动时实际切换筛选和照片。修改简历时实际下载 PDF。
 

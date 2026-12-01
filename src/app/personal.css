@@ -304,6 +304,26 @@
   letter-spacing: -.035em;
 }
 
+.home-film-feature {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem 1.25rem;
+  margin-bottom: .85rem;
+  padding: 1.25rem 1.5rem;
+  background: #332e38;
+  color: #f9f5f0;
+}
+.home-film-feature span, .home-film-feature small { font-size: .77rem; color: #e0d2e6; }
+.home-film-feature strong { font: 650 clamp(1.1rem, 2.2vw, 1.7rem)/1.4 var(--font-editorial); }
+.home-film-feature svg { margin-left: auto; }
+.home-film-feature:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 600px) {
+  .home-film-feature { display: grid; grid-template-columns: 1fr auto; }
+  .home-film-feature strong, .home-film-feature small { grid-column: 1; }
+  .home-film-feature svg { grid-column: 2; grid-row: 2; }
+}
+
 .home-field-links {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

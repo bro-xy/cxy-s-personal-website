@@ -7,7 +7,6 @@ import { ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react";
 import { site } from "@/content/site";
 import styles from "./flower-intro.module.css";
 
-const SEEN_KEY = "cxy-flower-intro-seen";
 const particles = [[62, 25], [71, 32], [79, 22], [82, 42], [64, 52], [87, 33], [92, 25]];
 
 function prefersReducedMotion() {
@@ -19,32 +18,13 @@ export function FlowerIntro() {
   const frame = useRef(0);
   const [opening, setOpening] = useState(false);
 
-  useEffect(() => {
-    const element = dialog.current;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
-    } catch {
-      // The intro can still open when browser storage is unavailable.
-    }
-
-    if (!seen && !prefersReducedMotion() && element && !element.open) {
-      element.showModal();
-    }
-
-    return () => cancelAnimationFrame(frame.current);
-  }, []);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   function closeIntro() {
     dialog.current?.close();
   }
 
   function handleClose() {
-    try {
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      // Dismissing the intro does not depend on storage.
-    }
     setOpening(false);
     document.getElementById("home-heading")?.focus({ preventScroll: true });
   }
@@ -70,7 +50,7 @@ export function FlowerIntro() {
   return (
     <>
       <button type="button" className="home-replay" onClick={() => dialog.current?.showModal()}>
-        <RotateCcw aria-hidden size={15} /> 重播开场
+        <RotateCcw aria-hidden size={15} /> 看小花开场
       </button>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby="flower-title" onClose={handleClose}>
         <section

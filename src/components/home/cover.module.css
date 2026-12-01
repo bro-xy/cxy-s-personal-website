@@ -1,0 +1,42 @@
+.cover {
+  --ink: #252326;
+  color: var(--ink);
+  background: linear-gradient(105deg, #f4f2eaeb 1%, #f0edf2c4 68%, #e5dfedbd);
+  border-bottom: 1px solid #38323c52;
+}
+.sheet { max-width: 76rem; padding: 1.6rem clamp(1.35rem, 5vw, 4rem) 1rem; margin: auto; }
+.mast, .colophon, .plate figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.mast { border-bottom: 1px solid #37303991; padding-bottom: .8rem; }
+.mast, .colophon { font: 500 .68rem/1.5 var(--font-mono), monospace; letter-spacing: .12em; }
+.spread { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: 4%; padding: clamp(2rem, 4vw, 4rem) 0; }
+.signature { display: flex; align-items: flex-start; width: fit-content; font: italic 500 clamp(8rem, 13vw, 12.5rem)/.86 Georgia, serif; letter-spacing: -.085em; margin: 0 0 2rem -.045em; }
+.signature i { color: #a74523; font: normal .23em/1 Georgia, serif; margin: .2em 0 0 .34em; }
+.name { display: block; font: 650 clamp(1.5rem, 2.5vw, 2.5rem)/1.35 var(--font-editorial); letter-spacing: -.045em; }
+.copy p { max-width: 29em; color: #534d54; font-size: .94rem; line-height: 1.95; margin-top: 1rem; }
+.actions { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.65rem; }
+.actions a, .colophon a { display: inline-flex; align-items: center; gap: .55rem; }
+.actions a { font-size: .88rem; min-height: 44px; }
+.actions a:first-child { padding: 0 1.25rem; background: var(--ink); color: #fff; border-radius: 2px; gap: 1.75rem; }
+.actions a:hover, .colophon a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.plate { margin: 0; padding: .64rem .64rem 0; border: 1px solid #554b5959; background: #f7f5f0; box-shadow: 5px 6px 0 #51435a12; }
+.mat {
+  position: relative; overflow: hidden; aspect-ratio: 1.29; isolation: isolate;
+  background: radial-gradient(ellipse at 44% 40%, #eee6f4, #d6ccdF 68%, #bab0c5);
+}
+.mat::before { content: ""; position: absolute; inset: 0; background: url("/images/demos/flower/bloom-cover.webp") center / contain no-repeat; }
+.mat canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.mat:has(canvas[style*="opacity: 1"])::before { visibility: hidden; }
+.plate figcaption { min-height: 2.75rem; padding: 0 .35rem; font-size: .79rem; }
+.plate figcaption button { font-size: .72rem; }
+.colophon { border-top: 1px solid #37303966; min-height: 2.75rem; letter-spacing: .06em; }
+.colophon span { display: flex; gap: .7rem; align-items: center; }
+.colophon i { width: .52rem; height: .52rem; border-radius: 50%; background: #a74523; }
+.colophon b { color: #857c87; font-weight: 400; }
+@media (max-width: 700px) {
+  .sheet { padding-top: 1rem; }
+  .spread { grid-template-columns: 1fr; gap: 1.35rem; padding: 1.5rem 0; }
+  .signature { font-size: 6rem; margin-bottom: 1rem; }
+  .copy p { margin-top: .6rem; font-size: .86rem; line-height: 1.75; }
+  .actions { margin-top: .85rem; }
+  .mat { aspect-ratio: 1.65; }
+}

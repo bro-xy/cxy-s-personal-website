@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, ClipboardCheck, Code, GraduationCap, Megaphone, Store } from "lucide-react";
 import { otherWorks, recentActivities } from "@/content";
+import { videoWorks } from "@/content/projects";
 import { ActivityPhotos } from "@/components/activities/activity-photos";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
@@ -45,6 +46,7 @@ const fieldLinks = [
 
 export function QuickLinks() {
   const latest = recentActivities[0];
+  const microcourse = videoWorks.find((work) => work.format === "微课");
 
   return (
     <section id="current-work" className="home-work" aria-labelledby="home-work-title">
@@ -55,6 +57,14 @@ export function QuickLinks() {
             更多关于我 <ArrowUpRight aria-hidden size={16} />
           </Link>
         </div>
+        {microcourse && (
+          <Link className="home-film-feature" href="/projects#video-works">
+            <span>精选微课</span>
+            <strong>{microcourse.title}</strong>
+            <small>{microcourse.awards.join(" · ")}</small>
+            <ArrowUpRight size={20} aria-hidden />
+          </Link>
+        )}
         <div className="home-field-links">
           {fieldLinks.map(({ title, description, href, icon: Icon }, index) => (
             <Reveal key={href} y={17} delay={(index % 3) * .06}>

@@ -20,6 +20,7 @@ export default function ProjectsPage() {
       <PageHeader
         eyebrow="作品集"
         title="我做过的一些作品"
+        links={[["视频作品","video-works"],["项目测试","project-testing"],["项目开发","project-development"],["公众号运营","wechat-operations"]]}
         description="从微课和动画，到软件项目、小程序和公众号。"
       />
 

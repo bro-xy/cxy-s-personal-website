@@ -1,31 +1,22 @@
+import { ArrowDownRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { SectionLabel } from "@/components/ui/section";
-import { Reveal } from "@/components/ui/reveal";
 
-export function PageHeader({
-  eyebrow,
-  title,
-  description,
-}: {
+export function PageHeader({ eyebrow, title, description, links }: {
   eyebrow: string;
   title: string;
-  description?: string;
+  description: string;
+  links: [string, string][];
 }) {
-  return (
-    <section className="pb-10 pt-12 md:pb-14 md:pt-20">
-      <Container>
-        <Reveal>
-          <SectionLabel>{eyebrow}</SectionLabel>
-          <h1 className="mt-4 font-editorial text-4xl font-bold tracking-tight md:text-5xl">
-            {title}
-          </h1>
-          {description && (
-            <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-              {description}
-            </p>
-          )}
-        </Reveal>
-      </Container>
-    </section>
-  );
+  return <header className="chapter-header">
+    <Container>
+      <p className="chapter-label">{eyebrow}</p>
+      <div className="chapter-spread">
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </div>
+      <nav className="chapter-index" aria-label={eyebrow + "页内导航"}>
+        {links.map(([label,id]) => <a key={id} href={"#" + id}>{label}<ArrowDownRight size={14} aria-hidden /></a>)}
+      </nav>
+    </Container>
+  </header>;
 }

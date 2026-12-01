@@ -53,6 +53,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="联系我"
         title="有机会，欢迎来聊。"
+        links={[["下载简历","resumes"],["联系方式","contact-methods"]]}
         description="如果你想聊工作、项目合作，或刚好对我做过的事感兴趣，欢迎给我发消息。"
       />
 
@@ -78,7 +79,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <div className="grid gap-6 lg:grid-cols-5">
+        <div id="contact-methods" className="grid gap-6 lg:grid-cols-5">
           <div className="space-y-4 lg:col-span-2">
             {methods.map((m) => {
               const Icon = m.icon;

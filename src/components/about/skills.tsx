@@ -14,6 +14,7 @@ const levelStyles: Record<string, string> = {
 export function Skills() {
   return (
     <Section
+      id="skills"
       eyebrow="专业技能"
       title="能力地图"
       description="技术打底 + 统筹协调 + 落地执行，多栈能力在不同场景中反复验证。"

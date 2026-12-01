@@ -18,6 +18,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="关于我"
         title="关于我，也关于我做过的事。"
+        links={[["我的经历","journey"],["获奖经历","honors"],["技能","skills"]]}
         description="从学校到企业项目，再到周末的活动现场，我在不同的工作里学习怎么把一件事做完、做好。"
       />
       <Container className="pb-20">

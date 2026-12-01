@@ -28,7 +28,7 @@ export const contact: Contact = {
 export const hero = {
   greeting: "嗨，我是",
   subtitle:
-    "我在上海读软件工程，平时做项目、做测试，周末常在活动现场。我喜欢跟人打交道，也喜欢往山里走。这里有我做过的作品，也有一些路上的照片。",
+    "我在上海读软件工程。平时做项目、写小程序，周末常在活动现场。空下来，喜欢往山里走。",
 };
 
 export const lifePhotos: string[] = [

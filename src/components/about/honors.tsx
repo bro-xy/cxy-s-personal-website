@@ -13,6 +13,7 @@ const levelBadge: Record<HonorLevel, string> = {
 export function Honors() {
   return (
     <Section
+      id="honors"
       eyebrow="荣誉奖项"
       title="用结果证明实力"
       description="覆盖技术竞赛、学业荣誉、创新创业多个维度，按含金量与岗位相关性排序。"

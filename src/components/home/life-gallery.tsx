@@ -11,6 +11,7 @@ export function LifeGallery() {
 
   return (
     <Section
+      className="overflow-x-clip"
       eyebrow="生活碎片"
       title="徒步、旅行，还有一些日常"
     >

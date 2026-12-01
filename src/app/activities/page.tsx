@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowDown, BookOpen, Boxes, BriefcaseBusiness, Store } from "lucide-react";
+import { BookOpen, Boxes, BriefcaseBusiness, Store } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
 import { ActivityLog } from "@/components/activities/activity-log";
 import { Container } from "@/components/ui/container";
 import { otherWorks, recentActivities } from "@/content";
@@ -18,21 +19,12 @@ const workIcons: Record<string, typeof Store> = {
 
 export default function ActivitiesPage() {
   return (
-    <Container className="activities-page">
-      <header className="activity-intro">
-        <div>
-          <p className="editorial-eyebrow">兼职与副业</p>
-          <h1>走进现场，<br />也做自己的事。</h1>
-        </div>
-        <div>
-          <p>我常做品牌活动督导、赛事执行和研学指导。这里会持续更新我的兼职现场，也记录我在做的副业。</p>
-          <div className="activity-jump-links">
-            <a className="site-text-link" href="#activity-log">看活动记录 <ArrowDown aria-hidden size={16} /></a>
-            <a className="site-text-link" href="#side-work">看其他副业 <ArrowDown aria-hidden size={16} /></a>
-          </div>
-        </div>
-      </header>
-
+    <>
+      <PageHeader eyebrow="兼职与副业" title="走进现场，也做自己的事。"
+        description="我常做品牌活动督导、赛事执行和研学指导。这里会持续更新我的兼职现场，也记录我在做的副业。"
+        links={[["活动记录","activity-log"],["其他副业","side-work"]]}
+      />
+      <Container className="pb-20">
       <ActivityLog activities={recentActivities} />
 
       <section id="side-work" className="side-work" aria-labelledby="side-work-title">
@@ -50,6 +42,7 @@ export default function ActivitiesPage() {
           })}
         </div>
       </section>
-    </Container>
+      </Container>
+    </>
   );
 }

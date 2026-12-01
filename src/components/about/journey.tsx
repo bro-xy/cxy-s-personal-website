@@ -10,6 +10,7 @@ export function Journey() {
     <>
       {/* 教育背景 + 学生组织 */}
       <Section
+        id="journey"
         eyebrow="成长路径"
         title="从计算机到软件工程"
         description="一路在技术、统筹与运营之间穿梭，把每一个身份都做扎实。"

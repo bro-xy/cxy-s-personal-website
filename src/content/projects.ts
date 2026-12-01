@@ -2,10 +2,12 @@ import type { ContentAccount, Project, VideoWork } from "./types";
 
 export const videoWorks: VideoWork[] = [
   {
-    title: "微课视频",
+    title: "《茅屋为秋风所破歌》",
     format: "微课",
     awards: ["全国三等奖", "上海市一等奖"],
     role: "作品负责人 · 微课视频制作",
+    overview: "2026 年大学生计算机设计大赛微课赛道作品。",
+    watchUrl: "https://www.bilibili.com/video/BV1xS1izyEyQ/",
   },
   {
     title: "动画视频",

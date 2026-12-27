@@ -1,0 +1,32 @@
+.field-header { background:#f6f4eb; color:#21362e; border-bottom:1px solid #c7cbbd; margin:0 0 clamp(24px,4vw,60px); }
+.field-spread { width:min(100% - 48px,1120px); margin:auto; display:grid; grid-template-columns:.93fr 1.07fr; align-items:center; gap:clamp(28px,5.3vw,86px); padding:clamp(36px,5.6vw,88px) 0; }
+.field-kicker { display:flex; align-items:center; gap:12px; margin:0; font-size:13px; letter-spacing:.15em; color:#515e50; }
+.field-kicker::before { content:""; width:32px; height:1px; background:#927850; }
+.field-copy h1 { margin:20px 0; font:500 clamp(42px,5.2vw,79px)/1.18 "Songti SC","SimSun",serif; color:#20392e; letter-spacing:-.045em; text-wrap:balance; }
+.field-lead { margin:0; max-width:29em; font-size:clamp(15px,1.25vw,18px); color:#49594d; line-height:1.9; }
+.field-index { display:flex; gap:0 18px; flex-wrap:wrap; margin-top:24px; }
+.field-index a { display:inline-flex; align-items:center; min-height:44px; gap:7px; color:#294335; font-size:14px; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; text-decoration-color:#8c9989; }
+.field-index a:hover { text-decoration-color:currentColor; }
+.field-figure { margin:0; min-width:0; }
+.field-photo,.field-screens { position:relative; height:clamp(235px,26vw,375px); overflow:hidden; background:#d7dece; }
+.field-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.field-screens { display:flex; justify-content:center; gap:6%; align-items:flex-start; padding:6% 6% 0; background:linear-gradient(125deg,#b8c8ae,#e1e6ce 72%); }
+.field-screens img { width:32%; height:auto; border-radius:10px; box-shadow:0 10px 28px #24372b33; transform:rotate(-5deg); }
+.field-screens img+img { align-self:flex-end; transform:translateY(19%) rotate(5deg); }
+.field-figure figcaption { margin:0; padding:10px 0 0; font:13px/1.5 "Songti SC","SimSun",serif; letter-spacing:.08em; color:#535f53; }
+body:has(.field-header) main { background:#faf9f3; }
+body:has(.field-header) main :is(.activity-entry,.resume-option,.side-work-item) { border-radius:2px; }
+body:has(.field-header) :is(.activity-log-heading,.resume-section,.side-work) h2 { font-family:"Songti SC","SimSun",serif; }
+@media(max-width:720px) {
+ .field-spread { width:calc(100% - 36px); grid-template-columns:1fr; gap:18px; padding:32px 0 24px; }
+ .field-copy h1 { margin:12px 0; font-size:clamp(38px,9vw,52px); }
+ .field-index { margin-top:10px; gap:0 14px; }
+ .field-photo,.field-screens { height:clamp(190px,53vw,320px); }
+ .field-figure figcaption { font-size:12px; }
+}
+.about-print { width:min(78%,270px); margin:0 auto; padding:10px 10px 0; background:#fffdf7; border:1px solid #d8d6c8; }
+.about-print>div { position:relative; aspect-ratio:4/5; overflow:hidden; }
+.about-print figcaption { padding:9px 0; font-size:13px; color:#526450; }
+.activity-byline { margin-bottom:7px; color:#526450; font-size:13px; letter-spacing:.04em; }
+body:has(.field-header) #contact-methods + .resume-section { margin:clamp(32px,6vw,80px) 0 0; }
+body:has(.field-header) .video-work { border-radius:2px; border-top:2px solid #6c7d65; }

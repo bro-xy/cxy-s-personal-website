@@ -1,25 +1,25 @@
 @import "tailwindcss";
 @import "./personal.css";
+@import "../../public/trail/theme.css";
 
 @theme {
-  --color-background: #f8f5ed;
-  --color-background-soft: #f0ece0;
-  --color-surface: #fffdf7;
-  --color-surface-2: #efeade;
-  --color-foreground: #24332b;
-  --color-muted: #4e5d53;
-  --color-dim: #58665d;
-  --color-line: #d9d4c6;
-  --color-primary: #203d34;
-  --color-primary-bright: #345448;
-  --color-accent: #a13e29;
-  --color-glow: #24332b;
+  --color-background: var(--site-paper);
+  --color-background-soft: #f2efe6;
+  --color-surface: var(--site-sheet);
+  --color-surface-2: #f0ece0;
+  --color-foreground: var(--site-ink);
+  --color-muted: var(--site-muted);
+  --color-dim: var(--site-faint);
+  --color-line: var(--site-line);
+  --color-primary: var(--site-ink);
+  --color-primary-bright: var(--site-link);
+  --color-accent: var(--site-link);
+  --color-glow: var(--site-ink);
 
-  /* ---- Typography ---- */
-  --font-display: var(--font-sora), var(--font-noto-sans-sc), sans-serif;
-  --font-sans: var(--font-noto-sans-sc), var(--font-sora), sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-editorial: "Songti SC", "Noto Serif CJK SC", "SimSun", "STSong", serif;
+  --font-display: var(--site-sans);
+  --font-sans: var(--site-sans);
+  --font-mono: var(--site-mono);
+  --font-editorial: var(--site-serif);
 
   /* ---- Motion (克制的进入与浮动) ---- */
   --animate-fade-up: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -130,11 +130,6 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  ::selection {
-    background: #f2d3c3;
-    color: var(--color-foreground);
-  }
-
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -143,12 +138,12 @@
     background: var(--color-background);
   }
   ::-webkit-scrollbar-thumb {
-    background: #bcb8a9;
+    background: #93afc3;
     border-radius: 8px;
     border: 2px solid var(--color-background);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #a6a294;
+    background: var(--site-faint);
   }
 }
 

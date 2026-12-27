@@ -33,7 +33,7 @@ export function ProjectCard({ project }: { project: Project }) {
   }
 
   return (
-    <div style={{ perspective: 1000 }}>
+    <div className="h-full" style={{ perspective: 1000 }}>
       <motion.div
         ref={ref}
         onMouseMove={onMove}
@@ -50,7 +50,7 @@ export function ProjectCard({ project }: { project: Project }) {
           }}
         />
 
-        <div className="relative flex items-center justify-between">
+        <div className="relative flex flex-wrap items-center justify-between gap-1">
           <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-bright">
             企业项目
           </span>
@@ -68,16 +68,27 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.overview}
         </p>
 
-        <ul className="relative mt-4 space-y-2">
+        {project.metrics && (
+          <dl className="project-metrics">
+            {project.metrics.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <ul className="relative mt-4 space-y-3">
           {project.points.map((p) => (
-            <li key={p} className="flex gap-2.5 text-sm text-muted">
+            <li key={p} className="flex gap-2.5 text-sm leading-relaxed text-muted">
               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary-bright" />
               {p}
             </li>
           ))}
         </ul>
 
-        <div className="relative mt-5 flex flex-wrap gap-2">
+        <div className="relative mt-auto flex flex-wrap gap-2 pt-5">
           {project.tags.map((t) => (
             <Badge key={t}>{t}</Badge>
           ))}

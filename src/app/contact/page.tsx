@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Download, FileText, Mail, MapPin, Phone, QrCode, Smartphone, UserPlus } from "lucide-react";
-import { PageHeader } from "@/components/page-header";
+import { ArrowUpRight, Download, FileText, Mail, MapPin, Phone, QrCode, Smartphone, UserPlus } from "lucide-react";
+import { ChapterPass, PageHeader } from "@/components/page-header";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { SaveContactButton } from "@/components/contact/save-contact";
@@ -50,35 +50,25 @@ const quickLinks = [
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
+      <PageHeader scene="contact"
         eyebrow="联系我"
-        title="有机会，欢迎来聊。"
-        links={[["下载简历","resumes"],["联系方式","contact-methods"]]}
-        description="如果你想聊工作、项目合作，或刚好对我做过的事感兴趣，欢迎给我发消息。"
-      />
+        title="有机会，来聊聊。"
+        links={[["联系方式","contact-methods"],["下载简历","resumes"]]}
+        description="想聊项目、实习机会或一起做点什么，欢迎联系我。你也可以按岗位方向下载对应的简历。"
+      >
+        <address className="direct-contact">
+          <a href={`mailto:${contact.email}`}>
+            <Mail aria-hidden="true" /><span className="sr-only">写邮件给</span>
+            <span>{contact.email}</span><ArrowUpRight aria-hidden="true" />
+          </a>
+          <a href={`tel:${contact.phone}`}>
+            <Phone aria-hidden="true" /><span className="sr-only">拨打电话</span>
+            <span>{contact.phone}</span><ArrowUpRight aria-hidden="true" />
+          </a>
+        </address>
+      </PageHeader>
 
       <Container className="pb-20">
-        <section id="resumes" className="resume-section" aria-labelledby="resume-title">
-          <h2 id="resume-title">选择一份简历</h2>
-          <div className="resume-options">
-            {resumes.map((resume) => (
-              <a
-                key={resume.href}
-                href={resume.href}
-                download={resume.filename}
-                className="resume-option"
-              >
-                <FileText aria-hidden size={25} strokeWidth={1.6} />
-                <div>
-                  <h3>{resume.title}</h3>
-                  <p>{resume.description}</p>
-                </div>
-                <Download aria-hidden size={20} />
-              </a>
-            ))}
-          </div>
-        </section>
-
         <div id="contact-methods" className="grid gap-6 lg:grid-cols-5">
           <div className="space-y-4 lg:col-span-2">
             {methods.map((m) => {
@@ -211,7 +201,29 @@ export default function ContactPage() {
             </Reveal>
           </div>
         </div>
+        <section id="resumes" className="resume-section" aria-labelledby="resume-title">
+          <h2 id="resume-title">选择一份简历</h2>
+          <div className="resume-options">
+            {resumes.map((resume) => (
+              <a
+                key={resume.href}
+                href={resume.href}
+                download={resume.filename}
+                className="resume-option"
+              >
+                <FileText aria-hidden size={25} strokeWidth={1.6} />
+                <div>
+                  <h3>{resume.title}</h3>
+                  <p>{resume.description}</p>
+                </div>
+                <Download aria-hidden size={20} />
+              </a>
+            ))}
+          </div>
+        </section>
+
       </Container>
+      <ChapterPass next="home" />
     </>
   );
 }

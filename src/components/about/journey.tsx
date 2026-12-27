@@ -19,7 +19,7 @@ export function Journey() {
           {education.map((edu) => (
             <Reveal key={edu.school}>
               <Card className="h-full p-6">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-display text-lg font-semibold">
                     {edu.school}
                   </h3>
@@ -65,9 +65,10 @@ export function Journey() {
 
       {/* 实习经历 timeline */}
       <Section
+        id="internships"
         eyebrow="实习经历"
-        title="周中深耕，多线并行"
-        description="在真实项目与一线服务中打磨「盯进度、控节点、对结果负责」的执行力。"
+        title="从软件测试到社群运营"
+        description="我做过软件测试，也在品牌社群和青少年服务中心实习过。"
       >
         <div className="relative mt-2 space-y-10 border-l border-line/70 pl-8">
           {internships.map((item) => (

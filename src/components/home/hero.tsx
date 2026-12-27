@@ -1,29 +1,29 @@
+import { createElement } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Sun } from "lucide-react";
-import { hero, site } from "@/content";
-import { FlowerIntro } from "./flower-intro";
-import { Bloom } from "./bloom";
-import styles from "./cover.module.css";
+import Script from "next/script";
+import "../../../public/trail/cover.css";
 
 export function Hero() {
   return (
-    <section className={styles.cover} aria-labelledby="home-heading">
-      <div className={styles.sheet}>
-        <div className={styles.copy}>
-          <p className={styles.byline}><span lang="en">{site.englishName}</span> / {site.name}</p>
-          <h1 id="home-heading" tabIndex={-1}>墙角开了<br /><em>一朵小花。</em></h1>
-          <p className={styles.intro}>{hero.subtitle}</p>
-          <div className={styles.actions}>
-            <Link href="/projects">看我的作品 <ArrowUpRight size={17} aria-hidden /></Link>
-            <Link href="/contact#resumes">选择简历 <ArrowUpRight size={15} aria-hidden /></Link>
-          </div>
-        </div>
-        <figure className={styles.scene}>
-          <div className={styles.window} role="img" aria-label="浅色墙角的石缝里，长着一朵蓝紫色的小花。"><Bloom /></div>
-          <figcaption><span><Sun size={15} aria-hidden /><span className={styles.desktopHint}>移动鼠标，给花一点阳光</span><span className={styles.touchHint}>轻点墙面，给花一点阳光</span></span><FlowerIntro /></figcaption>
-        </figure>
-        <div className={styles.foot}><span>{site.location} <i>·</i> {site.personality}</span><a href="#current-work">项目与经历 <ArrowDown size={14} aria-hidden /></a></div>
+    <section className="wild-cover" aria-labelledby="home-heading">
+      <picture className="wild-still">
+        <source media="(max-aspect-ratio: 1/1)" srcSet="/trail/dawn-phone.webp" />
+        {/* The first frame of each camera doubles as a no-script poster. */}
+        <img src="/trail/dawn.webp" alt="红衣徒步者背着行囊，沿开满雏菊的山坡向雪山出发。" fetchPriority="high" />
+      </picture>
+      {createElement("summit-wind", { "aria-hidden": true })}
+      <div className="wild-copy">
+        <h1 id="home-heading"><span>向野而生</span></h1>
+        <p className="wild-motto">山行夜宿 · 孤身万里 · 天高任鸟飞</p>
+        <p className="wild-summary">从一隅裂缝里生长，<br />走向更辽阔的山野与世界。</p>
+        <Link className="wild-enter" href="/about"><span>关于我</span><span aria-hidden>→</span></Link>
       </div>
+      <div className="wild-footer">
+        <span>向野而生</span>
+        <a href="#journey-title">向下探索 <span aria-hidden>⌄</span></a>
+        <button type="button" className="wild-switch" hidden aria-label="暂停山行动画" />
+      </div>
+      <Script src="/trail/breeze.js" strategy="afterInteractive" />
     </section>
   );
 }

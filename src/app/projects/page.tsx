@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/page-header";
+import { ChapterPass, PageHeader, ProjectCover } from "@/components/page-header";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { ProjectCard } from "@/components/projects/project-card";
@@ -17,12 +17,14 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <PageHeader
+      <PageHeader scene="projects"
         eyebrow="作品集"
-        title="我做过的一些作品"
+        title="项目与作品"
         links={[["视频作品","video-works"],["项目测试","project-testing"],["项目开发","project-development"],["公众号运营","wechat-operations"]]}
-        description="从微课和动画，到软件项目、小程序和公众号。"
-      />
+        description="这里有我独立开发的古诗词小程序、获奖微课，也有在企业项目中做需求对接和测试的记录。"
+      >
+        <ProjectCover />
+      </PageHeader>
 
       <VideoWorks />
 
@@ -31,7 +33,7 @@ export default function ProjectsPage() {
         id="project-testing"
         eyebrow="项目测试"
         title="从需求到上线的全流程"
-        description="在真实企业系统中承担项目助理与测试角色，盯进度、控节点、保质量。"
+        description="在阙天商务实习时，我参与了两套医药行业系统的 Web 功能测试。一套要核准销量，另一套要跟踪订单、审批和返利。"
       >
         <div className="grid gap-5 md:grid-cols-2">
           {enterpriseProjects.map((project) => (
@@ -44,6 +46,7 @@ export default function ProjectsPage() {
 
       <FeaturedProject />
       <ContentOps />
+      <ChapterPass next="activities" />
     </>
   );
 }

@@ -1,0 +1,117 @@
+/* 向野而生 · 山野纪实. Shared by the five routes and the offline edition. */
+@font-face {
+  font-family:"Trail Serif";
+  src:url("./trail-serif.woff2") format("woff2");
+  font-weight:600;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Trail Sans";
+  src:url("./trail-sans.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+:root {
+  --site-ink:#103355;
+  --site-paper:#fcfaf3;
+  --site-sun:#ffdc64;
+  --site-gold:#e4b032;
+  --site-muted:#445b70;
+  --site-faint:#536778;
+  --site-line:#cdd6d8;
+  --site-link:#175988;
+  --site-sheet:#fffdf7;
+  --site-sans:"Trail Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --site-serif:"Trail Serif","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --site-mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  --site-heading:600 clamp(26px,2.75vw,44px)/1.38 var(--site-serif);
+  --site-edge:4.8vw;
+  --site-header:clamp(74px,10.5svh,100px);
+  --site-curve:cubic-bezier(.2,.7,.2,1);
+  --site-enter:.72s;
+}
+@media(max-width:900px) {
+  :root {--site-header:66px;--site-edge:6vw}
+}
+@media(max-height:590px) and (orientation:landscape) {
+  :root {--site-header:58px}
+}
+body:is(.field-page,.home-page) {
+  color:var(--site-ink);background:var(--site-paper);font-family:var(--site-sans);
+}
+::selection {color:var(--site-ink);background:var(--site-sun)}
+/* Same masthead in both editions. Inner pages keep the bar during reading. */
+body:has(.wild-cover,.route-chapter) :is(.site-header,.field-top) {
+  position:absolute;inset:0 0 auto;z-index:50;color:white;background:transparent;
+  border:0;box-shadow:none;backdrop-filter:none;font-family:var(--site-sans);
+  text-shadow:0 1px 6px #00326270;
+}
+body:has(.route-chapter) :is(.site-header,.field-top) {
+  position:fixed;transition:background-color .28s var(--site-curve);
+}
+body:has(.route-chapter[data-past]) :is(.site-header,.field-top) {
+  background:var(--site-ink);box-shadow:0 4px 25px #001a381c;
+}
+body :is(.site-header>.site-nav,.home-header.site-header,.field-top) {
+  width:100%;padding-inline:var(--site-edge);min-height:var(--site-header);box-sizing:border-box;
+}
+body :is(.site-wordmark,.home-header .brand,.field-brand) {
+  display:flex;align-items:center;gap:12px;color:inherit;white-space:nowrap;
+  font:600 clamp(16px,1.25vw,23px)/1.4 var(--site-sans);letter-spacing:.075em;
+}
+body :is(.site-wordmark .site-mark,.home-header .brand svg,.home-page .page-progress,.wild-mobile-nav,.site-nav-mobile[hidden]) {display:none}
+body .home-header .brand span {display:inline}
+body :is(.site-wordmark,.home-header .brand,.field-brand)::before {
+  content:"";display:block;width:clamp(40px,3.45vw,62px);aspect-ratio:64/44;
+  background:url("./peak.svg") center/contain no-repeat;
+}
+body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav) {
+  display:flex;align-items:center;gap:clamp(18px,2.8vw,52px);overflow:visible;
+}
+body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav) a {
+  position:relative;display:inline-flex;align-items:center;min-height:44px;color:inherit;
+  font:500 clamp(14px,1.06vw,18px)/1.5 var(--site-sans);letter-spacing:.08em;text-decoration:none;
+}
+body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav) a:not(:last-child)::after {
+  content:"";position:absolute;inset:auto 4% 1px;height:4px;
+  background:var(--site-sun);border-radius:85% 33% 76% 28%;
+  transform:rotate(-4deg) scaleX(0);transition:transform .2s var(--site-curve);
+}
+body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav) a:is(:hover,[aria-current=page])::after {
+  transform:rotate(-4deg) scaleX(1);
+}
+body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav) a:last-child {
+  padding:0 1.35em;gap:.6em;min-height:44px;color:var(--site-ink);border-radius:44px;
+  background:var(--site-paper);border:0;text-shadow:none;transition:background-color .2s;
+}
+body .home-header .site-nav .resume-link::after {content:"↗";position:static;background:none;height:auto}
+body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav) a:last-child:hover {background:var(--site-sun)}
+body :is(.site-header,.field-top) :focus-visible {outline:2px solid var(--site-sun);outline-offset:4px}
+@media(max-width:900px) {
+  body :is(.site-nav-desktop,.home-header .nav-shell,.field-top>nav) {display:none}
+  body :is(.site-menu-toggle,.wild-mobile-nav,.field-top details) {
+    display:grid;place-items:center;min-width:44px;min-height:44px;margin-left:auto;color:inherit;
+  }
+  body :is(.wild-mobile-nav,.field-top details) summary {list-style:none;padding:10px;cursor:pointer;font-size:14px}
+  body :is(.wild-mobile-links,.site-nav-mobile:not([hidden]),.field-top details nav) {
+    position:absolute;z-index:1;left:auto;right:var(--site-edge);top:90%;display:grid;gap:0;min-width:11rem;
+    padding:10px 24px;background:var(--site-paper);color:var(--site-ink);text-shadow:none;
+    border:1px solid var(--site-line);border-radius:8px;box-shadow:0 12px 36px #00294936;
+  }
+  body :is(.wild-mobile-links,.site-nav-mobile,.field-top details nav) a {
+    display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--site-ink);
+  }
+  body :is(.wild-mobile-links,.site-nav-mobile,.field-top details nav) a[aria-current] {
+    text-decoration:underline;text-decoration-color:var(--site-gold);text-underline-offset:6px;
+  }
+}
+body main :is(h3.font-display,.resume-option h3,.field-body h3) {
+  font-family:var(--site-serif);font-weight:600;line-height:1.5;letter-spacing:.015em;
+}
+body :is(footer.relative,.field-bottom,.home-page .site-footer) {
+  background:var(--site-ink);color:var(--site-paper);border:0;font-family:var(--site-sans);
+}
+body footer.relative :is(p,a,li,.text-dim) {color:#deebef}
+body footer.relative .site-mark {display:inline-block;background:transparent url("./peak.svg") center/contain no-repeat;color:transparent}
+body footer.relative .border-t {border-color:#b8d2ec47}
+body :is(footer.relative,.field-bottom,.home-page .site-footer) a:hover {color:var(--site-sun)}

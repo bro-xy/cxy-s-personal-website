@@ -17,7 +17,7 @@ export function Skills() {
       id="skills"
       eyebrow="专业技能"
       title="能力地图"
-      description="技术打底 + 统筹协调 + 落地执行，多栈能力在不同场景中反复验证。"
+      description="我在需求评审时就开始梳理测试场景，上线后继续核对报表数据。我也用 Python、Requests 和 Pytest 搭建接口自动化测试框架，接入 Jenkins 持续集成。"
     >
       <div className="grid items-center gap-12 lg:grid-cols-2">
         {/* skill groups */}
@@ -48,7 +48,7 @@ export function Skills() {
           ))}
 
           <Reveal>
-            <div className="flex items-center gap-2 border-t border-line/60 pt-5">
+            <div className="flex flex-wrap items-center gap-2 border-t border-line/60 pt-5">
               <span className="font-mono text-xs text-dim">证书</span>
               {certificates.map((c) => (
                 <Badge key={c}>{c}</Badge>

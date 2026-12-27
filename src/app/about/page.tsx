@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/page-header";
+import { ChapterPass, PageHeader, ChapterPhoto } from "@/components/page-header";
 import { Container } from "@/components/ui/container";
 import { Intro } from "@/components/about/intro";
 import { Journey } from "@/components/about/journey";
@@ -15,18 +15,21 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHeader
+      <PageHeader scene="about"
         eyebrow="关于我"
-        title="关于我，也关于我做过的事。"
+        title={<>你好，<wbr /><span className="brush-text">我是陈熙雅。</span></>}
         links={[["我的经历","journey"],["获奖经历","honors"],["技能","skills"]]}
-        description="从学校到企业项目，再到周末的活动现场，我在不同的工作里学习怎么把一件事做完、做好。"
-      />
+        description="我在上海第二工业大学读软件工程。平时做项目、写小程序，周末去活动现场。有空的时候，我喜欢往山里走。"
+      >
+        <ChapterPhoto src="/images/avatar/about-08.jpg" alt="站在山上眺望群峰的陈熙雅" caption="生活相册 · 山间远眺" />
+      </PageHeader>
       <Container className="pb-20">
         <Intro />
       </Container>
       <Journey />
       <Honors />
       <Skills />
+      <ChapterPass next="projects" />
     </>
   );
 }

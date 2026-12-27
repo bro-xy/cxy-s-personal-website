@@ -1,0 +1,53 @@
+journal-scene{display:block;min-width:0}
+journal-scene[ready]>.field-figure{display:none}
+.js-scene{position:relative;isolation:isolate}
+.album-stage,.work-stage{position:relative;height:clamp(290px,31vw,440px);perspective:1100px;touch-action:pan-y;user-select:none;cursor:grab}
+.album-stage:active,.work-stage:active{cursor:grabbing}
+.album-print,.work-panel{position:absolute;transition:transform .68s cubic-bezier(.22,.78,.24,1),opacity .48s;transform-origin:50% 85%;backface-visibility:hidden}
+.album-print{left:12%;width:74%;height:82%;top:8%;padding:10px 10px 0;background:#fffef4;box-shadow:0 12px 28px #3c34202d;border:1px solid #d3cbb8}
+.album-print img[src*="about-07"]{object-position:26% 50%}
+.album-print img{display:block;width:100%;height:calc(100% - 34px);object-fit:cover}
+.album-legend{display:block;padding:5px 4px;font:15px/1.5 "Songti SC",SimSun,serif;color:#3f493f}
+.album-print[data-rank="0"]{z-index:4;transform:rotate(-3deg) rotateY(var(--tilt,0deg))}
+.album-print[data-rank="1"]{z-index:3;transform:translate(6%,-2%) rotate(6deg)}
+.album-print[data-rank="2"]{z-index:2;transform:translate(-5%,2%) rotate(-9deg)}
+.album-print[data-rank]:not([data-rank="0"],[data-rank="1"],[data-rank="2"]){opacity:0;transform:translateX(-17%) rotate(-18deg) scale(.92)}
+.scene-controls{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font:13px/1.5 "Microsoft YaHei",sans-serif}
+.scene-controls button{width:42px;min-height:42px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;font:17px/1 sans-serif}
+.scene-status{min-width:9em;text-align:center}
+.field-header:has([kind=about]){background:radial-gradient(ellipse at 76% 40%,#eee1bf,transparent 54%),#f5f0e4}
+.field-header:has([kind=projects]){background:#152722;color:#ececd6;border-color:#354b40}
+.field-header:has([kind=projects]) :is(.field-copy h1,.field-lead,.field-index a,.field-kicker){color:#f0eddf}
+.field-header:has([kind=projects]) .field-spread{grid-template-columns:.8fr 1.2fr}
+.work-stage{overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#435a48,transparent 65%);height:clamp(290px,29vw,415px)}
+.work-panel{inset:8% 20% 6%;overflow:hidden;display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-start;padding:7%;border:1px solid #ffffff66;box-shadow:0 14px 24px #06171045}
+.work-panel[data-rank="0"]{z-index:4;transform:rotateY(var(--tilt,0deg))}
+.work-panel[data-rank="1"]{z-index:2;transform:translateX(66%) scale(.76) rotateY(-35deg);opacity:.54}
+.work-panel[data-rank="3"]{z-index:2;transform:translateX(-66%) scale(.76) rotateY(35deg);opacity:.54}
+.work-panel[data-rank="2"]{opacity:0;transform:translateY(-6%) scale(.65)}
+.panel-0{background:#c3cca9;color:#233e31}.panel-1{background:#a95032;color:#faf0d5}.panel-2{background:#86a5ae;color:#172d35}.panel-3{background:#e6d7b7;color:#624231}
+.work-title{position:relative;z-index:1;font:600 clamp(20px,2.5vw,42px)/1.2 "Songti SC",SimSun,serif;margin:9px 0}
+.work-medium{font:12px sans-serif;letter-spacing:.14em}
+.work-panel img{width:52%;height:auto;align-self:flex-end;transform:rotate(8deg);box-shadow:0 4px 13px #2d402d55}
+.work-ink{position:absolute;bottom:-.24em;right:-.03em;font:italic 700 clamp(95px,12vw,180px)/1.1 Georgia,SimSun,serif;opacity:.28}
+.work-link{text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.field-header:has([kind=activities]){background:#efece1;margin-bottom:0}
+.trailhead{display:block;position:relative;height:clamp(250px,25vw,345px);isolation:isolate;background:radial-gradient(ellipse,#e4e1cb 0%,transparent 68%);color:#254639}
+.trailhead img{position:absolute;width:48%;height:65%;object-fit:contain;transition:transform .45s ease}
+.island-one{left:3%;bottom:5%}.island-two{right:1%;top:0}
+.trailhead-road{position:absolute;width:61%;height:13px;left:20%;top:56%;background:#c1b99c;transform:rotate(-24deg);border-block:2px solid #dbd6c3}
+.trailhead:hover img{transform:translateY(-5px)}
+.trailhead-cta{position:absolute;right:4%;bottom:1%;padding:10px 14px;border-bottom:1px solid #7b896e;font-size:14px}
+@media(max-width:720px){
+ .field-header:has([kind=projects]) .field-spread{grid-template-columns:1fr}
+ .field-header:has(journal-scene) .field-spread{gap:10px;padding:24px 0 18px}
+ .album-stage,.work-stage{height:clamp(250px,68vw,345px)}
+ .scene-controls{gap:6px;font-size:12px}.scene-controls button{width:36px;min-height:36px}
+ .trailhead{height:205px}
+ .scene-status{min-width:7em}.work-panel{padding:5%}
+}
+@media(prefers-reduced-motion:reduce){
+ journal-scene *{animation:none!important;transition:none!important}
+}
+.album-stage[data-held] .album-print[data-rank="0"]{transition:none;transform:translateX(var(--pull,0px)) rotate(calc(-3deg + var(--turn,0deg)))}
+.work-stage[data-held] .work-panel[data-rank="0"]{transition:none;transform:translateX(var(--pull,0px)) rotateY(var(--turn,0deg))}

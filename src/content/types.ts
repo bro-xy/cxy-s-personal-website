@@ -54,6 +54,7 @@ export interface Project {
   period: string;
   category: Category;
   overview: string;
+  metrics?: Array<{ label: string; value: string }>;
   points: string[];
   tags: string[];
   video?: string;
@@ -83,6 +84,7 @@ export interface VideoWork {
 }
 
 export interface Activity {
+  shortName: string;
   slug: string;
   name: string;
   role: string;
@@ -96,5 +98,8 @@ export interface Activity {
 export interface OtherWork {
   id: string;
   title: string;
-  description?: string;
+  description: string;
+  href?: string;
+  feedback?: string;
+  photos?: { src: string; alt: string }[];
 }

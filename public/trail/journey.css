@@ -1,0 +1,349 @@
+html:has(hike-tour) {scroll-padding-top:0}
+body:has(hike-tour) {overflow-x:clip}
+#journey-title,#work-atlas {scroll-margin-top:0}
+.trail-story {isolation:isolate;background:#053260}
+.trail-story:has([data-travel]) .wild-cover {position:sticky;top:0}
+.wild-cover[data-behind] summit-wind {display:none}
+.wild-cover .wild-copy,.wild-cover .wild-footer {opacity:calc(1 - var(--departure,0))}
+#journey-title {position:relative;z-index:1}
+
+#journey-title[data-travel] hike-tour {position:sticky;top:0}
+hike-tour,.work-atlas {
+  --sun:var(--site-sun);--ink:var(--site-ink);--edge:9vw;
+  position:relative;display:block;isolation:isolate;overflow:hidden;height:100svh;min-height:510px;
+  color:var(--site-paper);background:#093d79;font-family:var(--site-sans);
+}
+hike-tour [hidden],work-map [hidden] {display:none!important}
+.trail-story :focus-visible {outline:3px solid var(--site-sun);outline-offset:4px}
+.trail-story :is(hike-tour,work-map) button {font-family:inherit;cursor:pointer}
+.trail-art,.trail-art i,.trail-overview::before,hike-tour::before,.work-atlas::before,.work-atlas::after {
+  position:absolute;inset:0;pointer-events:none;background:var(--art) 69% center/cover no-repeat;
+}
+.trail-art {z-index:-4}
+.trail-art i:nth-child(1) {--art:url("./wild-forest.webp")}
+.trail-art i:nth-child(2) {--art:url("./wild-lake.webp")}
+.trail-art i:nth-child(3) {--art:url("./wild-bridge.webp")}
+.trail-art i:nth-child(4) {--art:url("./wild-dusk.webp")}
+.trail-art i:not(:first-child) {visibility:hidden}
+hike-tour[data-rendered] .trail-art i:not(:first-child) {visibility:visible}
+.trail-overview::before,.work-atlas::before {
+  content:"";z-index:-3;--art:url("./wild-vista.webp");background-position:62% 50%;
+}
+hike-tour::before,.work-atlas::after {
+  content:"";z-index:-2;
+  background:linear-gradient(90deg,#02274cbd,#062f597d 32%,transparent 63%),
+    linear-gradient(#0327522e,transparent 27%,transparent 71%,#001d39ab);
+}
+.work-atlas {z-index:2}
+.trail-story + .home-work {position:relative;z-index:1}
+.trail-story + .home-work::before {
+  content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:clamp(14px,2.8vw,50px);
+  background:var(--color-background,var(--site-paper));mask:url("./paper-edge.svg") center bottom/100% 100% no-repeat;
+  pointer-events:none;
+}
+.trail-story :is(hike-tour,.work-atlas) :is(h2,h3,p) {margin:0;color:inherit}
+.hike-heading,.atlas-heading,.hike-stations,.atlas-paper {
+  position:absolute;left:var(--edge);opacity:var(--text-in,1);text-shadow:0 2px 12px #04214375;
+}
+.hike-heading,.atlas-heading {top:13%;width:min(35vw,64svh);display:flex;flex-direction:column;gap:1.5svh}
+.atlas-heading {width:min(39vw,72svh)}
+.trail-story :is(.hike-heading,.atlas-heading) h2 {
+  position:relative;width:100%;aspect-ratio:3;margin-left:-.85vw;transform:rotate(-4deg);
+  color:transparent;font-size:1px;text-shadow:none;
+}
+.trail-story :is(.hike-heading,.atlas-heading) h2::before {
+  content:"";position:absolute;inset:0;background:url("./wild-road.webp") center/contain no-repeat;
+  filter:brightness(0) invert(1) drop-shadow(0 2px 6px #04255226);
+}
+.trail-story .atlas-heading h2::before {background-image:url("./wild-work.webp")}
+.trail-story :is(.hike-heading,.atlas-heading) h2::after {
+  content:"";position:absolute;width:10%;height:30%;top:-8%;right:-3%;
+  background:url("./rays.svg") center/contain no-repeat;
+}
+.hike-heading span,.atlas-heading p {font-size:clamp(13px,1.1vw,19px);letter-spacing:.13em;line-height:1.6}
+.hike-heading span,.atlas-heading p:first-child {display:flex;align-items:center;gap:12px}
+.hike-heading span::before,.atlas-heading p:first-child::before {
+  content:"";display:block;width:31px;height:31px;background:url("./bearing.svg") center/contain no-repeat;
+}
+.atlas-heading p:first-child {position:absolute;bottom:104%;font-size:13px}
+.atlas-heading i {font-family:var(--site-mono);color:var(--sun);font-style:normal}
+.hike-stations,.atlas-paper {top:48%;width:min(33vw,26em);font-size:clamp(15px,1.18vw,21px)}
+.trail-story :is(.hike-caption p:first-child,.atlas-paper .atlas-leaf) {
+  display:flex;align-items:center;gap:13px;color:var(--sun);font-size:.94em;line-height:1.55;letter-spacing:.16em;font-weight:600;
+}
+.hike-caption p:first-child::before,.atlas-leaf::before {
+  content:"";width:34px;height:3px;background:var(--sun);border-radius:85% 22% 65% 22%;transform:rotate(-5deg);
+}
+.trail-story :is(.hike-stations,.atlas-paper) h3 {
+  font:600 clamp(25px,min(2.48vw,4.85svh),46px)/1.45 var(--site-serif);
+  margin:1.25svh 0 .9svh;letter-spacing:.045em;
+}
+.trail-story .atlas-paper article:first-child h3 {margin-left:-.48em}
+.hike-caption p:last-child,.atlas-paper h3+p {font-size:inherit;font-weight:500;line-height:1.88;letter-spacing:.055em;text-wrap:pretty}
+.hike-stations .hike-sign,.atlas-paper a {
+  display:inline-flex;align-items:center;justify-content:center;gap:1.4em;
+  height:clamp(46px,6.5svh,66px);padding:0 1.6em 0 1.9em;margin-top:3svh;
+  text-decoration:none;text-shadow:none;color:var(--ink);background:var(--sun);border-radius:50px;
+  font-weight:700;letter-spacing:.11em;font-size:clamp(15px,1.12vw,21px);
+}
+.hike-stations .hike-sign span,.atlas-paper a span {font-size:1.35em;transition:transform .22s ease}
+.hike-console,.trail-view {opacity:var(--text-in,1)}
+.hike-console {
+  position:absolute;inset:auto 5vw 4.4% 9vw;display:flex;gap:22px;align-items:center;
+}
+.hike-console button,.trail-view {
+  display:inline-flex;align-items:center;justify-content:center;color:white;background:transparent;
+  border:0;min-height:44px;min-width:44px;padding:0;font-size:15px;font-weight:600;letter-spacing:.07em;
+}
+.hike-console [data-back],.trail-view {
+  border-radius:50%;border:1px solid #fffd;font-size:20px;background:#032f5145;
+}
+.trail-view {position:absolute;right:5vw;top:6%}
+.trail-view svg {width:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round}
+.trail-view[aria-pressed=true] svg:first-child,.trail-view[aria-pressed=false] svg:last-child {display:none}
+.hike-console [data-back]:disabled {opacity:.45;cursor:default}
+.hike-console [data-next] {gap:12px;margin-left:auto;text-shadow:0 1px 5px #00375d}
+.hike-console [data-next] span {font-size:22px}
+.hike-index {display:flex;align-items:center;gap:clamp(15px,3vw,66px)}
+.hike-index button {position:relative;font-variant-numeric:tabular-nums}
+.hike-index button+button::before {
+  position:absolute;content:"";right:100%;width:clamp(15px,3vw,66px);height:1px;background:#ffffff8c;
+}
+.hike-index button[aria-current] {color:var(--sun)}
+.hike-index button[aria-current]::after {
+  content:"";position:absolute;inset:78% 25% auto;height:3px;border-radius:90% 40%;
+  transform:rotate(-6deg);background:currentColor;
+}
+.hike-basic {position:absolute;bottom:3%;left:var(--edge);display:flex;gap:1em}
+.hike-basic a {color:white}
+
+/* Both routes use the same four coordinates along the path in the valley. */
+.atlas-line,.atlas-signs,.trail-overview nav {
+  position:absolute;left:44%;top:13%;width:50%;height:75%;opacity:var(--text-in,1);
+}
+.atlas-line {fill:none;stroke:#fffde9;stroke-width:3;stroke-dasharray:3 10;stroke-linecap:round;filter:drop-shadow(0 1px 3px #01233b);pointer-events:none}
+.atlas-line path {vector-effect:non-scaling-stroke}
+.trail-story [data-pin] {
+  position:absolute;transform:translate(-30%,-50%) rotate(-3deg);
+  display:flex;align-items:center;gap:.72em;min-height:46px;padding:0 1.25em 0 .7em;
+  border:0;border-radius:50px;background:var(--site-paper);color:var(--site-ink);box-shadow:0 4px 14px #0018343d;
+  font-size:clamp(14px,1.1vw,19px);letter-spacing:.06em;white-space:nowrap;
+  text-decoration:none;font-weight:700;transition:transform .24s ease,background-color .24s ease;
+}
+.trail-story [data-pin] small {font-size:.84em;border:1px solid currentColor;border-radius:50%;width:2em;aspect-ratio:1;display:grid;place-items:center}
+.trail-story [data-pin="0"] {left:32.5%;top:85.833%}
+.trail-story [data-pin="1"] {left:53.5%;top:56.667%}
+.trail-story [data-pin="2"] {left:25.375%;top:34.167%}
+.trail-story [data-pin="3"] {left:71.875%;top:10.333%}
+.trail-story [data-pin][aria-pressed=true] {background:var(--sun);transform:translate(-30%,-50%) rotate(-5deg) scale(1.09)}
+@media(hover:hover) {
+  .trail-story [data-pin]:hover,.hike-stations .hike-sign:hover,.atlas-paper a:hover {background:#ffe88b}
+  .hike-stations .hike-sign:hover span,.atlas-paper a:hover span {transform:translate(3px,-3px)}
+  .trail-view:hover,.hike-console button:enabled:hover {color:var(--sun);border-color:var(--sun)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .trail-overview:not([hidden])::before,.trail-overview nav,.trail-overview .atlas-line,.atlas-paper article {animation:trail-arrive .42s ease-out}
+  .hike-stations article {animation:trail-arrive .26s ease-out}
+}
+@keyframes trail-arrive {from{opacity:0}}
+@media(max-aspect-ratio: 4/3) {
+  .hike-stations,.atlas-paper {width:40vw}
+  .hike-heading,.atlas-heading {width:41vw;top:16%}
+  .trail-art i {background-position:64% center}
+}
+@media(max-aspect-ratio:1/1) {
+  hike-tour,.work-atlas {--edge:8vw;min-height:570px}
+  .trail-art i {background-position:72% center}
+  .trail-art i:nth-child(2) {background-position:75% center}
+  .trail-overview::before,.work-atlas::before {background-position:65% center}
+  hike-tour::before,.work-atlas::after {
+    background:linear-gradient(#032954a6,#06337069 20%,transparent 34%,transparent 43%,#03254abc 69%,#001b34ed);
+  }
+  .hike-heading,.atlas-heading {top:6.5%;width:min(70vw,42svh);gap:1svh}
+  .atlas-heading {top:8%}
+  .atlas-heading p:first-child {bottom:100%;font-size:11px}
+  .hike-heading span,.atlas-heading p {font-size:13px}
+  .hike-heading span::before,.atlas-heading p:first-child::before {width:23px;height:23px}
+  .trail-view {top:4%;right:5%}
+  .hike-stations,.atlas-paper {top:auto;bottom:12.8%;width:min(84vw,26em);font-size:clamp(14px,1.95svh,19px)}
+  .atlas-paper {bottom:6.7%}
+  .trail-story :is(.hike-stations,.atlas-paper) h3 {font-size:clamp(22px,3.25svh,34px);margin:.75svh 0}
+  .hike-caption p:last-child,.atlas-paper h3+p {line-height:1.72}
+  .hike-stations .hike-sign,.atlas-paper a {height:44px;margin-top:2svh;font-size:14px}
+  .hike-console {bottom:2.5%;left:5vw;right:5vw;gap:1vw}
+  .hike-console button {font-size:13px;min-width:max(36px,7vw);letter-spacing:0}
+  .hike-console button[data-back] {font-size:18px;min-width:42px;min-height:42px}
+  .hike-console [data-next] {gap:5px;white-space:nowrap}
+  .hike-console [data-next] span {font-size:18px}
+  .hike-index {gap:2vw}
+  .hike-index button+button::before {width:2vw}
+  .atlas-line,.atlas-signs,.trail-overview nav {left:4%;top:26%;width:88%;height:35%}
+  .trail-story [data-pin] {font-size:13px;padding:0 .9em 0 .55em;min-height:40px;gap:.4em}
+  .trail-story [data-pin="1"] {left:64%}
+  .trail-story [data-pin="3"] {left:69%}
+}
+@media(max-width:355px) {
+  .hike-console {left:4%;right:4%}
+  .hike-index button {min-width:31px}
+  .hike-console [data-next] {font-size:12px}
+}
+@media(max-height:720px) and (max-aspect-ratio:1/1) {
+  .hike-heading,.atlas-heading {width: min(64vw,35svh)}
+  .hike-stations {bottom:12%}
+  .atlas-line,.atlas-signs,.trail-overview nav {top:23%;height:32%}
+  .hike-caption p:last-child,.atlas-paper h3+p {line-height:1.55}
+  .hike-console {bottom:1%}
+}
+@media(max-height:625px) and (min-aspect-ratio:1001/1000) {
+  .hike-heading,.atlas-heading {top:11%;width:min(40vw,57svh)}
+  .hike-stations,.atlas-paper {top:41%;font-size:14px;width:40vw}
+  .hike-console {bottom:2%}
+  .hike-stations .hike-sign,.atlas-paper a {margin-top:1.5svh;height:44px}
+  .hike-caption p:last-child,.atlas-paper h3+p {line-height:1.6}
+  .trail-story :is(.hike-stations,.atlas-paper) h3 {font-size:22px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .trail-story [data-pin],.hike-stations .hike-sign span,.atlas-paper a span {transition:none}
+}
+@media(forced-colors:active) {
+  .trail-story :is(.hike-heading,.atlas-heading) h2 {font-size:6vw;color:CanvasText}
+  .trail-story :is(.hike-heading,.atlas-heading) h2::before {display:none}
+}
+
+/* The camera stays in the cover until the last step. Text scrolls over it. */
+.trail-story .wild-still img {transform:none;object-position:72% 48%}
+.trail-reel {display:none;position:absolute;inset:0;z-index:-3;width:100%;height:100%;pointer-events:none}
+[data-walking] .trail-reel {display:block}
+[data-walking] .wild-still,[data-walking] .trail-art {display:none}
+[data-walking] hike-tour {background:transparent}
+.trail-story:has([data-travel]) .wild-cover {height:100svh}
+#journey-title[data-travel] {height:430svh}
+#journey-title[data-travel] .hike-heading {translate:0 var(--arrival,0)}
+#journey-title[data-travel] .hike-stations {
+  translate:0 var(--caption-offset,0);opacity:var(--caption-alpha,1);
+}
+#journey-title[data-travel] .hike-stations article {animation:none}
+#journey-title[data-travel] .hike-console::after {
+  content:"";position:absolute;left:0;right:0;top:calc(100% + 1.1svh);height:2px;
+  background:linear-gradient(to right,var(--site-sun) var(--path),#ffffff38 var(--path));pointer-events:none;
+}
+.trail-story:has([data-travel]) .wild-copy {translate:0 calc(-16svh * var(--departure,0))}
+.trail-story:has([data-travel]) .wild-cover::before {
+  opacity:var(--sky-shade,1);
+  background:linear-gradient(#002b6340,transparent 25%,transparent 73%,#06203399),
+    radial-gradient(ellipse 56% 55% at 11% 45%,#00336970,transparent 87%);
+}
+/* Keep a continuous dark horizon when the moving camera is disabled. */
+.trail-story:not([data-walking]) .trail-life {
+  background:linear-gradient(#031f3e,transparent 25%,transparent 74%,#031f3e),var(--valley);
+}
+.trail-story:not([data-walking]) hike-tour,.trail-story:not([data-walking]) .work-atlas {background-color:#031f3e}
+.trail-story:not([data-walking]) .trail-art {mask-image:linear-gradient(black 80%,transparent)}
+.trail-story:not([data-walking]) .work-atlas::before {mask-image:linear-gradient(transparent,black 23%)}
+/* A single painted valley remains in view from the last step through the map. */
+.trail-story {
+  --valley-shade:linear-gradient(90deg,#02274cc9,#062f5966 36%,transparent 64%),
+    linear-gradient(#03275233,transparent 27%,transparent 71%,#001d39ab);
+  --valley:var(--valley-shade),url("./wild-vista.webp") 62% 50% / cover no-repeat;
+}
+.trail-story[data-walking] .wild-cover::after {
+  position:absolute;content:"";inset:0;pointer-events:none;background:var(--valley-shade);
+  opacity:calc(1 - var(--sky-shade,1));
+}
+.trail-story[data-walking] :is(.work-atlas,.trail-life) {background:transparent}
+.trail-story[data-walking] .work-atlas::before,.trail-story[data-walking] .work-atlas::after {content:none}
+.trail-life {
+  --sun:var(--site-sun);
+  position:relative;z-index:1;display:grid;grid-template-columns:42% 58%;align-items:center;
+  box-sizing:border-box;overflow-x:clip;height:100svh;min-height:510px;padding:0 6vw 0 9vw;scroll-margin-top:0;
+  color:var(--site-paper);background:var(--valley);font-family:var(--site-sans);
+}
+.life-heading {text-shadow:0 2px 12px #04214375;position:relative}
+.trail-story .life-heading h2 {
+  position:relative;margin:3svh 0 4svh -.5vw;width:min(30vw,56svh);aspect-ratio:3.2;
+  color:transparent;font-size:1px;text-shadow:none;transform:rotate(-4deg);
+}
+.life-heading h2::before {
+  position:absolute;content:"";inset:0;background:url("./wild-life.webp") center/contain no-repeat;
+  filter:brightness(0) invert(1) drop-shadow(0 2px 6px #04255226);
+}
+.life-heading h2::after {
+  content:"";position:absolute;width:12%;aspect-ratio:1;top:-9%;right:-7%;background:url("./rays.svg") center/contain no-repeat;
+}
+.trail-story .life-heading p {margin:0;color:inherit;font-size:clamp(15px,1.35vw,26px);font-weight:500;line-height:1.75;letter-spacing:.13em}
+.life-heading>span {display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.14em;color:var(--sun)}
+.life-heading>span::before {content:"";width:31px;height:31px;background:url("./bearing.svg") center/contain no-repeat}
+.life-heading>span::after {content:"";height:3px;width:40px;background:currentColor;border-radius:90% 25%;transform:rotate(-5deg)}
+trail-album {display:grid;justify-items:center;align-content:center;min-width:0;gap:clamp(32px,7svh,92px)}
+trail-album [hidden] {display:none}
+.life-prints {
+  position:relative;width:min(24vw,43svh,580px);aspect-ratio:3/4;touch-action:pan-y pinch-zoom;
+  user-select:none;cursor:pointer;isolation:isolate;
+}
+.life-prints figure {
+  box-sizing:border-box;position:absolute;inset:0;margin:0;padding:3% 3% 7%;background:var(--site-paper);
+  box-shadow:0 3px 6px #04112438,0 14px 32px #02193454;
+  opacity:0;pointer-events:none;transform:scale(.78);
+}
+.life-prints img[src*="about-07"] {object-position:26% 50%}
+.life-prints img {display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.life-prints figure[data-side="0"],trail-album:not([ready]) figure:first-child {
+  z-index:3;opacity:1;pointer-events:auto;transform:rotate(-3deg);
+}
+.life-prints figure:is([data-side="-1"],[data-side="1"]) {opacity:1;pointer-events:auto;z-index:2}
+.life-prints figure[data-side="-1"] {transform:translate(calc(-46% * var(--spread,1)),4%) rotate(calc(-10deg * var(--spread,1))) scale(.87)}
+.life-prints figure[data-side="1"] {transform:translate(calc(46% * var(--spread,1)),3%) rotate(calc(9deg * var(--spread,1))) scale(.88)}
+.life-pager {display:flex;align-items:center;gap:clamp(10px,1.1vw,26px);text-shadow:0 1px 3px #03234e,0 1px 8px #03234e}
+.life-pager button {
+  display:grid;place-items:center;box-sizing:border-box;color:inherit;cursor:pointer;
+  background:#042c56ac;border:1px solid #ffffffb3;width:44px;height:44px;padding:0;border-radius:50%;font:22px/1 sans-serif;
+}
+.life-pager button[hidden] {display:none}
+.life-count {position:relative;min-width:6em;text-align:center;white-space:pre;font:600 clamp(14px,1.1vw,20px)/1.5 var(--site-mono);letter-spacing:.06em}
+.life-count::before {
+  position:absolute;content:"";z-index:-1;inset:-60% -40%;
+  background:radial-gradient(ellipse,#002245b8,transparent 70%);
+}
+.life-pager [data-play]::before {content:"";width:10px;height:13px;box-sizing:border-box;border-inline:3px solid}
+.life-pager [data-paused]::before {width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:none;margin-left:3px}
+.life-pager button:is(:hover,:focus-visible) {color:var(--site-ink);background:var(--sun);border-color:var(--sun)}
+@media(prefers-reduced-motion:no-preference) {
+  trail-album[ready] figure {transition:transform .58s cubic-bezier(.2,.7,.2,1),opacity .36s}
+  trail-album[ready] figure::after {transition:opacity .3s}
+}
+@media(max-aspect-ratio:1/1) {
+  .trail-story {
+    --valley-shade:linear-gradient(#032954bd,#06337080 20%,transparent 34%,transparent 43%,#03254abc 69%,#001b34ed);
+    --valley:var(--valley-shade),url("./wild-vista.webp") 65% center / cover no-repeat;
+  }
+  .trail-life {grid-template-columns:100%;align-content:center;gap:6svh;min-height:570px;padding:0 8vw}
+  .life-heading>span {font-size:12px}
+  .life-heading {isolation:isolate;text-shadow:0 1px 3px #022344,0 2px 10px #012245}
+  .life-heading::before {position:absolute;content:"";inset:-45% -7vw;background:radial-gradient(ellipse at 24% 53%,#003565ba,transparent 75%);z-index:-1}
+  .life-heading>span::before {width:23px;height:23px}
+  .trail-story .life-heading h2 {width:min(60vw,36svh);margin:1.5svh 0 2svh -1vw}
+  .trail-story .life-heading p {font-size:clamp(14px,2svh,20px)}
+  .life-prints {width:min(45vw,29svh)}
+  trail-album {gap:4.5svh}
+}
+@media(forced-colors:active) {
+  .trail-story .life-heading h2 {font-size:6vw;color:CanvasText}
+  .life-heading h2::before {display:none}
+}
+[data-walking] hike-tour:has(.trail-overview[hidden])::before {content:none}
+[data-walking] .hike-console::after {opacity:calc(1 - var(--leave,0))}
+[data-walking] .hike-console {text-shadow:0 2px 6px #001329}
+[data-walking] .hike-caption {text-shadow:0 1px 5px #001933,0 2px 16px #00234a}
+[data-walking] .hike-console::before,[data-walking] .hike-caption::after {
+  content:"";position:absolute;inset:-50% -12%;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at center,#001c3bb0,transparent 72%);opacity:var(--leave,0);
+}
+@media(max-aspect-ratio:1/1) {
+  [data-walking] hike-tour::before {background:linear-gradient(#032954a6,#06337068 18%,transparent 33%,transparent 53%,#03254aa8 67%,#001b34ed)}
+  .trail-story:has([data-travel]) .wild-cover::before {background:linear-gradient(#0033636b,#00346269 36%,transparent 59%,transparent 77%,#021e39aa)}
+  .trail-story .wild-copy {top:13%}
+}
+@media(max-height:640px) and (max-aspect-ratio:1/1) {
+  .trail-story .wild-summary,.trail-story .wild-motto {margin-top:1.1svh}
+  .trail-story .wild-copy h1 {width:60vw}
+}

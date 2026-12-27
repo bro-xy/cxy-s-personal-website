@@ -28,20 +28,12 @@ export function Intro() {
     <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
       <Reveal>
         <div className="flex flex-col gap-6">
-          <div className="relative">
-            <div className="absolute -left-3 -top-3 h-full w-full rounded-3xl border-2 border-foreground/10" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line/60 shadow-card">
-              <Image
-                src={portrait}
-                alt="陈熙雅证件照"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
+          <figure className="about-print">
+            <div>
+              <Image src={portrait} alt="陈熙雅的肖像" fill sizes="(max-width: 720px) 60vw, 270px" className="object-cover" />
             </div>
-          </div>
+            <figcaption>{site.name} · 上海</figcaption>
+          </figure>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6">
             {basicInfo.map((item) => (
@@ -61,8 +53,8 @@ export function Intro() {
       <div>
         <Reveal>
           <div>
-            <h2 className="font-display text-5xl font-bold tracking-tight text-foreground sm:text-6xl">
-              {site.name}
+            <h2 className="font-editorial text-3xl font-semibold tracking-tight text-foreground">
+              在学校，也在现场
             </h2>
             <p className="mt-2 font-mono text-sm tracking-[0.2em] text-dim">
               {site.englishName} · {site.personality}

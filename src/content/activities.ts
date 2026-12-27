@@ -1,15 +1,81 @@
 import type { Activity, OtherWork } from "./types";
 
 /** 生成活动照片路径 */
-const photos = (slug: string, count: number) =>
+const photos = (slug: string, count: number, extension = "jpg") =>
   Array.from(
     { length: count },
-    (_, i) => `/images/activities/${slug}/${String(i + 1).padStart(2, "0")}.jpg`,
+    (_, i) => `/images/activities/${slug}/${String(i + 1).padStart(2, "0")}.${extension}`,
   );
 
 export const activities: Activity[] = [
   {
+    slug: "glc",
+    shortName: "奔驰车展",
+    name: "梅赛德斯-奔驰 GLC / GLE 户外车展",
+    role: "督导",
+    period: "2026.10",
+    summary: "在广富林协调展车区的接待和看车路线。",
+    points: [
+      "开场前清点物料，安排接待处和展车区的人员分工",
+      "根据广富林现场的客流调整看车路线，衔接车型讲解和咨询",
+    ],
+    photos: photos("glc", 7, "webp"),
+  },
+  {
+    slug: "launch",
+    shortName: "萌象发布会",
+    name: "萌象品牌发布会暨全国首家展厅开幕仪式",
+    role: "督导",
+    period: "2026.09",
+    summary: "从嘉宾入座到展厅参观，协调发布会各环节的人员和时间。",
+    points: [
+      "按流程表核对舞台、嘉宾席和展厅布置，安排接待人员到岗",
+      "协调嘉宾入场、开幕仪式与展厅参观，提醒各岗位提前就位",
+    ],
+    photos: photos("launch", 4, "webp"),
+  },
+  {
+    slug: "factory",
+    shortName: "工厂落成",
+    name: "纳福希智能工厂落成仪式",
+    role: "督导",
+    period: "2026.09",
+    summary: "在厂区门前和仪式现场之间，协调来宾签到、合影与入座。",
+    points: [
+      "检查签到区、合影区和户外会场的布置，确认各处的引导位置",
+      "协调礼仪接待和来宾入座，按仪式进度调度现场人员",
+    ],
+    photos: photos("factory", 5, "webp"),
+  },
+  {
+    slug: "run",
+    shortName: "健康跑",
+    name: "上海数据集团健康跑",
+    role: "督导",
+    period: "2026.10",
+    summary: "沿途检查路线标识，和各点位的同事一起组织起跑与完赛分流。",
+    points: [
+      "赛前检查起点拱门、围挡和路线标识，安排沿线人员驻点",
+      "协调选手集结与出发，完赛时引导选手分流",
+    ],
+    photos: photos("run", 3, "webp"),
+  },
+  {
+    slug: "moon",
+    shortName: "中秋艺术季",
+    name: "上海小荧星中秋艺术季",
+    role: "督导",
+    period: "中秋",
+    summary: "在舞台和候场区之间，按节目单协调小演员的出场顺序。",
+    points: [
+      "按节目单核对候场顺序，协调叫号、上台和退场",
+      "安排家长与观众入座，演出结束后组织颁奖合影",
+    ],
+    photos: photos("moon", 5, "webp"),
+  },
+  {
     slug: "benz-testdrive",
+    shortName: "奔驰体验",
     name: "上海奔驰纯电 GLC 产品体验活动",
     role: "督导",
     period: "2026.08",
@@ -22,6 +88,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "spinning-top",
+    shortName: "陀螺赛",
     name: "上海市霸旋陀螺挑战赛",
     role: "督导",
     period: "2026.07",
@@ -34,8 +101,9 @@ export const activities: Activity[] = [
   },
   {
     slug: "study-tour",
+    shortName: "研学活动",
     name: "研学课程活动",
-    role: "研学指导老师",
+    role: "督导",
     period: "2026.01",
     summary: "负责研学课程与活动的组织策划与现场执行。",
     points: [
@@ -46,8 +114,9 @@ export const activities: Activity[] = [
   },
   {
     slug: "smg-camping",
+    shortName: "城市露营",
     name: "SMG 青年城市露营交友活动",
-    role: "活动执行",
+    role: "督导",
     period: "2025.10",
     summary: "参与现场统筹、嘉宾对接与氛围引导。",
     points: [
@@ -58,8 +127,9 @@ export const activities: Activity[] = [
   },
   {
     slug: "love-festival",
+    shortName: "青年爱情节",
     name: "虹口青年爱情节",
-    role: "活动执行",
+    role: "督导",
     period: "2025.09",
     summary: "负责现场秩序维护与氛围引导，保障活动流程顺畅推进。",
     points: [
@@ -70,6 +140,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "frog-storytelling",
+    shortName: "演讲比赛",
     name: "小青蛙讲故事演讲比赛",
     role: "督导",
     period: "2025.06 - 2025.08",
@@ -82,8 +153,9 @@ export const activities: Activity[] = [
   },
   {
     slug: "community-festival",
+    shortName: "社区节",
     name: "上海西郊闲人社区节",
-    role: "活动执行",
+    role: "督导",
     period: "2025",
     summary: "协助现场统筹与秩序维护，完成物料管理与嘉宾对接。",
     points: [
@@ -94,8 +166,9 @@ export const activities: Activity[] = [
   },
   {
     slug: "marathon",
+    shortName: "上海马拉松",
     name: "上海马拉松",
-    role: "活动执行",
+    role: "督导",
     period: "2024.12",
     summary: "参与大型赛事现场执行，负责物资分发、秩序维护与氛围引导。",
     points: [
@@ -106,21 +179,41 @@ export const activities: Activity[] = [
   },
 ];
 
+function notePhotos(folder: string, captions: string[]) {
+  return captions.map((alt, index) => ({
+    src: `/images/notes/${folder}/${String(index + 1).padStart(2, "0")}.webp`,
+    alt,
+  }));
+}
+
 export const otherWorks: OtherWork[] = [
   {
-    id: "shop",
-    title: "我的 1688 店铺",
-    description: "我有一家自己经营的 1688 店铺，也在摸索怎样做好一门自己的生意。",
+    id: "spike",
+    title: "SPIKE 编程课",
+    description: "我带孩子们搭模型、写程序。按下运行键，看看模型怎么动，再一起找出和预想不一样的地方。",
+    photos: notePhotos("spike", [
+      "屏幕上的程序和桌上的积木模型", "运行搭好的模型",
+      "一起挑零件、拼搭积木", "在电脑上调试程序",
+    ]),
   },
   {
     id: "tutoring",
     title: "家教辅导",
-    description:
-      "课余教中小学生计算机和数学，根据每个学生的情况调整讲解方式和学习计划。",
+    description: "课余教中小学生计算机和数学。先听孩子讲一遍自己的思路，找到卡住的那一步，再一起把题拆开。",
+    feedback: "这次期中考试进步了很多，她自己也很开心",
+    photos: notePhotos("tutoring", [
+      "辅导时摊在桌上的课本和练习题", "家长发来的期中考试反馈节选",
+    ]),
   },
   {
-    id: "spike",
-    title: "SPIKE 课程老师",
+    id: "shop",
+    title: "我的 1688 相框小店",
+    description: "店里有木色小方框，也有横版摆台。把一句喜欢的话装进框里，放在每天都能看见的地方。",
+    href: "https://shop2a57862444370.1688.com/",
+    photos: notePhotos("shop", [
+      "木色方框与书法画芯", "红底金元宝横版摆台", "桌上的新年小方框",
+      "不同字样的木纹相框", "彩色书法小摆台", "人间富婆招财框", "爆单金色摆台", "新年礼品相框组合",
+    ]),
   },
   {
     id: "procurement",
@@ -133,6 +226,7 @@ export const otherWorks: OtherWork[] = [
 function activityDate(activity: Activity) {
   if (activity.sortDate) return activity.sortDate;
 
+  if (!/^\d{4}/.test(activity.period)) return "";
   const [periodStart] = activity.period.split(" - ");
   const [year, month = "00", day = "00"] = periodStart.split(".");
   return [year, month, day].join("-");

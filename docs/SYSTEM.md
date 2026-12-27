@@ -1,34 +1,61 @@
 # 陈熙雅个人网站系统说明书
 
-这是陈熙雅的公开作品站。首页从她平时做的项目和兼职说起，访客可以继续查看软件开发、项目交付、内容运营、活动和店铺经营经历，也可以选择与自己关注方向对应的简历。
+这是陈熙雅的个人网站。首页从山行和生活照片开始，访客可以先认识她，再了解软件开发、项目交付、测试、内容运营、活动和店铺经营经历。
 
 公开入口为 [nshmpp.cn](http://nshmpp.cn/)。源码和开发历史集中在 [GitHub 仓库](https://github.com/bro-xy/cxy-s-personal-website)。本说明对应仓库版本，线上发布进度见[需求变更文档](REQUIREMENTS-CHANGELOG.md)。
+
+## 视觉与排版
+
+打开[视觉参考](STYLE.html)查看真实的字形、主色与用法。全站用墨蓝 `#103355` 写标题和导航，暖纸白 `#FCFAF3` 作阅读底色，日光黄 `#FFDC64` 标示入口和选中状态。山景上保留白色手写章节标题，橙色留给人物。进入正文后用宋体标题、黑体正文和等宽数字。照片保留原色。
+
+五页共用 `public/trail/theme.css` 的颜色、字体、导航和页脚。`src/app/globals.css` 引入它并映射到 Tailwind 变量。独立版从五个 HTML 直接链接。调整主色时也要核对 `src/app/layout.tsx` 和离线页的 theme-color。调整阅读标题时使用 `--site-heading`。动效沿用 `--site-curve` 和 `--site-enter`，减少动态效果时禁用自动播放。
+
+本站本地加载 Noto Sans SC 和 Noto Serif SC 的 WOFF2 子集，授权和版权信息在同目录的 `OFL.txt`。内文字体保留字重变化，标题用 600。新增内容中缺少的字由系统字体补齐。大量增字时用 FontTools 从两款字体重新提取站点文字，检查手机换行。同步离线版的字体文件和授权。
 
 ## 页面和日常维护入口
 
 | 页面 | 访客能看到什么 | 主要维护位置 |
 | --- | --- | --- |
-| 首页 `/` | 互动花朵封面、首屏介绍、英文名和 MBTI、精选微课、作品集入口、近期活动和生活图集 | `src/content/site.ts`、`src/components/home/` |
+| 首页 `/` | 滚动山行、生活图集、作品地图、精选微课、项目与经历和近期活动 | `src/content/site.ts`、`src/components/home/` |
 | 关于我 `/about` | 自我介绍、教育、实习、学生组织、荣誉和技能 | `src/content/about.ts` |
 | 作品集 `/projects` | 微课与动画获奖作品、企业项目、古诗词小程序和公众号作品 | `src/content/projects.ts` |
-| 兼职与副业 `/activities` | 按年份筛选的现场记录、活动照片和其他副业 | `src/content/activities.ts`、`src/components/activities/` |
+| 兼职与副业 `/activities` | 督导现场记录、SPIKE 编程课、家教反馈、1688 相框小店和采购助理 | `src/content/activities.ts`、`src/components/activities/` |
 | 联系我 `/contact` | 联系渠道、微信二维码、电子名片、两种简历 | `src/app/contact/page.tsx`、`src/content/site.ts`、`public/resume/` |
 
-首页的三张作品入口卡片分别链接到项目页的项目测试、公众号运营和项目开发区。首页和项目页共用古诗词小程序组件。首页从兼职列表读取最新一条记录，照片与兼职页共用轮播组件。可见的多图轮播约每 3.2 秒换一张，访客也可以暂停或手动切换。系统开启减少动态效果时，只提供手动切换。顶栏、首页按钮和页脚的简历入口都指向联系页的 `#resumes`。访客可以下载项目管理版或软件测试版。
+首页的三张作品入口卡片分别链接到项目页的项目测试、公众号运营和项目开发区。首页和项目页共用古诗词小程序组件。首页从兼职列表读取最近三场，兼职页按年份筛选全部现场。两处共用活动目录。桌面按日期和名称选活动，手机用横向日期栏和前后按钮切换，点照片查看原图，支持切换缩略图、横滑、暂停与键盘操作。现场照片每 3.8 秒自动切换。系统开启减少动态效果时，只提供手动切换。顶栏、首页按钮和页脚的简历入口都指向联系页的 `#resumes`。访客可以下载项目管理版或软件测试版。
 
 ## 兼职记录、作品和简历怎么更新
 
-- **活动**。在 `src/content/activities.ts` 新增活动名称、角色、时间、简述和亲自负责的事项。用唯一的 `slug` 标识活动，把照片放在 `public/images/activities/<slug>/` 并在活动条目里引用。暂时只有文字也可以更新，`photos` 使用空数组。时间按 `YYYY` 或 `YYYY.MM` 填写。同月多场活动可以用 `sortDate` 保存 YYYY-MM-DD 格式的排序日期。
-- **副业和作品**。1688 店铺、家教、SPIKE 课程老师及采购助理经历在 `otherWorks`。项目、公众号和视频作品在 `projects.ts`。在 `videoWorks` 中维护作品名、奖项、分工和简介。提供 `video` 后显示站内播放器，可配封面 `poster` 和字幕 `captions`。如果完整版由视频平台托管，在 `watchUrl` 填写观看地址。大型原片保存在原始素材位置，作品站用封面、压缩预览和观看链接展示。
-- **简历和联系**。简历 PDF 放在 `public/resume/`，在 `site.ts` 的 `resumes` 中设置下载名称、说明和路径。更换简历时核对岗位方向、实习日期和浏览器下载结果。改联系方式时同步检查联系页、页脚和电子名片。
+首页「我走过的路」的四站与作品地图的四块路牌在 `src/components/home/journey.tsx`。在这里维护站名、正文、页面链接及站点 ID。封面、四站、生活碎片和作品地图放在同一层 `trail-story` 内，滚动时共用固定的山景。请保留 `src/app/page.tsx` 中的顺序和容器，否则相册与地图之间会露出分割线。顶栏显示姓名，首页主按钮进入关于我。右上角地图按钮在沿途近景和俯瞰全景之间切换。两种视图都使用手绘画稿。作品地图的路牌切换手记，手记内的链接进入项目详情。
+
+`src/components/home/trail-engine.tsx` 使用 Next Script 加载 `public/trail/journey.js`。脚本在原生滚动上用临界阻尼平滑播放进度，按站点 ID 恢复内页返回位置。`paintHiker` 计算脚步落点、膝肘关节和登山杖支撑位置，`landscape` 在同一画布绘制山景、前景草地、树林和木桥。资源为 `public/trail/step-*.webp`，修改开场姿势时要同步重录横竖屏首帧 `dawn.webp`、`dawn-phone.webp`。减少动态效果模式和高度不足一屏时使用按钮选站。样式在 `journey.css`，静态回退四站顺序对应 `wild-forest.webp`、`wild-lake.webp`、`wild-bridge.webp` 和 `wild-dusk.webp`，俯瞰与作品共用 `wild-vista.webp`。标题下方保留可访问的原文，白色笔迹来自透明的 `wild-road.webp`、`wild-life.webp` 和 `wild-work.webp`。更新画稿时核对横竖屏裁切、标题和正文对比度、路牌位置。
+
+生活碎片使用 `src/content/site.ts` 的 `lifePhotos` 和 `src/components/home/life-gallery.tsx`。每张照片填写 src 和 alt，关于我页由 PageHeader 把同一份列表传给 journal-scene。独立版须同时更新首页的照片序列和关于我页的 data-album。山顶暮色之后，`journey.js` 按滚动距离移动人物和草坡，并逐渐拉远 `wild-vista.webp`。首页与关于我生活照每 3.2 秒自动翻页，鼠标悬停不暂停。手动换图后重新计时，点暂停后保持静止直到访客恢复轮播。首页另支持点击、横滑和方向键。减少动态效果时关闭自动翻页，使用静态山景。调整相册高度需同步核对山谷拉远的距离和 `#life`、`#work-atlas` 两处定位。
+
+离线版同步 `个人网站风格重构/index.html` 中的首页结构和相对链接，并更新各内页的站点名称。离线相册与正式站同序，更新时同时检查 `chapter-assets/images/avatar/` 的文件名与格式。将上述脚本、样式、画稿及 `chapter-route.css`、`paper-edge.svg` 复制到其 `trail/` 目录。离线版 `journey.css` 和 `chapter-route.css` 中的纸边遮罩内嵌同一 SVG 的 data URL，避免直接打开本地文件时被浏览器拦截。脚本可以直接加载，无需打包 Three.js。
+
+四个内页使用 `src/components/page-header.tsx` 的 `PageHeader` 与 `ChapterPass`。页首「回到这段山路」返回首页对应站点，页尾依次从关于我走到项目与作品、兼职与副业、联系我，再回到首页。正文与章节跳转样式一起维护在 `public/trail/chapter-route.css`。四张 `folio-<页面名>.webp` 为透明标题笔迹，加载后覆盖 `brush-text` 原文。换标题需同时更新文字与字图。活动页使用 `folio-ford.webp` 木桥，其他站使用 `step-*.webp`。
+
+`public/journal/scenes.js` 控制相册翻页、项目切换、现场照片和页首视差。联系页在 `src/app/contact/page.tsx` 直接渲染邮箱和电话链接，首屏与下方联系方式共用 `src/content/site.ts` 的 `contact` 数据。变更时一并更新独立版 `contact.html`。项目一次只展示当前项，检查小程序截图、微课、IMS 插图与公众号图片的正文锚点。IMS 柱形图仅为装饰。修改素材路径时核对独立预览版 `chapter-assets/images/` 中的对应文件。同步四个独立 HTML 页的标题与页尾链接、`journal/scenes.js` 和 `trail/` 下的样式与画稿。
+
+山行人物使用 `public/trail/step-hiker.webp`。发髻和帽子随上身移动，袖口、手指和杖柄随前臂移动。`prepareHiker` 加载时一次性裁出关节画稿，坐标以 1672 × 941 原画为准。换图时同步校正手肘、握把、膝盖与鞋踝的旋转中心。`landscape` 以行进距离驱动地面和落脚，四个停靠点处双脚接地。调整时检查正向、倒滚、换脚和四站的姿势。录制首帧时用 1728 × 972 与 780 × 1688 的画布，进度归零，只导出山景和人物。
+
+四个内页通过 `RidgeAmbient` 共用首页的无字山景。更新画面时一并替换 `public/trail/` 下横屏和竖屏的 ridge 视频与首帧。模糊与遮罩在 `ambient.css`，宽度不超过 1000 像素时只显示静态背景，避免悬浮控件遮住正文。播放、暂停、减少动态效果和后台暂停在 `ambient.js`。
+
+- **活动**。在 `src/content/activities.ts` 新增活动名称、手机目录简称 shortName、角色、时间、简述和亲自负责的事项。现有活动角色均为督导。用唯一的 `slug` 标识活动，把照片放在 `public/images/activities/<slug>/` 并在活动条目里引用。暂时只有文字也可以更新，`photos` 使用空数组。活动直接使用现场照片，不再要求单独的场景插画。活动目录的布局与交互在 `public/journal/field.css` 和 `field.js`，链接 `/activities#event-<slug>` 直达对应记录。离线预览须同步首页与兼职页的 `field-journal` 结构、脚本、样式和相对素材路径。时间按 `YYYY` 或 `YYYY.MM` 填写。不清楚年份时可以使用“中秋”等原始标记，仅在“全部”末尾显示。新照片按编号存放并给 photos 传入第三个参数 "webp"。同月多场活动可以用 `sortDate` 保存 YYYY-MM-DD 格式的排序日期。
+- **软件测试经历**。在 `src/content/about.ts` 更新求职方向、实习岗位与技能，实习经历可从 `/about#internships` 进入。两项测试项目在 `src/content/projects.ts` 的 `enterpriseProjects`，每项用 `metrics` 分别记录用例、缺陷和修复率。保留提交与发现、百分比与下限的区别。首页作品地图及项目入口摘要分别在 `src/components/home/journey.tsx` 和 `quick-links.tsx`。同步独立版的首页、关于我、作品集和联系页。
+- **副业和作品**。1688 店铺、家教、SPIKE 课程老师及采购助理经历在 `otherWorks`。照片按编号放入 `public/images/notes/<id>/` 并在 notePhotos 中写图注。首页取课堂第三张和其他相册首张作入口。活动页用 #spike、#tutoring 和 #shop 直达，三个相册共用 field-journal 的大图查看器。小店只露出前三张，href 指向店铺。只加入经过隐私处理的课堂照片与反馈摘录，避免放入原始聊天截图。项目、公众号和视频作品在 `projects.ts`。在 `videoWorks` 中维护作品名、奖项、分工和简介。提供 `video` 后显示站内播放器，可配封面 `poster` 和字幕 `captions`。如果完整版由视频平台托管，在 `watchUrl` 填写观看地址。大型原片保存在原始素材位置，作品站用封面、压缩预览和观看链接展示。
+- **简历和联系**。简历 PDF 放在 `public/resume/`，在 `site.ts` 的 `resumes` 中设置下载名称、说明和路径。软件测试版文件名为 `chenxiya-resume-testing.pdf`，独立版使用 `chapter-assets/resume/` 下的同名副本。更换简历时核对岗位方向、实习日期和浏览器实际下载内容，保留另一份简历。改联系方式时同步检查联系页、页脚和电子名片。
 
 ## 开发和发布
 
-项目使用 Next.js App Router、React、TypeScript 和 Tailwind CSS。Framer Motion 用于滚动入场，首页封面由 Three.js 按需渲染。墙角、花茎、花瓣和投影灯光在 `src/components/home/bloom-scene.ts`，封面版式在同目录的 `cover.module.css`。桌面指针使用太阳图案，移动指针或触碰屏幕会改变光向与花冠朝向。减少动态效果模式下直接切换朝向。WebGL 加载前或不可用时展示场景静态图 `public/images/demos/flower/wall-garden.webp`。照片和 PDF 由 `public/` 提供。页面内容主要从 `src/content/` 读取。全站滚动网格由 `src/components/background.tsx` 加载。配色在 `src/app/globals.css`，首页、兼职和简历区的样式在 `src/app/personal.css`。
+项目使用 Next.js App Router、React、TypeScript 和 Tailwind CSS。Framer Motion 用于滚动入场。「向野而生」的横屏与竖屏分别使用 `public/trail/dawn.webp` 和 `dawn-phone.webp`。首页标题保留 HTML 文字，笔触来自 `ink.webp`，换标题须同步替换字图。导航图案为 `peak.svg`，微课配图为 `autumn.webp`。封面的排版和入场效果在 `cover.css`，花瓣与指针交互在 `breeze.js`。切到后台、封面离开视野或按下暂停时停绘。系统偏好减少动态效果时默认暂停。照片和 PDF 由 `public/` 提供，内容主要从 `src/content/` 读取。独立 HTML 预览使用同名 trail 资源，生活照路径指向 chapter-assets。首页、兼职和简历区的基础样式在 `src/app/personal.css`。
 
-小花开场位于 `src/components/home/flower-intro.tsx`。访客可从首屏花朵下方的「看小花开场」打开，也可以随时跳过。首页「精选微课」从作品集的微课条目读取名称和奖项。
+首页「精选微课」从作品集的微课条目读取名称和奖项。
 
-关于我、作品集、兼职与副业及联系页共用 `src/components/page-header.tsx`。在相应页面的 `links` 中维护页内目录，锚点对应正文的分区 ID。太阳指针图案在 `public/sun-cursor.svg`。
+关于我、作品集、兼职与副业及联系页共用 `src/components/page-header.tsx`。页首使用照片或小程序双屏实图，版式位于同目录的 `chapters.css`。在相应页面的 `links` 中维护页内目录，锚点对应正文的分区 ID。本地重构预览的四个 HTML 共用 `chapters.css` 和 `chapters.js`，静态照片、二维码、两份简历与名片从 `chapter-assets/` 读取。
+
+内页互动组件在 `public/journal/scenes.js`，动效样式在同目录的 `scenes.css`。关于页翻照片，作品页切换展台并跳转作品，联系页直接展示电话和邮箱。兼职页首展示一张真实活动照，点击进入对应记录。如果更换活动，需要一起更新 `trailhead()` 的图片、说明与活动锚点。静态预览在 `个人网站风格重构/journal/` 使用相同组件与图像。图片轮播支持暂停、按钮和横滑，跟随系统减少动态效果偏好。
 
 本地用 Node.js 20.9 或更高版本。首次运行时执行 `npm ci`，用 `npm run dev` 预览。改完后运行 `npm run lint` 和 `npm run build`，再检查受影响页面在桌面和手机上的显示。修改活动时实际切换筛选和照片。修改简历时实际下载 PDF。
 

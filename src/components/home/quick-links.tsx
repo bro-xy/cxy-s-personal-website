@@ -1,15 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, ClipboardCheck, Code, GraduationCap, Megaphone, Store } from "lucide-react";
+import { ArrowUpRight, ClipboardCheck, Code, Megaphone } from "lucide-react";
 import { otherWorks, recentActivities } from "@/content";
 import { videoWorks } from "@/content/projects";
-import { ActivityPhotos } from "@/components/activities/activity-photos";
+import { ActivityLog } from "@/components/activities/activity-log";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 
 const fieldLinks = [
   {
     title: "项目测试",
-    description: "IMS 销量报表和经销商管理平台的功能测试、用例设计与验收。",
+    description: "在 IMS 报表里复算销量，在经销商管理平台验证订单审批、返利和核销。",
     href: "/projects#project-testing",
     icon: ClipboardCheck,
   },
@@ -25,27 +26,9 @@ const fieldLinks = [
     href: "/projects#project-development",
     icon: Code,
   },
-  {
-    title: "我的 1688 店铺",
-    description: otherWorks.find((work) => work.id === "shop")?.description,
-    href: "/activities#shop",
-    icon: Store,
-  },
-  {
-    title: "家教辅导",
-    description: "辅导中小学生计算机和数学。",
-    href: "/activities#tutoring",
-    icon: BookOpen,
-  },
-  {
-    title: "SPIKE 课程老师",
-    href: "/activities#spike",
-    icon: GraduationCap,
-  },
 ];
 
 export function QuickLinks() {
-  const latest = recentActivities[0];
   const microcourse = videoWorks.find((work) => work.format === "微课");
 
   return (
@@ -77,20 +60,20 @@ export function QuickLinks() {
             </Reveal>
           ))}
         </div>
-        {latest && (
-          <article className="home-latest">
-            <ActivityPhotos name={latest.name} photos={latest.photos} className="home-latest-photo" />
-            <div className="home-latest-copy">
-              <p className="editorial-eyebrow">最近的兼职现场</p>
-              <p className="editorial-date">{latest.period} · {latest.role}</p>
-              <h3>{latest.name}</h3>
-              <p>{latest.summary}</p>
-              <Link href="/activities#activity-log" className="site-text-link">
-                查看兼职记录 <ArrowUpRight aria-hidden size={16} />
+        <ActivityLog activities={recentActivities.slice(0, 3)} preview />
+        <div className="home-notes">
+          {otherWorks.map(({ id, title, photos }) => {
+            if (!photos?.length) return null;
+            const cover = id === "spike" ? photos[2] ?? photos[0] : photos[0];
+            return (
+              <Link key={id} href={`/activities#${id}`}>
+                <Image src={cover.src} alt={cover.alt} width={460} height={310}
+                  sizes="(max-width:660px) 32vw, 360px" />
+                <strong>{title}<span aria-hidden="true">↗</span></strong>
               </Link>
-            </div>
-          </article>
-        )}
+            );
+          })}
+        </div>
       </Container>
     </section>
   );

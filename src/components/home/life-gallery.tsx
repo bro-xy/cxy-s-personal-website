@@ -1,28 +1,30 @@
+import { createElement } from "react";
+import Image from "next/image";
 import { lifePhotos } from "@/content";
-import { Reveal } from "@/components/ui/reveal";
-import { Section } from "@/components/ui/section";
-import { DepthCarousel } from "@/components/ui/depth-carousel";
 
 export function LifeGallery() {
-  const items = lifePhotos.map((src, i) => ({
-    src,
-    alt: `生活照片 ${i + 1}`,
-  }));
-
   return (
-    <Section
-      className="overflow-x-clip"
-      eyebrow="生活碎片"
-      title="徒步、旅行，还有一些日常"
-    >
-      <Reveal>
-        <DepthCarousel
-          items={items}
-          cardWidth={300}
-          cardHeight={400}
-          autoplayDelay={2800}
-        />
-      </Reveal>
-    </Section>
+    <section id="life" className="trail-life" aria-labelledby="life-title">
+      <div className="life-heading">
+        <span aria-hidden="true">02</span>
+        <h2 id="life-title">生活碎片</h2>
+        <p>徒步、旅行，还有一些日常</p>
+      </div>
+      {createElement("trail-album", { role: "region", "aria-label": "生活照片", "aria-roledescription": "轮播" },
+        <div className="life-prints">
+          {lifePhotos.map(({ src, alt }) => (
+            <figure key={src}>
+              <Image src={src} alt={alt} width={720} height={960} sizes="(max-aspect-ratio:1/1) 58vw, 25vw" />
+            </figure>
+          ))}
+        </div>,
+        <div className="life-pager" hidden>
+          <button type="button" data-prev="" aria-label="上一张照片">←</button>
+          <span className="life-count" />
+          <button type="button" data-forward="" aria-label="下一张照片">→</button>
+          <button type="button" data-play="" aria-label="暂停轮播" />
+        </div>
+      )}
+    </section>
   );
 }

@@ -1,6 +1,11 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { ShapeGrid } from "@/components/ui/shape-grid";
 
 export default function Background() {
+  const pathname = usePathname();
+  if (["/about", "/projects", "/activities", "/contact"].includes(pathname)) return null;
   return (
     <div
       aria-hidden

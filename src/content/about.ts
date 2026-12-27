@@ -9,6 +9,7 @@ export const basicInfo: { label: string; value: string }[] = [
   { label: "籍贯", value: "浙江义乌" },
   { label: "学历", value: "本科在读" },
   { label: "学校", value: "上海第二工业大学 · 软件工程" },
+  { label: "求职方向", value: "软件测试工程师（实习）" },
   { label: "期望城市", value: "上海" },
   { label: "当前状态", value: "周中实习 + 周末多场景实践中" },
 ];
@@ -25,22 +26,18 @@ export const intro: TextSegment[][] = [
     { text: "我性格外向，做事爽快，平时也挺随性。喜欢自由，也喜欢大自然，有空就想出去走走。" },
   ],
   [
-    { text: "专业上我聚焦" },
-    { text: "项目交付与质量保障", bold: true },
-    { text: "：在" },
+    { text: "我在" },
     { text: "阙天商务", bold: true },
-    { text: "担任" },
-    { text: "项目助理兼测试", bold: true },
-    { text: "期间，全程参与" },
-    { text: "IMS 销量报表系统、经销商管理平台", bold: true },
-    { text: "从需求对接、进度跟进到测试验收的完整周期 —— 既能和客户对齐业务口径、用 Jira 看板盯紧开发节点，也能独立输出测试用例、主导功能测试、撰写用户培训手册，把项目推进到平稳上线。" },
+    { text: "做" },
+    { text: "软件测试实习生", bold: true },
+    { text: "。测试 IMS 销量报表时，我会从经销商的原始销售数据算起，再和系统给出的数字逐项核对。到了经销商管理平台，我还要跟着一张订单走完审批流程，检查返利怎么算、不同角色能看到哪些数据。" },
   ],
   [
-    { text: "课堂之外我始终保持多线运转：周中在公司深耕项目与测试能力，周末就切换到线下活动场 —— 做过" },
-    { text: "品牌活动督导、赛事执行、研学指导老师", bold: true },
+    { text: "周中在公司做项目和测试，周末我常去活动现场。我做过" },
+    { text: "品牌活动、赛事和研学活动的现场督导", bold: true },
     { text: "，也带过家教、运营过" },
     { text: "多个官方公众号", bold: true },
-    { text: "。我还有自己的 1688 店铺，平时也担任 SPIKE 课程老师。这些经历让我有机会在不同场合跟不同的人一起做事。" },
+    { text: "。我还有自己的 1688 相框小店，平时也担任 SPIKE 课程老师。这些经历让我有机会在不同场合跟不同的人一起做事。" },
   ],
   [
     { text: "我还从零到一独立策划开发了" },
@@ -52,7 +49,7 @@ export const intro: TextSegment[][] = [
 export const education: Education[] = [
   {
     school: "上海第二工业大学",
-    degree: "本科",
+    degree: "本科（专升本）",
     major: "软件工程",
     period: "2025.09 - 2027.06",
     courses: [
@@ -103,14 +100,13 @@ export const studentOrgs: Role[] = [
 export const internships: Role[] = [
   {
     org: "上海阙天商务信息咨询有限公司",
-    role: "项目助理兼测试",
+    role: "软件测试实习生",
     period: "2024.06 - 2025.03 / 2026.03 - 至今",
     highlight: true,
     points: [
-      "核心经历：IMS 销量报表系统、经销商管理平台的全流程测试与项目管理均由此积累",
-      "协调开发、客户等多方资源，跟进项目进度，按计划推进交付",
-      "通过 Jira 看板跟进开发进度、协调迭代节奏，定期向项目经理同步进展",
-      "整理归档项目文档，监控关键节点、参与系统测试并跟进缺陷修复",
+      "参与 IMS 销量报表系统和经销商管理平台的需求评审，梳理业务规则，编写测试计划和用例",
+      "执行 Web 功能测试，记录缺陷，协助开发定位问题并跟进修复和回归测试",
+      "用 Jira 跟进项目进度，协调开发与客户，整理归档测试报告、验收材料和项目文档",
     ],
   },
   {
@@ -217,27 +213,29 @@ export const honors: Honor[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "测试技能",
+    category: "测试方法与实践",
     level: "熟练掌握",
-    items: [
-      "自动化测试",
-      "单元测试",
-      "功能测试",
-      "接口测试",
-      "测试用例设计",
-      "测试计划与报告",
-      "用户操作手册编写",
-    ],
+    items: ["Web / H5 / 小程序测试", "服务端接口测试", "单元测试", "等价类划分", "边界值分析", "场景法", "判定表", "缺陷跟踪与回归", "测试左移与右移"],
+  },
+  {
+    category: "自动化与持续集成",
+    level: "熟悉",
+    items: ["Python / 面向对象编程", "Requests", "Pytest", "Selenium", "Logging", "Jenkins"],
+  },
+  {
+    category: "数据库与数据核验",
+    level: "熟悉",
+    items: ["MySQL", "Oracle", "SQL 多表查询", "Redis 缓存测试", "Excel / VLOOKUP", "WPS"],
+  },
+  {
+    category: "测试与协作工具",
+    level: "熟练掌握",
+    items: ["Git", "Postman", "JMeter", "Jira", "Xshell", "Navicat"],
   },
   {
     category: "项目与文档",
     level: "熟练掌握",
-    items: ["需求分析", "项目进度管理", "节点监控", "跨团队协调"],
-  },
-  {
-    category: "工具与语言",
-    level: "熟悉",
-    items: ["MySQL", "Python", "Excel / WPS", "SQL 查询验证"],
+    items: ["需求分析", "项目进度管理", "跨团队协调", "测试计划与报告", "用户操作手册编写"],
   },
   {
     category: "内容创作",
@@ -247,7 +245,7 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "前后端开发",
     level: "了解",
-    items: ["Java", "Spring", "Vue", "Redis", "MongoDB"],
+    items: ["Java", "Spring", "Vue", "MongoDB"],
   },
 ];
 
@@ -258,4 +256,4 @@ export const certificates: string[] = [
 ];
 
 export const selfEvaluation =
-  "长期在学生组织、项目助理和活动统筹中做协调推进的工作，盯进度、控节点、对结果负责；熟悉 Jira 看板与 AI 辅助等协作工具，软件工程背景让我能和技术团队顺畅对话。";
+  "遇到报表数字对不上时，我会先确认计算规则，再查数据、复算金额，把差异和复现步骤整理给开发。修复后，我会把受影响的流程再跑一遍，和项目组说清楚还有哪些风险。";

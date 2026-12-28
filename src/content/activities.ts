@@ -44,7 +44,7 @@ export const activities: Activity[] = [
     shortName: "冬季盛典",
     name: "小荧星冬季少儿艺术盛典",
     role: "督导",
-    period: "2026",
+    period: "2026.12",
     summary: "从大厅集合到舞台谢幕，协调小演员分组、候场和合影。",
     points: [
       "按节目顺序组织各组小演员集合，与带队老师确认人数和候场位置",
@@ -59,10 +59,10 @@ export const activities: Activity[] = [
     name: "梅赛德斯-奔驰 GLC / GLE 户外车展",
     role: "督导",
     period: "2026.10",
-    summary: "在广富林协调展车区的接待和看车路线。",
+    summary: "在广富林车展安排人员分工，和销售老师对接试驾邀请与现场引导。",
     points: [
-      "开场前清点物料，安排接待处和展车区的人员分工",
-      "根据广富林现场的客流调整看车路线，衔接车型讲解和咨询",
+      "安排各岗位的工作，确认人员到岗，协调现场秩序与岗位衔接",
+      "与销售老师确认试驾安排，邀请有意向的观众试驾并做好现场引导",
     ],
     photos: photos("glc", 7, "webp"),
   },
@@ -297,5 +297,4 @@ const supervisorRecords = activities.filter(({ role }) => role === "督导");
 export const supervision = {
   count: supervisorRecords.length,
   categories: [...new Set(supervisorRecords.map(({ category }) => category))],
-  photos: supervisorRecords.reduce((total, record) => total + record.photos.length, 0),
 };

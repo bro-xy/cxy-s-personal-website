@@ -4,15 +4,16 @@ export const site = {
   name: "陈熙雅",
   englishName: "lvy",
   personality: "ENFJ",
-  title: "项目管理 / 测试 / 运营",
-  slogan: "活动督导、软件测试、AI 实践和我的日常。",
-  status: "周中实习 · 周末多场景实践中",
+  title: "软件测试 / 兼职督导",
+  slogan: "软件测试、兼职督导、AI 项目和我的日常。",
+  status: "周中做软件测试 · 周末做活动督导",
   location: "上海",
 } as const;
 
 export const nav: NavItem[] = [
   { label: "首页", href: "/" },
   { label: "关于我", href: "/about" },
+  { label: "AI 项目", href: "/ai" },
   { label: "作品集", href: "/projects" },
   { label: "兼职与副业", href: "/activities" },
   { label: "联系我", href: "/contact" },
@@ -28,7 +29,7 @@ export const contact: Contact = {
 export const hero = {
   greeting: "嗨，我是",
   subtitle:
-    "周中在公司跟项目、做测试，周末背上包，去上海的车展、赛场和研学课堂。忙完这些，我喜欢往山里走。",
+    "周中在公司做软件测试，周末在上海做活动督导，去过车展、赛场和研学课堂。忙完这些，我喜欢往山里走。",
 };
 
 export const lifePhotos = [

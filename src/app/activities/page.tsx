@@ -11,7 +11,7 @@ import { Container } from "@/components/ui/container";
 import { contact, otherWorks, portrait, recentActivities, site, supervision, type OtherWork } from "@/content";
 
 const title = "陈熙雅｜上海活动督导";
-const description = `${supervision.count} 项督导经历，${supervision.photos} 张现场照片。做过展会接待、赛事统筹和少儿演出调度，也参与研学课程与 AI 辅助开发。`;
+const description = `${supervision.count} 项督导经历，涵盖展会、庆典、赛事和研学。负责人员安排、现场管控、销售对接及试驾邀请与引导。`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -26,7 +26,6 @@ function SupervisorHeader() {
   const facts = [
     [supervision.count, "项", "督导经历"],
     [supervision.categories.length, "类", "活动类型"],
-    [supervision.photos, "张", "现场照片"],
   ] as const;
   return (
     <>
@@ -42,7 +41,7 @@ function SupervisorHeader() {
             <Image src={portrait} width={810} height={1110} alt="陈熙雅的蓝底证件照" sizes="(max-width:760px) 27vw, 270px" preload />
           )}
           <p className="supervisor-intro">
-            在奔驰车展，我安排接待分工，按客流调整看车路线。在上海马拉松，我负责物资分发和现场秩序维护。
+            在奔驰车展，我负责人员安排和现场管控，和销售老师对接试驾邀请与引导。在上海马拉松，我负责物资分发和秩序维护。
           </p>
           <dl className="supervisor-facts">
             {facts.map(([value, unit, label]) => (
@@ -85,7 +84,7 @@ function PhotoStory({ work }: { work: OtherWork }) {
               {i < visible && <Image src={src} alt={alt} width={600} height={450}
                 sizes={href ? "(max-width:760px) 30vw, 190px" : "(max-width:760px) 90vw, 450px"} />}
               {href && i === visible - 1 && photos.length > visible && (
-                <span className="photo-total">共 {photos.length} 张</span>
+                <span className="photo-total">更多款式</span>
               )}
             </a>
           ))}
@@ -102,7 +101,7 @@ export default function ActivitiesPage() {
       <Container className="pb-20">
         <nav className="field-shortcuts" aria-label="兼职与项目目录">
           <a href="#activity-log">督导记录</a>
-          <a href="#ai-projects">AI 实践</a>
+          <Link href="/ai">AI 项目</Link>
           <a href="#spike">编程课</a>
           <a href="#tutoring">家教</a>
           <a href="#shop">小店</a>

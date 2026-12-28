@@ -77,7 +77,7 @@
         display(link.href, link.dataset.photo, link.dataset.photo, story.index, story.links.length);
       };
       if (this.dataset.mode === "full") {
-        for (const row of document.querySelectorAll("#side-work .story-images, #ai-projects .demo-screens")) {
+        for (const row of document.querySelectorAll("#side-work .story-images")) {
           const links = [...row.querySelectorAll("[data-photo]")];
           links.forEach((link,i) => listen(link, "click", event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

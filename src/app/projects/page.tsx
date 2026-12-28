@@ -21,13 +21,13 @@ export default function ProjectsPage() {
         eyebrow="作品集"
         title="项目与作品"
         links={[["视频作品","video-works"],["项目测试","project-testing"],["项目开发","project-development"],["公众号运营","wechat-operations"]]}
-        description="这里有我独立开发的古诗词小程序、获奖微课，也有在企业项目中做需求对接和测试的记录。"
+        description="和队友做过水墨微课和三维动画，也独立开发了古诗词小程序。这里还有我在企业项目里做软件测试的经历。"
       >
         <ProjectCover />
       </PageHeader>
 
       <nav className="practice-crosslink" aria-label="近期项目">
-        <a href="/activities#ai-projects">近期 AI 实践 · 天文馆研学与测试工作台 <span aria-hidden>↗</span></a>
+        <a href="/ai">AI 项目经验 · 从兼职通告到测试工作台 <span aria-hidden>↗</span></a>
       </nav>
       <VideoWorks />
 

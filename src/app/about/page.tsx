@@ -9,7 +9,7 @@ import { Skills } from "@/components/about/skills";
 export const metadata: Metadata = {
   title: "关于我",
   description:
-    "陈熙雅，软件工程在读。在项目管理、软件测试、内容运营和活动现场积累经验，也在继续尝试新的方向。",
+    "陈熙雅，上海第二工业大学软件工程专业在读。目前专注软件测试和兼职督导。",
 };
 
 export default function AboutPage() {
@@ -19,7 +19,7 @@ export default function AboutPage() {
         eyebrow="关于我"
         title={<>你好，<wbr /><span className="brush-text">我是陈熙雅。</span></>}
         links={[["个人优势","strengths"],["经历","journey"],["获奖","honors"],["技能","skills"]]}
-        description="周中跟项目、做测试，周末在上海做活动督导。我擅长把流程拆成明确的分工，和不同团队一起把事情做到收尾。"
+        description="我在上海第二工业大学读软件工程。周中做软件测试，周末做兼职督导，常在展台、赛场和演出后台之间穿梭。"
       >
         <ChapterPhoto src="/images/avatar/about-08.jpg" alt="站在山上眺望群峰的陈熙雅" />
       </PageHeader>

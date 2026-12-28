@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "陈熙雅 · 向野而生",
     description:
-      "周中跟项目、做测试，周末在上海做活动督导。这里记录了我参与的活动和正在做的 AI 项目。",
+      "周中做软件测试，周末在上海做活动督导。这里记录了我的现场经历和正在做的 AI 项目。",
     type: "website",
     locale: "zh_CN",
   },

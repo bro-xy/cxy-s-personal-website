@@ -5,15 +5,19 @@ export const videoWorks: VideoWork[] = [
     title: "《茅屋为秋风所破歌》",
     format: "微课",
     awards: ["全国三等奖", "上海市一等奖"],
-    role: "作品负责人 · 微课视频制作",
-    overview: "2026 年大学生计算机设计大赛微课赛道作品。",
+    role: "三人团队 · 作品负责人、微课制作",
+    poster: "/images/competition/poem.webp",
+    overview: "秋风卷茅，群童抱茅，入夜又下起了雨。我们用水墨动画还原杜甫笔下的三个场景，带学生读懂他如何从自家屋破，想到天下寒士。课后还能在小程序里和 AI 杜甫对话，练习默写。",
     watchUrl: "https://www.bilibili.com/video/BV1xS1izyEyQ/",
   },
   {
-    title: "动画视频",
+    title: "《赵州匠魂》",
     format: "动画",
     awards: ["全国三等奖"],
-    role: "作品负责人 · 动画视频制作",
+    role: "数媒动漫与短片赛道 · 三人团队 · 动画制作",
+    poster: "/images/competition/animation.webp",
+    overview: "赵州桥为什么能屹立千年？我们从祖孙俩的一场问答讲起。手握鸡蛋的实验解释了拱形怎样受力，洪水涨落则让人看清桥肩小拱怎样泄洪。团队用 Blender 制作三维动画，以 Cycles 渲染，最后用剪映完成后期。",
+    watchUrl: "https://www.bilibili.com/video/BV1g61izDE8Y/",
   },
 ];
 

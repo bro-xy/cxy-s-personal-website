@@ -5,7 +5,6 @@ import { hero, site, supervision, otherWorks, recentActivities, videoWorks } fro
 import { ActivityLog } from "@/components/activities/activity-log";
 import { Container } from "@/components/ui/container";
 
-const film = videoWorks.find((work) => work.format === "微课");
 const fieldLinks: { title: string; description: string; id: string; href?: string }[] = [
   {
     title: "活动督导",
@@ -14,18 +13,18 @@ const fieldLinks: { title: string; description: string; id: string; href?: strin
     href: "/activities",
   },
   {
-    title: "AI 实践",
-    description: "上海天文馆研学项目、测试工作台与古诗词里的 AI 对话。",
+    title: "AI 项目",
+    description: "兼职通告系统、测试工作台、上海天文馆研学和 AI 诗人对话。",
     id: "ai-practice",
-    href: "/activities#ai-projects",
+    href: "/ai",
   },
-  ...(film ? [{
-    title: "精选微课",
-    description: film.title + "　" + film.awards.join(" · "),
-    id: "video-works",
-  }] : []),
   {
-    title: "项目测试",
+    title: "微课与动画",
+    description: videoWorks.map(work => work.title).join("、") + "，计算机设计大赛获奖作品。",
+    id: "video-works",
+  },
+  {
+    title: "软件测试",
     description: "在 IMS 报表里复算销量，在经销商管理平台验证订单审批、返利和核销。",
     id: "project-testing",
   },

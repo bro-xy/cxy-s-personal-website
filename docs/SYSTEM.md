@@ -8,7 +8,7 @@
 
 打开[视觉参考](STYLE.html)查看真实的字形、主色与用法。全站用墨蓝 `#103355` 写标题和导航，暖纸白 `#FCFAF3` 作阅读底色，日光黄 `#FFDC64` 标示入口和选中状态。山景上保留白色手写章节标题，橙色留给人物。进入正文后用宋体标题、黑体正文和等宽数字。照片保留原色。
 
-五页共用 `public/trail/theme.css` 的颜色、字体、导航和页脚。`src/app/globals.css` 引入它并映射到 Tailwind 变量。独立版从五个 HTML 直接链接。调整主色时也要核对 `src/app/layout.tsx` 和离线页的 theme-color。调整阅读标题时使用 `--site-heading`。动效沿用 `--site-curve` 和 `--site-enter`，减少动态效果时禁用自动播放。
+六页共用 `public/trail/theme.css` 的颜色、字体、导航和页脚。`src/app/globals.css` 引入它并映射到 Tailwind 变量。独立版从六个 HTML 直接链接。调整主色时也要核对 `src/app/layout.tsx` 和离线页的 theme-color。调整阅读标题时使用 `--site-heading`。动效沿用 `--site-curve` 和 `--site-enter`，减少动态效果时禁用自动播放。
 
 本站本地加载 Noto Sans SC 和 Noto Serif SC 的 WOFF2 子集，授权和版权信息在同目录的 `OFL.txt`。内文字体保留字重变化，标题用 600。新增内容中缺少的字由系统字体补齐。大量增字时用 FontTools 从两款字体重新提取站点文字，检查手机换行。同步离线版的字体文件和授权。
 
@@ -20,6 +20,7 @@
 | --- | --- | --- |
 | 首页 `/` | 滚动山行、生活图集、作品地图、山间肖像与项目索引、近期活动和课堂小店入口 | `src/content/site.ts`、`src/components/home/` |
 | 关于我 `/about` | 自我介绍、教育、实习、学生组织、荣誉和技能 | `src/content/about.ts` |
+| AI 项目 `/ai` | 兼职通告、测试工作台、天文馆预览、古诗词小程序 | `src/app/ai/page.tsx`、`public/journal/cases.js` |
 | 作品集 `/projects` | 微课与动画获奖作品、企业项目、古诗词小程序和公众号作品 | `src/content/projects.ts` |
 | 兼职与副业 `/activities` | 督导介绍、现场记录、AI 实践、SPIKE 编程课、家教反馈、1688 相框小店和采购助理 | `src/content/activities.ts`、`src/components/activities/` |
 | 联系我 `/contact` | 联系渠道、微信二维码、电子名片、两种简历 | `src/app/contact/page.tsx`、`src/content/site.ts`、`public/resume/` |
@@ -28,13 +29,19 @@
 
 ## 微信分享和现场督导
 
-给活动负责人分享时首选 `/activities`。这个页面不依赖首页的山行动画。姓名、蓝底证件照、现场分工、三项数字和联系方式都由服务端生成。标题、分享摘要与图片在 `src/app/activities/page.tsx` 维护。分享图片采用 `src/content/site.ts` 的 portrait。正式构建前检查 NEXT_PUBLIC_SITE_URL，实际微信分享卡片以客户端显示为准。
+给活动负责人分享时首选 `/activities`。这个页面不依赖首页的山行动画。姓名、蓝底证件照、现场分工、督导项目数、活动类别数和联系方式都由服务端生成。标题、分享摘要与图片在 `src/app/activities/page.tsx` 维护。分享图片采用 `src/content/site.ts` 的 portrait。正式构建前检查 NEXT_PUBLIC_SITE_URL，实际微信分享卡片以客户端显示为准。
 
-`src/content/activities.ts` 中的 supervision 按 role 为督导的记录计数，每条记录计一项，跨月活动同样计一项。类别按 category 去重，照片数取 photos 长度之和。首页、关于页、督导页和分享摘要共用这份数字。类别在 Activity 类型里维护。筛选器先选年份，再在当年项目中筛选类型。选回“年份”可恢复所有年份。未标明年份的活动仅在不限年份时出现。单条经历链接会重置筛选。
+`src/content/activities.ts` 中的 supervision 按 role 为督导的记录计数，每条记录计一项，跨月活动同样计一项。类别按 category 去重。首页、关于页、督导页和分享摘要共用项目数。照片仅用于浏览，不纳入个人经历统计。类别在 Activity 类型里维护。筛选器先选年份，再在当年项目中筛选类型。选回“年份”可恢复所有年份。未标明年份的活动仅在不限年份时出现。单条经历链接会重置筛选。
 
-手机端个人优势在 `src/components/about/intro.tsx` 与 `src/content/about.ts`。督导页的 `#ai-projects` 对应 `src/components/activities/ai-projects.tsx`。项目截图只用去除个人信息的演示界面，存入 `public/images/field-demos/`，在手机上横滑并点击放大。开发预览和上线状态单独标注。共享样式在 `public/trail/profile.css`。电话用 tel 链接，微信号在 `/contact#wechat`，可复制或长按选择。
+关于页的个人优势围绕软件测试和兼职督导展开，维护位置为 `src/components/about/intro.tsx` 与 `src/content/about.ts`。两项业务系统的用例数合计为 800+，更新简历时同时复核 `enterpriseProjects` 中的分项数字。电话用 tel 链接，微信号在 `/contact#wechat`，可复制或长按选择。
 
-同步静态预览时更新所有页面的 profile.css、共用脚本和相对链接。证件照、现场照和研学截图跟随正式版路径复制到 chapter-assets/images 下。生活照片保留 alt，去掉所有可见的个人照片图注，包括离线关于页的附加相册。
+## AI 项目与竞赛作品
+
+首页、关于页、作品页和督导页均可进入独立的 `/ai`。督导页保留旧链接 `#ai-projects`，以兼职群里的多日报名问题引出毕业设计。页面内的 `#notice`、`#testing`、`#museum` 和 `#poetry` 分别对应通告、工作台、天文馆和小程序。说明当前开发阶段，区分 AI 辅助制作、原型中的本地演示和已经上线的功能。
+
+原型截图使用演示数据，按项目名和编号保存到 `public/images/ai-previews/`。上海天文馆只展示完整网页开发预览，保留模拟设备与操作面板。用 `case-reader` 横向翻页、点开大图和局部放大，脚本在 `public/journal/cases.js`。小程序引用已有对话界面。两部获奖作品的封面位于 `public/images/competition/`，作品页 `#video-works` 的封面和文字入口共用各自的 `watchUrl`。
+
+同步静态预览时更新六个页面的导航和页脚、profile.css、stories.css、共用脚本和相对链接。证件照、现场照和研学截图跟随正式版路径复制到 chapter-assets/images 下。生活照片保留 alt，去掉所有可见的个人照片图注，包括离线关于页的附加相册。
 
 ## 兼职记录、作品和简历怎么更新
 

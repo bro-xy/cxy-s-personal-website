@@ -19,7 +19,7 @@ export function Hero() {
         <p className="wild-summary">从一隅裂缝里生长，<br />走向更辽阔的山野与世界。</p>
         <div className="wild-actions">
           <Link className="wild-enter" href="/activities"><span>{supervision.count} 项督导经历</span><span aria-hidden>→</span></Link>
-          <Link className="wild-about" href="/about">关于我 <span aria-hidden>↗</span></Link>
+          <Link className="wild-about" href="/about#strengths">个人优势 <span aria-hidden>↗</span></Link>
         </div>
       </div>
       <div className="wild-footer">

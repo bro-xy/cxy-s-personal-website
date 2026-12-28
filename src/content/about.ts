@@ -1,5 +1,6 @@
 import type { Education, Honor, Role, SkillGroup } from "./types";
 import { site } from "./site";
+import { supervision } from "./activities";
 
 export const basicInfo: { label: string; value: string }[] = [
   { label: "姓名", value: "陈熙雅" },
@@ -9,27 +10,29 @@ export const basicInfo: { label: string; value: string }[] = [
   { label: "籍贯", value: "浙江义乌" },
   { label: "学历", value: "本科在读" },
   { label: "学校", value: "上海第二工业大学 · 软件工程" },
-  { label: "实习方向", value: "软件测试工程师（实习）" },
+  { label: "发展方向", value: "软件测试 · 兼职督导" },
   { label: "期望城市", value: "上海" },
   { label: "当前状态", value: "周中实习 · 周末活动督导" },
 ];
 
 export const intro = [
   {
-    title: "分工明确，交接到人",
-    detail: "在陀螺挑战赛上，我要和裁判确认比赛进度，提醒志愿者准备检录，再把下一组选手带到候场区。",
+    title: "软件测试",
+    skill: "从业务规则里找出容易漏测的地方",
+    detail: "在阙天商务，我参与了 IMS 销量报表和经销商管理平台的测试，累计设计 800+ 条测试用例。遇到销量偏差，我会从原始数据重新计算，逐项核对折算规则，再把复现步骤交给开发，跟进修复和回归。",
+    link: "查看企业测试经历",
+    href: "/projects#project-testing",
   },
   {
-    title: "根据客流和进度调度人手",
-    detail: "车展人流集中时，我会调整看车路线，把咨询的观众交给讲解员。少儿演出时，我一边看台上进度，一边跟带队老师确认下一组孩子是否到齐。",
-  },
-  {
-    title: "追踪问题，核对结果",
-    detail: "在阙天商务实习期间，我参与了两套企业系统的测试，累计设计 800+ 条测试用例。从和客户确认计算规则，到用 Jira 跟进修复，再到复算报表，我习惯把结果核对清楚。",
+    title: "兼职督导",
+    skill: "安排好每个岗位，把现场的交接做细",
+    detail: "在奔驰车展，我负责人员分工和现场管控，和销售老师确认试驾安排，邀请并引导有意向的观众。到了少儿演出现场，我根据台上进度，和带队老师核对下一组演员的到场情况。",
+    link: `查看 ${supervision.count} 项督导记录`,
+    href: "/activities#activity-log",
   },
 ];
 
-export const sideProjects = "我也教 SPIKE 编程、做公众号运营，经营着一家 1688 相框小店。独立做完「古诗词练习」微信小程序并上线后，我开始把 AI 用在研学课程和测试工具的开发中。";
+export const sideProjects = "我也教 SPIKE 编程、做公众号运营，经营着一家 1688 相框小店。工作之外，我喜欢徒步，也喜欢把日常遇到的问题做成小工具。";
 
 export const education: Education[] = [
   {
@@ -246,4 +249,4 @@ export const certificates: string[] = [
 ];
 
 export const selfEvaluation =
-  "接到一项任务，我会先问清楚时间、负责人和交接对象。活动当天盯流程表，做软件项目看测试清单。每次交接，我都要确认对方知道下一步该做什么。";
+  "我习惯提前想一遍哪里容易出错。做测试时，把边界条件写进用例。做督导时，把关键时间、人员和交接对象写进分工表。";

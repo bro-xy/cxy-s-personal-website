@@ -43,7 +43,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-CN">
-      <body className="isolate flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+      <body id="page-top" className="isolate flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

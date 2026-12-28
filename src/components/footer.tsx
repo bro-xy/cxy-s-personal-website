@@ -1,70 +1,33 @@
 import Link from "next/link";
+import { ArrowUp } from "lucide-react";
 import { contact, nav, site } from "@/content";
-import { Container } from "@/components/ui/container";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-line/70">
-      <Container className="py-8">
-        <div className="grid gap-6 md:grid-cols-[1.4fr_1fr_1fr]">
-          {/* Brand */}
+    <footer className="trail-end">
+      <div>
+        <div className="end-grid">
           <div>
-            <div className="flex items-center gap-2.5">
-              <span className="site-mark" aria-hidden>CX</span>
-              <span className="font-display font-semibold tracking-tight">
-                {site.name}
-              </span>
-            </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              {site.slogan}
-            </p>
+            <Link href="/" className="end-name">{site.name}</Link>
+            <p>{site.slogan}</p>
           </div>
-
-          {/* Contact */}
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-dim">
-              联系
-            </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted">
-              <li>
-                <a href={`tel:${contact.phone}`} className="hover:text-foreground">
-                  电话 · {contact.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="hover:text-foreground"
-                >
-                  邮箱 · {contact.email}
-                </a>
-              </li>
-              <li>期望城市 · {contact.city}</li>
-            </ul>
+            <strong>联系</strong>
+            <a href={`tel:${contact.phone}`}>电话 · {contact.phone}</a>
+            <a href={`mailto:${contact.email}`}>邮箱 · {contact.email}</a>
+            <p>期望城市 · {contact.city}</p>
           </div>
-
-          {/* Links */}
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-dim">
-              导航
-            </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="hover:text-foreground">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <nav aria-label="页尾导航">
+            <strong>导航</strong>
+            {nav.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+          </nav>
+          <a href="#page-top" className="end-top" aria-label="回到顶部"><ArrowUp aria-hidden size={22} /></a>
         </div>
-
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-line/60 pt-4 text-xs text-dim sm:flex-row">
-          <p>© {new Date().getFullYear()} {site.name} · 用作品说话</p>
-          <p className="font-mono">Shanghai · Software Engineering</p>
+        <div className="end-line">
+          <span>© {new Date().getFullYear()} {site.name} · 用作品说话</span>
+          <span>Shanghai · Software Engineering</span>
         </div>
-      </Container>
+      </div>
     </footer>
   );
 }

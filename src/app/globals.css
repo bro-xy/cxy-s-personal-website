@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./personal.css";
 @import "../../public/trail/theme.css";
+@import "../../public/trail/edition.css";
 
 @theme {
   --color-background: var(--site-paper);

@@ -323,8 +323,8 @@ class HikeTour extends HTMLElement {
         markers[i].setAttribute("aria-pressed", String(i === index));
       });
       back.disabled = index === 0;
-      next.firstChild.textContent = index === last ? "展开作品地图 " : "继续前进 ";
-      next.setAttribute("aria-label", index === last ? "展开作品地图" : "继续前进，到" + stops[index+1].dataset.place);
+      next.firstChild.textContent = index === last ? "生活碎片 " : "继续前进 ";
+      next.setAttribute("aria-label", index === last ? "生活碎片" : "继续前进，到" + stops[index+1].dataset.place);
     }
 
     // The page remains a native scroller. Only the camera playhead has inertia.
@@ -427,7 +427,7 @@ class HikeTour extends HTMLElement {
     listen(next, "click", () => {
       if (current < last) go(current+1);
       else {
-        const top = scrollY + atlas.getBoundingClientRect().top;
+        const top = scrollY + (album ?? atlas).getBoundingClientRect().top;
         window.scrollTo({top,behavior: reduce.matches ? "instant" : "smooth"});
       }
     });
@@ -473,6 +473,9 @@ class TrailAlbum extends HTMLElement {
       const pager = this.querySelector(".life-pager");
       const counter = pager.querySelector(".life-count");
       const play = pager.querySelector("[data-play]");
+      const time = pager.querySelector(".life-time");
+      const duration = 3200;
+      let progress;
       const reduce = matchMedia("(prefers-reduced-motion: reduce)");
       const events = new AbortController();
       const listen = (el,type,fn) => el.addEventListener(type,fn,{signal:events.signal});
@@ -494,8 +497,10 @@ class TrailAlbum extends HTMLElement {
         play.hidden = reduce.matches;
         play.setAttribute("aria-label", paused ? "播放轮播" : "暂停轮播");
         play.toggleAttribute("data-paused", paused);
+        progress?.cancel();
         if (visible && !document.hidden && !paused && !reduce.matches && n>1) {
-          timer = setInterval(() => select(1), 3200);
+          progress = time?.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration,iterations:Infinity});
+          timer = setInterval(() => select(1), duration);
         }
       };
       const turn = dir => {
@@ -543,6 +548,7 @@ class TrailAlbum extends HTMLElement {
         events.abort();
         observer.disconnect();
         clearInterval(timer);
+        progress?.cancel();
       };
     });
   }
@@ -560,8 +566,35 @@ class WorkMap extends HTMLElement {
       const pages = [...this.querySelectorAll(".atlas-paper article")];
       if (!signs.length || signs.length !== pages.length) return;
       const events = new AbortController();
-      this.cleanup = () => events.abort();
+      const line = this.querySelector(".atlas-line path");
+      const travelled = line.cloneNode(false);
+      travelled.classList.add("route-trace");
+      travelled.setAttribute("pathLength","1");
+      line.after(travelled);
+      const narrow = matchMedia("(max-aspect-ratio:1/1)");
+      const route = () => {
+        // End each curve under its pin, including the wider phone layout.
+        const segments = narrow.matches
+          ? ["M260 515 C75 425 580 497 512 340","C444 183 65 340 203 205","C341 70 633 216 552 62"]
+          : ["M152 480 C175 388 488 485 428 340","C360 183 65 340 203 205","C341 70 656 216 575 62"];
+        const lengths = [0];
+        segments.forEach((_,i) => {
+          line.setAttribute("d",segments.slice(0,i+1).join(" "));
+          lengths.push(line.getTotalLength());
+        });
+        travelled.setAttribute("d",line.getAttribute("d"));
+        return lengths.map(n => n / lengths[3]);
+      };
+      let fractions = route();
+      let selected = 0;
+      this.cleanup = () => {events.abort(); travelled.remove();};
+      narrow.addEventListener("change", () => {
+        fractions = route();
+        select(selected);
+      }, {signal:events.signal});
       const select = at => {
+        selected = at;
+        travelled.style.strokeDashoffset = String(1-fractions[at]);
         pages.forEach((p,i) => {
           p.hidden = i !== at;
           signs[i].setAttribute("aria-pressed",String(i === at));
@@ -573,7 +606,14 @@ class WorkMap extends HTMLElement {
         s.setAttribute("aria-controls","map-entry-"+i);
         pages[i].id = "map-entry-"+i;
         s.addEventListener("click",e=>{if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;e.preventDefault();select(i);},{signal:events.signal});
-        s.addEventListener("keydown",e=>{if(e.key === " "){e.preventDefault();select(i);}},{signal:events.signal});
+        s.addEventListener("keydown", e => {
+          const destination = {ArrowUp:i+1,ArrowRight:i+1,ArrowLeft:i-1,ArrowDown:i-1,Home:0,End:signs.length-1," ":i}[e.key];
+          if (destination === undefined) return;
+          e.preventDefault();
+          const index = Math.max(0,Math.min(destination,signs.length-1));
+          select(index);
+          signs[index].focus({preventScroll:true});
+        }, {signal:events.signal});
       });
       select(0);
     });

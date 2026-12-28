@@ -61,7 +61,7 @@
       }
       function sync() {
         cancelAnimationFrame(frame);
-        const run = visible && on && !document.hidden;
+        const run = visible && on && !document.hidden && !cover.hasAttribute("data-behind");
         cover.toggleAttribute("data-wind",run);
         button.hidden = false;
         button.setAttribute("aria-label", on ? "暂停山行动画" : "播放山行动画");
@@ -88,6 +88,8 @@
         sync();
       },{signal});
       const observer = new IntersectionObserver(([entry])=>{visible = entry.isIntersecting;sync();});
+      const covered = new MutationObserver(sync);
+      covered.observe(cover,{attributes:true,attributeFilter:["data-behind"]});
       const size = new ResizeObserver(resize);
       resize();
       size.observe(cover);
@@ -96,6 +98,7 @@
         events.abort();
         observer.disconnect();
         size.disconnect();
+        covered.disconnect();
         cancelAnimationFrame(frame);
         canvas.remove();
       };

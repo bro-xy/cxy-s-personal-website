@@ -12,17 +12,19 @@
 
 本站本地加载 Noto Sans SC 和 Noto Serif SC 的 WOFF2 子集，授权和版权信息在同目录的 `OFL.txt`。内文字体保留字重变化，标题用 600。新增内容中缺少的字由系统字体补齐。大量增字时用 FontTools 从两款字体重新提取站点文字，检查手机换行。同步离线版的字体文件和授权。
 
+画面进入正文后，首页自述、项目索引、荣誉与技能排版、联系方式和页脚由 `public/trail/edition.css` 维护。页脚使用 `ridgeline.svg`，顶部返回锚点为 `#page-top`。离线预览也引用这两个文件，另用 `trail/home-passage.css` 和 `trail/preview.css` 衔接静态版布局。
+
 ## 页面和日常维护入口
 
 | 页面 | 访客能看到什么 | 主要维护位置 |
 | --- | --- | --- |
-| 首页 `/` | 滚动山行、生活图集、作品地图、精选微课、项目与经历和近期活动 | `src/content/site.ts`、`src/components/home/` |
+| 首页 `/` | 滚动山行、生活图集、作品地图、山间肖像与项目索引、近期活动和课堂小店入口 | `src/content/site.ts`、`src/components/home/` |
 | 关于我 `/about` | 自我介绍、教育、实习、学生组织、荣誉和技能 | `src/content/about.ts` |
 | 作品集 `/projects` | 微课与动画获奖作品、企业项目、古诗词小程序和公众号作品 | `src/content/projects.ts` |
 | 兼职与副业 `/activities` | 督导现场记录、SPIKE 编程课、家教反馈、1688 相框小店和采购助理 | `src/content/activities.ts`、`src/components/activities/` |
 | 联系我 `/contact` | 联系渠道、微信二维码、电子名片、两种简历 | `src/app/contact/page.tsx`、`src/content/site.ts`、`public/resume/` |
 
-首页的三张作品入口卡片分别链接到项目页的项目测试、公众号运营和项目开发区。首页和项目页共用古诗词小程序组件。首页从兼职列表读取最近三场，兼职页按年份筛选全部现场。两处共用活动目录。桌面按日期和名称选活动，手机用横向日期栏和前后按钮切换，点照片查看原图，支持切换缩略图、横滑、暂停与键盘操作。现场照片每 3.8 秒自动切换。系统开启减少动态效果时，只提供手动切换。顶栏、首页按钮和页脚的简历入口都指向联系页的 `#resumes`。访客可以下载项目管理版或软件测试版。
+首页作品地图后用真实山间照片和简短自述接回站主本人，四行索引分别链接到视频、测试、公众号和小程序。首页旧 #project-development 锚点保留在索引上，完整小程序介绍只在项目页展示。小程序九个界面从 projects.ts 的 screenshots 读取。app-reader 以原比例展示，使用横向滚动吸附和 scenes.js 中的方向键、按钮及计数。首页从兼职列表读取最近三场，兼职页按年份筛选全部现场。两处共用活动目录。桌面按日期和名称选活动，手机用横向日期栏和前后按钮切换，点照片查看原图，支持切换缩略图、横滑、暂停与键盘操作。现场照片每 3.8 秒自动切换。系统开启减少动态效果时，只提供手动切换。顶栏、首页按钮和页脚的简历入口都指向联系页的 `#resumes`。访客可以下载项目管理版或软件测试版。
 
 ## 兼职记录、作品和简历怎么更新
 
@@ -30,7 +32,7 @@
 
 `src/components/home/trail-engine.tsx` 使用 Next Script 加载 `public/trail/journey.js`。脚本在原生滚动上用临界阻尼平滑播放进度，按站点 ID 恢复内页返回位置。`paintHiker` 计算脚步落点、膝肘关节和登山杖支撑位置，`landscape` 在同一画布绘制山景、前景草地、树林和木桥。资源为 `public/trail/step-*.webp`，修改开场姿势时要同步重录横竖屏首帧 `dawn.webp`、`dawn-phone.webp`。减少动态效果模式和高度不足一屏时使用按钮选站。样式在 `journey.css`，静态回退四站顺序对应 `wild-forest.webp`、`wild-lake.webp`、`wild-bridge.webp` 和 `wild-dusk.webp`，俯瞰与作品共用 `wild-vista.webp`。标题下方保留可访问的原文，白色笔迹来自透明的 `wild-road.webp`、`wild-life.webp` 和 `wild-work.webp`。更新画稿时核对横竖屏裁切、标题和正文对比度、路牌位置。
 
-生活碎片使用 `src/content/site.ts` 的 `lifePhotos` 和 `src/components/home/life-gallery.tsx`。每张照片填写 src 和 alt，关于我页由 PageHeader 把同一份列表传给 journal-scene。独立版须同时更新首页的照片序列和关于我页的 data-album。山顶暮色之后，`journey.js` 按滚动距离移动人物和草坡，并逐渐拉远 `wild-vista.webp`。首页与关于我生活照每 3.2 秒自动翻页，鼠标悬停不暂停。手动换图后重新计时，点暂停后保持静止直到访客恢复轮播。首页另支持点击、横滑和方向键。减少动态效果时关闭自动翻页，使用静态山景。调整相册高度需同步核对山谷拉远的距离和 `#life`、`#work-atlas` 两处定位。
+生活碎片使用 `src/content/site.ts` 的 `lifePhotos` 和 `src/components/home/life-gallery.tsx`。每张照片填写 src 和 alt，关于我页由 PageHeader 把同一份列表传给 journal-scene。独立版须同时更新首页的照片序列和关于我页的 data-album。山顶暮色之后，`journey.js` 按滚动距离移动人物和草坡，并逐渐拉远 `wild-vista.webp`。首页与关于我生活照每 3.2 秒自动翻页，鼠标悬停不暂停。手动换图后重新计时，点暂停后保持静止直到访客恢复轮播。首页另支持点击、横滑和方向键。减少动态效果时关闭自动翻页，使用静态山景。山路最后一站的按钮先进入生活碎片，再由相册的作品地图链接继续。作品地图选中路牌后显现金色轨迹。生活照说明使用照片 alt，播放进度由 journey.js 的同一计时长度控制。调整相册高度需同步核对山谷拉远的距离和 `#life`、`#work-atlas` 两处定位。
 
 离线版同步 `个人网站风格重构/index.html` 中的首页结构和相对链接，并更新各内页的站点名称。离线相册与正式站同序，更新时同时检查 `chapter-assets/images/avatar/` 的文件名与格式。将上述脚本、样式、画稿及 `chapter-route.css`、`paper-edge.svg` 复制到其 `trail/` 目录。离线版 `journey.css` 和 `chapter-route.css` 中的纸边遮罩内嵌同一 SVG 的 data URL，避免直接打开本地文件时被浏览器拦截。脚本可以直接加载，无需打包 Three.js。
 

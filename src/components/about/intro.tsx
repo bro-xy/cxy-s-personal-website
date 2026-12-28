@@ -25,7 +25,7 @@ function renderSegment(seg: TextSegment, i: number) {
 
 export function Intro() {
   return (
-    <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+    <div className="profile-spread grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
       <Reveal>
         <div className="flex flex-col gap-6">
           <figure className="about-print">
@@ -69,14 +69,10 @@ export function Intro() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="relative mt-10 rounded-2xl border border-line bg-surface/60 p-6">
-            <div className="absolute -top-2.5 left-6 flex items-center gap-1 rounded-full bg-foreground px-3 py-0.5 text-[10px] font-medium uppercase tracking-widest text-background">
-              <span className="font-mono">◆</span> 自我评价
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-foreground/80">
-              {selfEvaluation}
-            </p>
-          </div>
+          <aside className="profile-aside">
+            <strong>自我评价</strong>
+            <p>{selfEvaluation}</p>
+          </aside>
         </Reveal>
       </div>
     </div>

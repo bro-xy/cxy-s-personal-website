@@ -47,7 +47,7 @@ export function SkillRadar() {
   return (
     <svg
       viewBox={`0 0 ${SIZE} ${SIZE}`}
-      className="mx-auto w-full max-w-[420px]"
+      className="ability-plot"
     >
       {RING_LEVELS.map((lv) => {
         const pts = dimensions
@@ -61,7 +61,7 @@ export function SkillRadar() {
             key={lv}
             points={pts}
             fill="none"
-            stroke="rgba(0,0,0,0.06)"
+            stroke="#10335530"
             strokeWidth="1"
           />
         );
@@ -76,7 +76,7 @@ export function SkillRadar() {
             y1={CY}
             x2={x}
             y2={y}
-            stroke="rgba(0,0,0,0.06)"
+            stroke="#10335530"
             strokeWidth="1"
           />
         );
@@ -88,8 +88,8 @@ export function SkillRadar() {
         whileInView={{ d: fullPath }}
         viewport={{ once: true }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        fill="rgba(29,29,31,0.10)"
-        stroke="rgba(29,29,31,0.75)"
+        fill="#2790a920"
+        stroke="#175988"
         strokeWidth="2"
         strokeLinejoin="round"
       />
@@ -97,13 +97,13 @@ export function SkillRadar() {
       {dimensions.map((d, i) => {
         const [x, y] = polar((R * d.value) / 100, -90 + (i * 360) / N);
         return (
-          <circle key={i} cx={x} cy={y} r="4" fill="#1d1d1f" />
+          <circle key={i} cx={x} cy={y} r="7" fill="#ffdc64" stroke="#103355" strokeWidth={2} />
         );
       })}
 
       {dimensions.map((d, i) => {
         const angle = -90 + (i * 360) / N;
-        const [x, y] = polar(R + 48, angle);
+        const [x, y] = polar(R + 27, angle);
         const anchor = labelAnchor(angle + 90);
         return (
           <g key={`l-${i}`}>
@@ -112,8 +112,8 @@ export function SkillRadar() {
               y={y - 8}
               textAnchor={anchor}
               dominantBaseline="middle"
-              fill="#1d1d1f"
-              style={{ fontSize: 14, fontWeight: 600 }}
+              fill="#103355"
+              style={{ fontSize: 17, fontWeight: 600 }}
             >
               {d.label}
             </text>
@@ -123,7 +123,7 @@ export function SkillRadar() {
               textAnchor={anchor}
               dominantBaseline="middle"
               fill="#6e6e73"
-              style={{ fontSize: 12, fontFamily: "var(--font-geist-mono)" }}
+              style={{ fontSize: 15, fontFamily: "var(--site-mono)" }}
             >
               {d.value}
             </text>

@@ -22,6 +22,47 @@
   }
   const mod = (n, length) => (n % length + length) % length;
 
+  class AppReader extends HTMLElement {
+    connectedCallback() {
+      this.frame = requestAnimationFrame(() => {
+        const viewport = this.querySelector(".reader-window");
+        const controls = this.querySelector(".reader-nav");
+        if (!viewport || !controls) return;
+        const screens = [...viewport.children];
+        const [prev, status, next] = controls.children;
+        const events = new AbortController();
+        const options = {signal:events.signal};
+        let index = 0;
+        const update = () => {
+          index = Math.max(0,Math.min(screens.length-1,Math.round(viewport.scrollLeft / viewport.clientWidth)));
+          status.textContent = screens[index].alt + "　" + (index+1) + " / " + screens.length;
+          prev.disabled = index === 0;
+          next.disabled = index === screens.length-1;
+        };
+        const move = n => viewport.scrollTo({
+          left: n * viewport.clientWidth, behavior:motion.matches ? "instant" : "smooth"
+        });
+        viewport.addEventListener("scroll", update, options);
+        viewport.addEventListener("keydown", e => {
+          if (!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+          e.preventDefault();
+          if (e.key === "Home" || e.key === "End") move(e.key === "Home" ? 0 : screens.length-1);
+          else move(index + (e.key === "ArrowLeft" ? -1 : 1));
+        }, options);
+        prev.addEventListener("click", () => move(index - 1), options);
+        next.addEventListener("click", () => move(index + 1), options);
+        controls.hidden = screens.length < 2;
+        update();
+        this.cleanup = () => events.abort();
+      });
+    }
+    disconnectedCallback() {
+      cancelAnimationFrame(this.frame);
+      this.cleanup?.();
+    }
+  }
+  if (!customElements.get("app-reader")) customElements.define("app-reader",AppReader);
+
   class JournalScene extends HTMLElement {
     connectedCallback() {
       if (this.ui) return;

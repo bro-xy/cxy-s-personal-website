@@ -21,6 +21,7 @@
       const full = new Image();
       dialog.prepend(full);
       const filters = [...this.querySelectorAll(".activity-filters button")];
+      const yearPicker = this.querySelector(".activity-filters select");
       const pages = [...this.querySelectorAll(".field-leaf")].map((page, i) => ({
         page, stop: track.children[i], title: page.querySelector("h3").textContent,
         photos: [...page.querySelectorAll("[data-original]")],
@@ -76,7 +77,7 @@
         display(link.href, link.dataset.photo, link.dataset.photo, story.index, story.links.length);
       };
       if (this.dataset.mode === "full") {
-        for (const row of document.querySelectorAll("#side-work .story-images")) {
+        for (const row of document.querySelectorAll("#side-work .story-images, #ai-projects .demo-screens")) {
           const links = [...row.querySelectorAll("[data-photo]")];
           links.forEach((link,i) => listen(link, "click", event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -115,23 +116,34 @@
         reset();
       };
       const move = dir => visit(subset[wrap(subset.indexOf(active) + dir, subset.length)], dir);
-      const filter = (year, target) => {
-        subset = pages.filter(item => year === "全部" || item.stop.dataset.year === year);
+      const filter = (category, target) => {
+        const year = yearPicker?.value;
+        subset = pages.filter(({stop}) =>
+          (category === "全部" || stop.dataset.category === category) && (!year || stop.dataset.year === year)
+        );
+        // Keep only choices that lead to records for the selected year.
+        for (const btn of filters) {
+          btn.disabled = btn.value !== "全部" && !!year && !pages.some(({stop}) =>
+            stop.dataset.category === btn.value && stop.dataset.year === year
+          );
+        }
         for (const item of pages) item.stop.hidden = !subset.includes(item);
-        for (const btn of filters) btn.setAttribute("aria-pressed", String(btn.value === year));
+        for (const btn of filters) btn.setAttribute("aria-pressed", String(btn.value === category));
         const count = this.querySelector(".activity-log-heading p");
-        if (count) count.textContent = subset.length + " 场活动 · 现场督导";
+        if (count) count.textContent = subset.length + " 项";
         visit(target || subset[0]);
       };
       const anchor = () => {
         const match = pages.find(item => "#event-" + item.stop.dataset.slug === location.hash);
         if (!match || this.dataset.mode !== "full") return;
+        if (yearPicker) yearPicker.value = "";
         filter("全部",match);
         this.parentElement.scrollIntoView({behavior:"instant",block:"start"});
       };
 
       listen(window,"hashchange",anchor);
       listen(window,"resize",() => center(active.stop));
+      listen(yearPicker, "change", () => filter("全部"));
       filters.forEach(btn => listen(btn,"click",() => filter(btn.value)));
       listen(turns.querySelector("[data-earlier]"),"click",() => move(-1));
       listen(turns.querySelector("[data-later]"),"click",() => move(1));

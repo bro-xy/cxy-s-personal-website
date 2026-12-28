@@ -1,14 +1,65 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ChapterPass, PageHeader, ChapterPhoto } from "@/components/page-header";
+import { createElement } from "react";
+import Script from "next/script";
+import Link from "next/link";
+import { AIProjects } from "@/components/activities/ai-projects";
+import { RidgeAmbient } from "@/components/ridge-ambient";
+import { ChapterPass } from "@/components/page-header";
 import { ActivityLog } from "@/components/activities/activity-log";
 import { Container } from "@/components/ui/container";
-import { otherWorks, recentActivities, type OtherWork } from "@/content";
+import { contact, otherWorks, portrait, recentActivities, site, supervision, type OtherWork } from "@/content";
+
+const title = "陈熙雅｜上海活动督导";
+const description = `${supervision.count} 项督导经历，${supervision.photos} 张现场照片。做过展会接待、赛事统筹和少儿演出调度，也参与研学课程与 AI 辅助开发。`;
 
 export const metadata: Metadata = {
-  title: "兼职与副业",
-  description: "陈熙雅的现场督导记录、SPIKE 编程课、家教辅导、1688 相框小店和采购助理经历。",
+  title: { absolute: title },
+  description,
+  openGraph: {
+    title, description, type: "profile", locale: "zh_CN",
+    images: [{ url: portrait, alt: "陈熙雅", width: 810, height: 1110 }],
+  },
 };
+
+function SupervisorHeader() {
+  const facts = [
+    [supervision.count, "项", "督导经历"],
+    [supervision.categories.length, "类", "活动类型"],
+    [supervision.photos, "张", "现场照片"],
+  ] as const;
+  return (
+    <>
+      <RidgeAmbient />
+      <header className="field-header route-chapter supervisor-head" data-stop="activities">
+        <div className="supervisor-profile">
+          <div className="supervisor-id">
+            <p>上海 <span aria-hidden>／</span> 活动督导</p>
+            <h1>{site.name}</h1>
+            <p>上海第二工业大学 · 软件工程</p>
+          </div>
+          {createElement("journal-scene", { kind: "activities" },
+            <Image src={portrait} width={810} height={1110} alt="陈熙雅的蓝底证件照" sizes="(max-width:760px) 27vw, 270px" preload />
+          )}
+          <p className="supervisor-intro">
+            在奔驰车展，我安排接待分工，按客流调整看车路线。在上海马拉松，我负责物资分发和现场秩序维护。
+          </p>
+          <dl className="supervisor-facts">
+            {facts.map(([value, unit, label]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}<small>{unit}</small></dd></div>
+            ))}
+          </dl>
+          <nav className="supervisor-actions" aria-label="督导经历和联系方式">
+            <a href="#activity-log">看现场 <span aria-hidden>↓</span></a>
+            <a href={`tel:${contact.phone}`}>电话联系 <span aria-hidden>↗</span></a>
+            <a href="/contact#wechat">加微信 <span aria-hidden>↗</span></a>
+          </nav>
+        </div>
+      </header>
+      <Script src="/journal/scenes.js" strategy="afterInteractive" />
+    </>
+  );
+}
 
 function PhotoStory({ work }: { work: OtherWork }) {
   const { id, title, description, photos, feedback, href } = work;
@@ -47,14 +98,17 @@ function PhotoStory({ work }: { work: OtherWork }) {
 export default function ActivitiesPage() {
   return (
     <>
-      <PageHeader scene="activities" eyebrow="兼职与副业" title="在活动现场"
-        description="周末，我常在上海做现场督导。有时在车展迎接第一批观众，有时在后台陪孩子们等着上场。"
-        links={[["督导记录","activity-log"],["SPIKE 课堂","spike"],["家教辅导","tutoring"],["相框小店","shop"]]}
-      >
-        <ChapterPhoto src="/images/activities/glc/03.webp" alt="广富林的户外汽车展台" caption="广富林户外车展 · 现场督导" />
-      </PageHeader>
+      <SupervisorHeader />
       <Container className="pb-20">
+        <nav className="field-shortcuts" aria-label="兼职与项目目录">
+          <a href="#activity-log">督导记录</a>
+          <a href="#ai-projects">AI 实践</a>
+          <a href="#spike">编程课</a>
+          <a href="#tutoring">家教</a>
+          <a href="#shop">小店</a>
+        </nav>
         <ActivityLog activities={recentActivities} />
+        <AIProjects />
         <section id="side-work" aria-labelledby="side-work-title">
           <h2 id="side-work-title">现场之外，我还在做这些</h2>
           <div className="story-spread">
@@ -62,6 +116,7 @@ export default function ActivitiesPage() {
           </div>
         </section>
       </Container>
+      <Link className="field-return" href="/#stop-activities">← 回到这段山路</Link>
       <ChapterPass next="contact" />
     </>
   );

@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { supervision } from "@/content";
 import Link from "next/link";
 import Script from "next/script";
 import "../../../public/trail/cover.css";
@@ -16,7 +17,10 @@ export function Hero() {
         <h1 id="home-heading"><span>向野而生</span></h1>
         <p className="wild-motto">山行夜宿 · 孤身万里 · 天高任鸟飞</p>
         <p className="wild-summary">从一隅裂缝里生长，<br />走向更辽阔的山野与世界。</p>
-        <Link className="wild-enter" href="/about"><span>关于我</span><span aria-hidden>→</span></Link>
+        <div className="wild-actions">
+          <Link className="wild-enter" href="/activities"><span>{supervision.count} 项督导经历</span><span aria-hidden>→</span></Link>
+          <Link className="wild-about" href="/about">关于我 <span aria-hidden>↗</span></Link>
+        </div>
       </div>
       <div className="wild-footer">
         <span>向野而生</span>

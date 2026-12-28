@@ -1,4 +1,4 @@
-import type { Education, Honor, Role, SkillGroup, TextSegment } from "./types";
+import type { Education, Honor, Role, SkillGroup } from "./types";
 import { site } from "./site";
 
 export const basicInfo: { label: string; value: string }[] = [
@@ -9,42 +9,27 @@ export const basicInfo: { label: string; value: string }[] = [
   { label: "籍贯", value: "浙江义乌" },
   { label: "学历", value: "本科在读" },
   { label: "学校", value: "上海第二工业大学 · 软件工程" },
-  { label: "求职方向", value: "软件测试工程师（实习）" },
+  { label: "实习方向", value: "软件测试工程师（实习）" },
   { label: "期望城市", value: "上海" },
-  { label: "当前状态", value: "周中实习 + 周末多场景实践中" },
+  { label: "当前状态", value: "周中实习 · 周末活动督导" },
 ];
 
-export const intro: TextSegment[][] = [
-  [
-    { text: "我是" },
-    { text: "陈熙雅", bold: true, large: true },
-    { text: "，" },
-    { text: "上海第二工业大学软件工程专业", bold: true },
-    { text: "本科生。我做过企业项目和测试，也做内容、跑活动现场，还经营自己的店铺。" },
-  ],
-  [
-    { text: "我性格外向，做事爽快，平时也挺随性。喜欢自由，也喜欢大自然，有空就想出去走走。" },
-  ],
-  [
-    { text: "我在" },
-    { text: "阙天商务", bold: true },
-    { text: "做" },
-    { text: "软件测试实习生", bold: true },
-    { text: "。测试 IMS 销量报表时，我会从经销商的原始销售数据算起，再和系统给出的数字逐项核对。到了经销商管理平台，我还要跟着一张订单走完审批流程，检查返利怎么算、不同角色能看到哪些数据。" },
-  ],
-  [
-    { text: "周中在公司做项目和测试，周末我常去活动现场。我做过" },
-    { text: "品牌活动、赛事和研学活动的现场督导", bold: true },
-    { text: "，也带过家教、运营过" },
-    { text: "多个官方公众号", bold: true },
-    { text: "。我还有自己的 1688 相框小店，平时也担任 SPIKE 课程老师。这些经历让我有机会在不同场合跟不同的人一起做事。" },
-  ],
-  [
-    { text: "我还从零到一独立策划开发了" },
-    { text: "「古诗词练习」微信小程序", bold: true, large: true },
-    { text: "，走完了从产品设计、开发到测试和发布的全过程。我喜欢把不同场合里学到的东西用到下一件事上，也欢迎你来聊新的合作。" },
-  ],
+export const intro = [
+  {
+    title: "分工明确，交接到人",
+    detail: "在陀螺挑战赛上，我要和裁判确认比赛进度，提醒志愿者准备检录，再把下一组选手带到候场区。",
+  },
+  {
+    title: "根据客流和进度调度人手",
+    detail: "车展人流集中时，我会调整看车路线，把咨询的观众交给讲解员。少儿演出时，我一边看台上进度，一边跟带队老师确认下一组孩子是否到齐。",
+  },
+  {
+    title: "追踪问题，核对结果",
+    detail: "在阙天商务实习期间，我参与了两套企业系统的测试，累计设计 800+ 条测试用例。从和客户确认计算规则，到用 Jira 跟进修复，再到复算报表，我习惯把结果核对清楚。",
+  },
 ];
+
+export const sideProjects = "我也教 SPIKE 编程、做公众号运营，经营着一家 1688 相框小店。独立做完「古诗词练习」微信小程序并上线后，我开始把 AI 用在研学课程和测试工具的开发中。";
 
 export const education: Education[] = [
   {
@@ -213,6 +198,11 @@ export const honors: Honor[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
+    category: "AI 辅助开发与内容创作",
+    level: "项目实践",
+    items: ["拆解需求", "交互原型", "辅助编程", "核对测试场景", "活动文案"],
+  },
+  {
     category: "测试方法与实践",
     level: "熟练掌握",
     items: ["Web / H5 / 小程序测试", "服务端接口测试", "单元测试", "等价类划分", "边界值分析", "场景法", "判定表", "缺陷跟踪与回归", "测试左移与右移"],
@@ -256,4 +246,4 @@ export const certificates: string[] = [
 ];
 
 export const selfEvaluation =
-  "遇到报表数字对不上时，我会先确认计算规则，再查数据、复算金额，把差异和复现步骤整理给开发。修复后，我会把受影响的流程再跑一遍，和项目组说清楚还有哪些风险。";
+  "接到一项任务，我会先问清楚时间、负责人和交接对象。活动当天盯流程表，做软件项目看测试清单。每次交接，我都要确认对方知道下一步该做什么。";

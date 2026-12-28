@@ -2,12 +2,6 @@ export type Category = "enterprise" | "indie" | "content";
 
 export type HonorLevel = "国家级" | "省级" | "市级" | "校级";
 
-export interface TextSegment {
-  text: string;
-  bold?: boolean;
-  large?: boolean;
-}
-
 export interface NavItem {
   label: string;
   href: string;
@@ -43,7 +37,7 @@ export interface Honor {
 
 export interface SkillGroup {
   category: string;
-  level: "熟练掌握" | "熟悉" | "了解";
+  level: "熟练掌握" | "熟悉" | "了解" | "项目实践";
   items: string[];
 }
 
@@ -84,6 +78,7 @@ export interface VideoWork {
 }
 
 export interface Activity {
+  category: "品牌展会" | "发布庆典" | "体育赛事" | "文娱研学";
   shortName: string;
   slug: string;
   name: string;

@@ -9,7 +9,52 @@ const photos = (slug: string, count: number, extension = "jpg") =>
 
 export const activities: Activity[] = [
   {
+    slug: "ep-power",
+    category: "品牌展会",
+    shortName: "EP 电力展",
+    name: "EP 电力展 · 海康威视与曜视爱谱展台",
+    role: "督导",
+    period: "2026.12",
+    sortDate: "2026-12-03",
+    summary: "在上海新国际博览中心，协调展台接待、参观引导和产品演示。",
+    points: [
+      "开馆前确认人员到岗，核对接待台、智能巡视展区和机器人展区的分工",
+      "根据展台客流安排引导，及时把有产品咨询需求的观众交接给讲解人员",
+    ],
+    photos: photos("ep-power", 5, "webp"),
+  },
+  {
+    slug: "runway",
+    category: "发布庆典",
+    shortName: "时装周",
+    name: "梦笙文化·空中云端时装周品牌发布大秀",
+    role: "督导",
+    period: "2026.11",
+    sortDate: "2026-11-21",
+    summary: "在候场区和秀场之间，协调童装走秀的彩排与出场。",
+    points: [
+      "彩排时按品牌核对小模特的出场顺序和站位，带队熟悉上下场路线",
+      "根据台上进度通知下一组候场，协调工作人员引导观众和退场队伍分流",
+    ],
+    photos: photos("runway", 6, "webp"),
+  },
+  {
+    slug: "winter-gala",
+    category: "文娱研学",
+    shortName: "冬季盛典",
+    name: "小荧星冬季少儿艺术盛典",
+    role: "督导",
+    period: "2026",
+    summary: "从大厅集合到舞台谢幕，协调小演员分组、候场和合影。",
+    points: [
+      "按节目顺序组织各组小演员集合，与带队老师确认人数和候场位置",
+      "衔接舞台与大厅合影区，引导各组依次拍照、离场",
+    ],
+    photos: photos("winter-gala", 6, "webp"),
+  },
+  {
     slug: "glc",
+    category: "品牌展会",
     shortName: "奔驰车展",
     name: "梅赛德斯-奔驰 GLC / GLE 户外车展",
     role: "督导",
@@ -23,6 +68,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "launch",
+    category: "发布庆典",
     shortName: "萌象发布会",
     name: "萌象品牌发布会暨全国首家展厅开幕仪式",
     role: "督导",
@@ -36,6 +82,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "factory",
+    category: "发布庆典",
     shortName: "工厂落成",
     name: "纳福希智能工厂落成仪式",
     role: "督导",
@@ -49,6 +96,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "run",
+    category: "体育赛事",
     shortName: "健康跑",
     name: "上海数据集团健康跑",
     role: "督导",
@@ -62,6 +110,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "moon",
+    category: "文娱研学",
     shortName: "中秋艺术季",
     name: "上海小荧星中秋艺术季",
     role: "督导",
@@ -75,6 +124,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "benz-testdrive",
+    category: "品牌展会",
     shortName: "奔驰体验",
     name: "上海奔驰纯电 GLC 产品体验活动",
     role: "督导",
@@ -88,6 +138,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "spinning-top",
+    category: "体育赛事",
     shortName: "陀螺赛",
     name: "上海市霸旋陀螺挑战赛",
     role: "督导",
@@ -101,6 +152,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "study-tour",
+    category: "文娱研学",
     shortName: "研学活动",
     name: "研学课程活动",
     role: "督导",
@@ -114,6 +166,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "smg-camping",
+    category: "文娱研学",
     shortName: "城市露营",
     name: "SMG 青年城市露营交友活动",
     role: "督导",
@@ -127,6 +180,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "love-festival",
+    category: "文娱研学",
     shortName: "青年爱情节",
     name: "虹口青年爱情节",
     role: "督导",
@@ -140,6 +194,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "frog-storytelling",
+    category: "文娱研学",
     shortName: "演讲比赛",
     name: "小青蛙讲故事演讲比赛",
     role: "督导",
@@ -153,6 +208,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "community-festival",
+    category: "文娱研学",
     shortName: "社区节",
     name: "上海西郊闲人社区节",
     role: "督导",
@@ -166,6 +222,7 @@ export const activities: Activity[] = [
   },
   {
     slug: "marathon",
+    category: "体育赛事",
     shortName: "上海马拉松",
     name: "上海马拉松",
     role: "督导",
@@ -235,3 +292,10 @@ function activityDate(activity: Activity) {
 export const recentActivities = [...activities].sort((first, second) =>
   activityDate(second).localeCompare(activityDate(first)),
 );
+
+const supervisorRecords = activities.filter(({ role }) => role === "督导");
+export const supervision = {
+  count: supervisorRecords.length,
+  categories: [...new Set(supervisorRecords.map(({ category }) => category))],
+  photos: supervisorRecords.reduce((total, record) => total + record.photos.length, 0),
+};

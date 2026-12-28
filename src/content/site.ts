@@ -5,7 +5,7 @@ export const site = {
   englishName: "lvy",
   personality: "ENFJ",
   title: "项目管理 / 测试 / 运营",
-  slogan: "项目、测试、内容运营、活动和我的 1688 店铺。",
+  slogan: "活动督导、软件测试、AI 实践和我的日常。",
   status: "周中实习 · 周末多场景实践中",
   location: "上海",
 } as const;
@@ -28,7 +28,7 @@ export const contact: Contact = {
 export const hero = {
   greeting: "嗨，我是",
   subtitle:
-    "我在上海读软件工程。平时做项目、写小程序，周末常在活动现场。空下来，喜欢往山里走。",
+    "周中在公司跟项目、做测试，周末背上包，去上海的车展、赛场和研学课堂。忙完这些，我喜欢往山里走。",
 };
 
 export const lifePhotos = [

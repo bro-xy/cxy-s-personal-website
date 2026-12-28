@@ -16,7 +16,6 @@ export function LifeGallery() {
           {lifePhotos.map(({ src, alt }) => (
             <figure key={src}>
               <Image src={src} alt={alt} width={720} height={960} sizes="(max-aspect-ratio:1/1) 58vw, 25vw" />
-              <figcaption>{alt}</figcaption>
             </figure>
           ))}
         </div>,

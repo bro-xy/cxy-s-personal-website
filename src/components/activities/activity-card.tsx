@@ -12,7 +12,7 @@ export function ActivityCard({ activity, preview }: { activity: Activity; previe
         {!preview && points.length ? (
           <ul>{points.map((point) => <li key={point}>{point}</li>)}</ul>
         ) : <p>{summary}</p>}
-        {preview && <a href={`/activities#event-${slug}`}>查看兼职记录 <span aria-hidden>↗</span></a>}
+        {preview && <a href={`/activities#event-${slug}`}>查看督导记录 <span aria-hidden>↗</span></a>}
       </div>
     </article>
   );

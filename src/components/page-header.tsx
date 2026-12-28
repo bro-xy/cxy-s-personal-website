@@ -47,11 +47,11 @@ export function PageHeader({ scene, eyebrow, title, description, links, children
   );
 }
 
-export function ChapterPhoto({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+export function ChapterPhoto({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
   return (
     <figure className="field-figure">
       <div className="field-photo"><Image src={src} alt={alt} fill sizes="(max-width: 720px) 92vw, 48vw" priority /></div>
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

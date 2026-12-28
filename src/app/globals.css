@@ -2,6 +2,7 @@
 @import "./personal.css";
 @import "../../public/trail/theme.css";
 @import "../../public/trail/edition.css";
+@import "../../public/trail/profile.css";
 
 @theme {
   --color-background: var(--site-paper);

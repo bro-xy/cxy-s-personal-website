@@ -1,80 +1,40 @@
 import Image from "next/image";
-import { basicInfo, intro, portrait, selfEvaluation, site, type TextSegment } from "@/content";
-import { Reveal } from "@/components/ui/reveal";
-
-function renderSegment(seg: TextSegment, i: number) {
-  if (seg.large) {
-    return (
-      <span
-        key={i}
-        className="font-display text-xl font-bold text-foreground sm:text-2xl"
-      >
-        {seg.text}
-      </span>
-    );
-  }
-  if (seg.bold) {
-    return (
-      <span key={i} className="font-semibold text-foreground">
-        {seg.text}
-      </span>
-    );
-  }
-  return <span key={i}>{seg.text}</span>;
-}
+import { basicInfo, intro, portrait, selfEvaluation, sideProjects, supervision } from "@/content";
 
 export function Intro() {
   return (
-    <div className="profile-spread grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-      <Reveal>
-        <div className="flex flex-col gap-6">
-          <figure className="about-print">
-            <div>
-              <Image src={portrait} alt="陈熙雅的肖像" fill sizes="(max-width: 720px) 60vw, 270px" className="object-cover" />
-            </div>
-            <figcaption>{site.name} · 上海</figcaption>
-          </figure>
-
-          <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6">
-            {basicInfo.map((item) => (
-              <div key={item.label}>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-dim">
-                  {item.label}
-                </span>
-                <p className="mt-1 text-sm font-medium text-foreground">
-                  {item.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Reveal>
-
-      <div>
-        <Reveal>
-          <div>
-            <h2 className="font-editorial text-3xl font-semibold tracking-tight text-foreground">
-              在学校，也在现场
-            </h2>
-            <p className="mt-2 font-mono text-sm tracking-[0.2em] text-dim">
-              {site.englishName} · {site.personality}
-            </p>
-            <div className="mt-6 space-y-5 leading-relaxed text-muted">
-              {intro.map((paragraph, pi) => (
-                <p key={pi} className="space-y-0">
-                  {paragraph.map((seg, si) => renderSegment(seg, si))}
-                </p>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <aside className="profile-aside">
-            <strong>自我评价</strong>
-            <p>{selfEvaluation}</p>
-          </aside>
-        </Reveal>
+    <section id="strengths" className="bio" aria-labelledby="bio-title">
+      <div className="bio-head">
+        <h2 id="bio-title">我的优势</h2>
+        <p>周中跟项目、做测试，周末在上海做活动督导。</p>
       </div>
-    </div>
+      <div className="bio-portrait">
+        <Image src={portrait} alt="陈熙雅的蓝底证件照" width={810} height={1110} sizes="(max-width: 760px) 27vw, 235px" />
+      </div>
+      <div className="bio-work">
+        {intro.map(({ title, detail }) => (
+          <div key={title}>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </div>
+        ))}
+        <div><p>{sideProjects}</p></div>
+        <nav className="profile-links" aria-label="了解我的工作">
+          <a href="/activities">{supervision.count} 项督导经历 ↗</a>
+          <a href="/activities#ai-projects">AI 项目实录 ↗</a>
+        </nav>
+      </div>
+      <div className="bio-more">
+        <dl>
+          {basicInfo.map(({ label, value }) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        <aside className="profile-aside">
+          <strong>我的工作习惯</strong>
+          <p>{selfEvaluation}</p>
+        </aside>
+      </div>
+    </section>
   );
 }

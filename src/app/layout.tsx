@@ -5,19 +5,22 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://nshmpp.cn"),
   icons: { icon: "/trail/peak.svg" },
   title: {
     default: "陈熙雅 · 向野而生",
     template: "%s · 陈熙雅",
   },
   description:
-    "陈熙雅的个人网站。从软件工程、项目管理和测试，到独立开发、内容运营、兼职活动和 1688 店铺。",
+    "陈熙雅，在上海做活动督导，读软件工程。这里有展会、赛事与研学现场，也有软件测试和 AI 项目记录。",
   keywords: [
     "陈熙雅",
     "项目管理",
     "软件测试",
     "内容运营",
     "软件工程",
+    "上海活动督导",
+    "AI 辅助开发",
     "应届生",
     "作品集",
   ],
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "陈熙雅 · 向野而生",
     description:
-      "我在上海读软件工程。平时做项目、写小程序，周末常在活动现场。空下来，喜欢往山里走。",
+      "周中跟项目、做测试，周末在上海做活动督导。这里记录了我参与的活动和正在做的 AI 项目。",
     type: "website",
     locale: "zh_CN",
   },

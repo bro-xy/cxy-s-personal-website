@@ -22,6 +22,41 @@
   }
   const mod = (n, length) => (n % length + length) % length;
 
+  // Support the WeChat webview and ordinary browsers without hiding the selectable ID.
+  class WechatCopy extends HTMLElement {
+    connectedCallback() {
+      this.frame = requestAnimationFrame(() => {
+        const label = this.querySelector("span"), button = this.querySelector("button");
+        if (!label || !button) return;
+        button.hidden = false;
+        button.onclick = async () => {
+          let copied = false;
+          try {
+            await navigator.clipboard.writeText(label.textContent);
+            copied = true;
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(label);
+            const selection = window.getSelection();
+            selection?.removeAllRanges();
+            selection?.addRange(range);
+            try { copied = !!selection && document.execCommand("copy"); } catch { /* Leave text selected for a long press. */ }
+            if (copied) selection.removeAllRanges();
+          }
+          if (!this.isConnected) return;
+          button.textContent = copied ? "已复制微信号" : "请长按微信号复制";
+          clearTimeout(this.timer);
+          this.timer = setTimeout(() => { button.textContent = "复制微信号"; }, 2600);
+        };
+      });
+    }
+    disconnectedCallback() {
+      cancelAnimationFrame(this.frame);
+      clearTimeout(this.timer);
+    }
+  }
+  if (!customElements.get("wechat-copy")) customElements.define("wechat-copy",WechatCopy);
+
   class AppReader extends HTMLElement {
     connectedCallback() {
       this.frame = requestAnimationFrame(() => {
@@ -75,7 +110,6 @@
       switch (this.getAttribute("kind")) {
         case "about": this.deck(false); break;
         case "projects": this.deck(true); break;
-        case "activities": this.trailhead(); break;
       }
       this.setAttribute("ready","");
       this.camera();
@@ -92,9 +126,11 @@
       const page=this.closest(".route-chapter");
       if(!page)return;
       const title=page.querySelector(".brush-text");
-      const brush=new Image();
-      brush.src=(this.hasAttribute("preview")?"trail/":"/trail/")+"folio-"+page.dataset.stop+".webp";
-      brush.decode().then(()=>{if(title&&this.isConnected)title.classList.add("ink-ready");}).catch(()=>{});
+      if (title) {
+        const brush=new Image();
+        brush.src=(this.hasAttribute("preview")?"trail/":"/trail/")+"folio-"+page.dataset.stop+".webp";
+        brush.decode().then(()=>{if(this.isConnected)title.classList.add("ink-ready");}).catch(()=>{});
+      }
       let tx=0,ty=0,x=0,y=0;
       const request=()=>{if(!this.frame)this.frame=requestAnimationFrame(draw);};
       const draw=()=>{
@@ -138,7 +174,7 @@
         if (!works) {
           const photo = picture(s.src, s.alt);
           if (i > 2) photo.loading = "lazy";
-          card.append(photo, el("span", "album-legend", s.alt));
+          card.append(photo);
         }
         else {
           const caption=el("div","work-caption");
@@ -232,13 +268,6 @@
       });
       this.listen(stage,"pointerleave",()=>stage.style.setProperty("--tilt","0deg"));
       this.ui.append(stage,controls);update(0);
-    }
-    trailhead() {
-      const a=el("a","trailhead");
-      a.href="#event-glc";a.setAttribute("aria-label","查看广富林户外车展的现场记录");
-      const print=el("figure","dispatch-photo");
-      print.append(picture((this.hasAttribute("preview") ? "chapter-assets" : "") + "/images/activities/glc/03.webp","广富林户外车展"),el("figcaption","","广富林户外车展 · 现场督导"));
-      a.append(print,el("span","trailhead-cta","↘"));this.ui.append(a);
     }
   }
 

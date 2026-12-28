@@ -1,12 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { hero, site, otherWorks, recentActivities, videoWorks } from "@/content";
+import { hero, site, supervision, otherWorks, recentActivities, videoWorks } from "@/content";
 import { ActivityLog } from "@/components/activities/activity-log";
 import { Container } from "@/components/ui/container";
 
 const film = videoWorks.find((work) => work.format === "微课");
-const fieldLinks = [
+const fieldLinks: { title: string; description: string; id: string; href?: string }[] = [
+  {
+    title: "活动督导",
+    description: `在上海做过 ${supervision.count} 项现场督导，负责人员分工、物料和流程衔接。`,
+    id: "supervision",
+    href: "/activities",
+  },
+  {
+    title: "AI 实践",
+    description: "上海天文馆研学项目、测试工作台与古诗词里的 AI 对话。",
+    id: "ai-practice",
+    href: "/activities#ai-projects",
+  },
   ...(film ? [{
     title: "精选微课",
     description: film.title + "　" + film.awards.join(" · "),
@@ -36,7 +48,6 @@ export function QuickLinks() {
         <div className="author-spread">
           <figure>
             <Image src="/images/avatar/about-08.jpg" alt="陈熙雅在山间眺望远处的群峰" width={1080} height={1080} sizes="(max-width:760px) 92vw, 460px" />
-            <figcaption><span>山间远眺</span><span>{site.name} · {site.englishName}</span></figcaption>
           </figure>
           <div className="author-intro">
             <p className="chapter-label"><b>04</b> 项目与经历</p>
@@ -44,8 +55,8 @@ export function QuickLinks() {
             <p>{hero.subtitle}</p>
             <Link href="/about" className="author-more">更多关于我 <ArrowUpRight aria-hidden size={18} /></Link>
             <nav className="work-directory" aria-label="项目与经历">
-              {fieldLinks.map(({ title, description, id }) => (
-                <Link key={id} id={id} href={`/projects#${id}`}>
+              {fieldLinks.map(({ title, description, id, href }) => (
+                <Link key={id} id={id} href={href ?? `/projects#${id}`}>
                   <strong>{title}</strong><span>{description}</span><ArrowUpRight aria-hidden size={18} />
                 </Link>
               ))}

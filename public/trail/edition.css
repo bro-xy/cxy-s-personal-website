@@ -10,8 +10,6 @@ body .author-spread {display:grid;align-items:center;grid-template-columns:40% m
   background:url("./contours.svg") center/cover;opacity:.22;z-index:-1
 }
 .author-spread figure img {width:100%;aspect-ratio:4/5;height:auto;display:block;object-fit:cover;object-position:12% center}
-.author-spread figcaption {display:flex;justify-content:space-between;margin-top:14px;letter-spacing:.1em;font:500 13px/1.7 var(--site-sans);color:var(--site-muted)}
-.author-spread figcaption span:last-child {letter-spacing:.08em}
 .author-intro {min-width:0}
 .author-intro .chapter-label::before {content:none}
 .author-intro .chapter-label {margin:0;display:flex;align-items:center;font-size:14px;letter-spacing:.16em;font-weight:600;color:var(--site-link);gap:14px}
@@ -39,7 +37,6 @@ body main #current-work .author-intro h2 {margin:21px 0 14px;font:600 clamp(35px
   body .author-spread {grid-template-columns:1fr;gap:26px}
   .author-spread figure img {aspect-ratio:1.68;object-position:36% 29%}
   .author-spread figure::before {display:none}
-  .author-spread figcaption {margin-top:7px;font-size:12px}
   body main #current-work .author-intro h2 {font-size:clamp(28px,7.6vw,38px);margin:12px 0}
   #current-work .work-directory {margin-top:10px}
   #current-work .work-directory a {grid-template-columns:1fr auto;gap:5px 10px;padding-block:14px}
@@ -48,19 +45,16 @@ body main #current-work .author-intro h2 {margin:21px 0 14px;font:600 clamp(35px
   #current-work .home-notes {margin-bottom:0}
 }
 
-/* Photos have a caption in the print margin and a quiet three-second clock. */
-.trail-life .life-prints figure {padding:3% 3% 0;display:grid;grid-template-rows:minmax(0,1fr) clamp(32px,4.6svh,56px)}
+/* The photos keep an even border. The timing indicator sits below the controls. */
+.trail-life .life-prints figure {padding:3%}
 .trail-life .life-prints img {min-height:0;display:block;object-position:50% 38%}
 .trail-life .life-prints img[src*="about-07"] {object-position:26% 50%}
-.trail-life .life-prints figure[aria-hidden=true] figcaption {visibility:hidden}
-.trail-life .life-prints figcaption {align-self:center;text-align:center;font:600 clamp(13px,1.1vw,18px)/1.4 var(--site-serif);color:var(--site-ink);letter-spacing:.12em}
 .life-time {position:absolute;bottom:-7px;left:0;right:0;height:2px;background:var(--site-sun);transform-origin:left;transform:scaleX(0)}
 .trail-life .life-pager {position:relative}
 .trail-life .life-pager:has([data-play]:not([hidden]))::after {content:"";position:absolute;inset:auto 0 -7px;height:2px;background:#ffffff40}
 .trail-life .life-count {line-height:1.6}
 @media(max-aspect-ratio:1/1) {
   .trail-life .life-prints {width:min(50vw,31svh)}
-  .trail-life .life-prints figcaption {font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference) {
   .trail-life trail-album[ready] figure {transition:transform .7s cubic-bezier(.16,.76,.24,1),opacity .46s}
@@ -81,10 +75,8 @@ body:has(.route-chapter) main :is(#journey,#internships,#honors,#skills,#video-w
 body:has(.route-chapter) main section.relative h2.font-editorial {letter-spacing:.015em;text-wrap:balance}
 body:has(.route-chapter) main section.relative h2+p {font-size:clamp(15px,1.2vw,18px);line-height:1.9;text-wrap:pretty;margin-top:13px}
 body main section.relative .max-w-2xl {max-width:46rem}
-body .profile-spread {padding-top:clamp(34px,5vw,80px);gap:clamp(40px,6vw,96px)}
-body:has(.route-chapter) main .profile-spread .about-print {margin:0 auto 12px;rotate:0;transform:none}
-.profile-spread .font-mono.uppercase {font-size:12px}
-.profile-spread .space-y-5 p {line-height:1.95}
+.route-chapter .album-stage .album-print {padding:2.4%}
+.route-chapter .album-stage .album-print img {height:100%}
 .profile-aside {border-left:3px solid var(--site-gold);margin-top:32px;padding:0 0 0 22px}
 .profile-aside strong {font:600 19px/1.6 var(--site-serif)}
 .profile-aside p {font-size:15px;line-height:1.9;color:var(--site-muted);margin:6px 0}
@@ -285,7 +277,6 @@ body main .contact-spread dl a svg {flex:none}
 body #current-work .work-directory a:focus-visible,.reader-window:focus-visible,.reader-nav button:focus-visible,.trail-end a:focus-visible {outline:3px solid var(--site-gold);outline-offset:5px}
 body main .ability-plot {overflow:visible;max-width:96%}
 @media(min-width:1024px) {
-  .profile-spread .site-reveal:first-child {align-self:start}
 }
 @media(max-width:475px) {
   body main #resumes .resume-option {gap:14px}

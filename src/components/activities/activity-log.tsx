@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import Script from "next/script";
-import type { Activity } from "@/content";
+import { supervision, type Activity } from "@/content";
 import { ActivityCard } from "./activity-card";
 import "../../../public/journal/field.css";
 
@@ -18,20 +18,24 @@ export function ActivityLog({ activities, preview = false }: {
       {createElement("field-journal", { "data-mode": preview ? "preview" : "full" },
         <div className="activity-log-heading">
           <div>
-            <h2 id="activity-log-title">{preview ? "最近的兼职现场" : "兼职现场记录"}</h2>
-            {!preview && <p aria-live="polite">{activities.length} 场活动 · 现场督导</p>}
+            <h2 id="activity-log-title">{preview ? "最近的督导工作" : "督导现场"}</h2>
+            {!preview && <p aria-live="polite">{activities.length} 项</p>}
           </div>
-          {!preview && years.length > 1 && (
-            <div className="activity-filters" role="group" aria-label="按年份筛选" hidden>
-              {["全部", ...years].map((year, i) => (
-                <button type="button" value={year} aria-pressed={i === 0} key={year}>{year}</button>
+          {!preview && (years.length > 1 || supervision.categories.length > 1) && (
+            <div className="activity-filters" role="group" aria-label="按活动类型或年份筛选" hidden>
+              {["全部", ...supervision.categories].map((category, i) => (
+                <button type="button" value={category} aria-pressed={i === 0} key={category}>{category}</button>
               ))}
+              <select aria-label="按年份查看督导经历" defaultValue="">
+                <option value="">年份</option>
+                {years.map(year => <option key={year} value={year}>{year} 年</option>)}
+              </select>
             </div>
           )}
         </div>,
-        <nav className="field-track" aria-label="选择兼职现场" hidden>
+        <nav className="field-track" aria-label="选择督导项目" hidden>
           {activities.map((a) => (
-            <button key={a.slug} type="button" data-year={yearOf(a)} data-label={a.shortName} data-slug={a.slug}
+            <button key={a.slug} type="button" data-year={yearOf(a)} data-category={a.category} data-label={a.shortName} data-slug={a.slug}
               title={a.name} aria-label={`${a.period} ${a.name}`}>
               <time>{a.period.split(" - ")[0]}</time>
               <span>{a.name}</span>

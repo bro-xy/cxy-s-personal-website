@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { createElement } from "react";
 import { ArrowUpRight, Download, FileText, Mail, Phone } from "lucide-react";
 import { ChapterPass, PageHeader } from "@/components/page-header";
 import { Container } from "@/components/ui/container";
@@ -36,7 +37,7 @@ export default function ContactPage() {
         eyebrow="联系我"
         title="有机会，来聊聊。"
         links={[["联系方式","contact-methods"],["下载简历","resumes"]]}
-        description="想聊项目、实习机会或一起做点什么，欢迎联系我。你也可以按岗位方向下载对应的简历。"
+        description="需要活动督导，或想聊项目与实习机会，欢迎联系我。你也可以按岗位方向下载对应的简历。"
       >
         <address className="direct-contact">
           <a href={`mailto:${contact.email}`}>
@@ -64,12 +65,15 @@ export default function ContactPage() {
             </dl>
             <SaveContactButton />
           </div>
-          <figure>
+          <figure id="wechat">
             <Image src="/images/wechat/personal-qr.jpg" alt="微信二维码" width={200} height={200} />
             <figcaption>
               <h3>微信联系</h3>
-              <p>扫一扫，添加我的微信</p>
-              <span>chen2641172506</span>
+              <p>长按识别二维码</p>
+              {createElement("wechat-copy", {},
+                <span>chen2641172506</span>,
+                <button type="button" hidden aria-live="polite">复制微信号</button>
+              )}
             </figcaption>
           </figure>
         </section>

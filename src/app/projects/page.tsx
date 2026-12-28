@@ -26,6 +26,9 @@ export default function ProjectsPage() {
         <ProjectCover />
       </PageHeader>
 
+      <nav className="practice-crosslink" aria-label="近期项目">
+        <a href="/activities#ai-projects">近期 AI 实践 · 天文馆研学与测试工作台 <span aria-hidden>↗</span></a>
+      </nav>
       <VideoWorks />
 
       {/* 企业项目 */}

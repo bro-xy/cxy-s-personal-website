@@ -25,7 +25,7 @@
 | 兼职与副业 `/activities` | 督导介绍、现场记录、AI 实践、SPIKE 编程课、家教反馈、1688 相框小店和采购助理 | `src/content/activities.ts`、`src/components/activities/` |
 | 联系我 `/contact` | 联系渠道、微信二维码、电子名片、两种简历 | `src/app/contact/page.tsx`、`src/content/site.ts`、`public/resume/` |
 
-首页作品地图后用真实山间照片和简短自述接回站主本人，六行索引分别链接到活动督导、AI 实践、视频、测试、公众号和小程序。首页旧 #project-development 锚点保留在索引上，完整小程序介绍只在项目页展示。小程序九个界面从 projects.ts 的 screenshots 读取。app-reader 以原比例展示，使用横向滚动吸附和 scenes.js 中的方向键、按钮及计数。首页从兼职列表读取最近三场，兼职页按类型和年份筛选全部现场。两处共用活动目录。桌面按日期和名称选活动，手机用横向日期栏和前后按钮切换，点照片查看原图，支持切换缩略图、横滑、暂停与键盘操作。现场照片每 3.8 秒自动切换。系统开启减少动态效果时，只提供手动切换。顶栏、首页按钮和页脚的简历入口都指向联系页的 `#resumes`。访客可以下载项目管理版或软件测试版。
+首页作品地图后用真实山间照片和简短自述接回站主本人，六行索引分别链接到活动督导、AI 实践、视频、测试、公众号和小程序。首页旧 #project-development 锚点保留在索引上，完整小程序介绍只在项目页展示。小程序九个界面从 projects.ts 的 screenshots 读取。poetry-reader 以原比例展示九张界面，支持手势、方向键、按钮切换和大图预览。首页从兼职列表读取最近三场，兼职页按类型和年份筛选全部现场。两处共用活动目录。桌面按日期和名称选活动，手机用横向日期栏和前后按钮切换，点照片查看原图，支持切换缩略图、横滑、暂停与键盘操作。现场照片每 3.8 秒自动切换。系统开启减少动态效果时，只提供手动切换。顶栏、首页按钮和页脚的简历入口都指向联系页的 `#resumes`。访客可以下载项目管理版或软件测试版。
 
 ## 微信分享和现场督导
 
@@ -34,6 +34,16 @@
 `src/content/activities.ts` 中的 supervision 按 role 为督导的记录计数，每条记录计一项，跨月活动同样计一项。类别按 category 去重。首页、关于页、督导页和分享摘要共用项目数。照片仅用于浏览，不纳入个人经历统计。类别在 Activity 类型里维护。筛选器先选年份，再在当年项目中筛选类型。选回“年份”可恢复所有年份。未标明年份的活动仅在不限年份时出现。单条经历链接会重置筛选。
 
 关于页的个人优势围绕软件测试和兼职督导展开，维护位置为 `src/components/about/intro.tsx` 与 `src/content/about.ts`。两项业务系统的用例数合计为 800+，更新简历时同时复核 `enterpriseProjects` 中的分项数字。电话用 tel 链接，微信号在 `/contact#wechat`，可复制或长按选择。
+
+## 作品集、能力雷达与联系页
+
+作品集按微课与动画、小程序、公众号、企业测试排列。微课 `#video-works` 依照原始设计说明书展示公众号预习、水墨视频讲解、小程序互动练习，含教学图、情感曲线和线下试讲。三人团队的竞赛作品和个人负责的小程序、公众号分别说明。原始问卷有多个版本，公开文案不使用冲突的回收数。动画保留 `#animation` 与哔哩哔哩入口。
+
+在 `src/content/projects.ts` 更新小程序界面和公众号运营说明。每个账号使用原始主页截图，coverTop 是封面距原图顶端的像素数，coverWidth 可指定居中截取的宽度。换图时核对原尺寸和封面区域。诗行小筑公众号二维码和古诗词练习小程序码用途不同。关联交互在 `public/journal/folio.js`，共用样式在 `public/trail/folio.css`。现场照片和 AI 截图继续使用各自的查看器。
+
+关于页 `#skills` 接在个人优势之后。五项自评数据在 `src/components/about/skill-radar.tsx`，完整图形随 HTML 输出。不要将静态页面保存为动画起点。联系方式的操作说明由链接 aria-label 朗读，图标与实际地址保持单行。
+
+如果存在相邻的“个人网站风格重构”预览目录，在生产构建完成后从本站根目录运行 `python -X utf8 scripts/sync_chapters.py`，需安装 Beautiful Soup 4。脚本读取预览现有外壳，同步作品、关于、联系三页并校验技能图、微课步骤、截图和本地引用。其余页面继续独立同步。随后分别用浏览器检查 file 协议与 Next 构建，尤其注意移动端图表标签、推文封面位置、切图和邮件链接。
 
 ## AI 项目与竞赛作品
 
@@ -55,7 +65,7 @@
 
 四个内页使用 `src/components/page-header.tsx` 的 `PageHeader` 与 `ChapterPass`。页首「回到这段山路」返回首页对应站点，页尾依次从关于我走到项目与作品、兼职与副业、联系我，再回到首页。正文与章节跳转样式一起维护在 `public/trail/chapter-route.css`。四张 `folio-<页面名>.webp` 为透明标题笔迹，加载后覆盖 `brush-text` 原文。换标题需同时更新文字与字图。活动页使用 `folio-ford.webp` 木桥，其他站使用 `step-*.webp`。
 
-`public/journal/scenes.js` 控制相册翻页、项目切换、现场照片和页首视差。联系页在 `src/app/contact/page.tsx` 直接渲染邮箱和电话链接，首屏与下方联系方式共用 `src/content/site.ts` 的 `contact` 数据。变更时一并更新独立版 `contact.html`。项目一次只展示当前项，检查小程序截图、微课、IMS 插图与公众号图片的正文锚点。IMS 柱形图仅为装饰。修改素材路径时核对独立预览版 `chapter-assets/images/` 中的对应文件。同步四个独立 HTML 页的标题与页尾链接、`journal/scenes.js` 和 `trail/` 下的样式与画稿。
+`public/journal/scenes.js` 控制相册翻页、项目切换、现场照片和页首视差。联系页在 `src/app/contact/page.tsx` 直接渲染邮箱和电话链接，首屏与下方联系方式共用 `src/content/site.ts` 的 `contact` 数据。变更时一并更新独立版 `contact.html`。项目一次只展示当前项，检查小程序截图、微课、IMS 插图与公众号图片的正文锚点。IMS 柱形图仅为装饰。修改素材路径时核对独立预览版 `chapter-assets/images/` 中的对应文件。同步独立 HTML 页的标题与页尾链接、`journal/scenes.js` 和 `trail/` 下的样式与画稿。
 
 山行人物使用 `public/trail/step-hiker.webp`。发髻和帽子随上身移动，袖口、手指和杖柄随前臂移动。`prepareHiker` 加载时一次性裁出关节画稿，坐标以 1672 × 941 原画为准。换图时同步校正手肘、握把、膝盖与鞋踝的旋转中心。`landscape` 以行进距离驱动地面和落脚，四个停靠点处双脚接地。调整时检查正向、倒滚、换脚和四站的姿势。录制首帧时用 1728 × 972 与 780 × 1688 的画布，进度归零，只导出山景和人物。
 

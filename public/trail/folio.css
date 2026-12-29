@@ -1,0 +1,212 @@
+/* Shared project chapters and about-page graphics. */
+body .direct-contact a {gap:.58em;white-space:nowrap}
+body .direct-contact a span {font-style:normal}
+body .contact-spread a[href^="mailto"] {white-space:nowrap}
+body main #skills .ability-spread {grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+.radar-sheet {width:100%;margin:0 auto;position:sticky;top:calc(var(--site-header) + 18px)}
+.radar-sheet figcaption {font:500 14px/1.65 var(--site-sans);color:var(--site-muted);text-align:center;letter-spacing:.05em}
+body main .radar-sheet .ability-plot {max-width:510px;color:var(--site-ink);font-family:var(--site-sans)}
+.radar-area {transform-origin:280px 280px}
+.ability-plot polygon {stroke:#244e734d;stroke-width:1.6}
+.ability-plot polygon:nth-child(4) {stroke:#17598880}
+@keyframes draw-radar {from{transform:scale(.45)}to{transform:scale(1)}}
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference){
+    .radar-area {animation:draw-radar linear both;animation-timeline:view();animation-range:entry 0% cover 36%}
+  }
+}
+@media(max-width:800px){
+  body main #skills .ability-spread {display:block}
+  .radar-sheet {position:static;max-width:430px;margin:0 auto 32px}
+  body main .ability-spread dt {font-size:17px;gap:10px;flex-wrap:wrap}
+  body main .ability-spread dd {font-size:14px}
+}
+@media(max-width:420px) {
+  body .direct-contact a {font-size:clamp(16px,4.95vw,20px)}
+  body main #contact-methods .contact-spread a,body main #contact-methods dd a {font-size:clamp(14px,4vw,17px)}
+}
+.route-chapter[data-stop=projects] .cinema-print {
+  background:var(--site-paper) url("../images/competition/poet.webp") center/cover;
+  border:5px solid var(--site-sheet);outline:none;width:min(94%,610px,67svh);
+  aspect-ratio:740/418;rotate:-2deg;margin-bottom:5%;box-shadow:0 18px 38px #001f4266
+}
+body:has(.route-chapter) main .work-chapter {
+  width:min(88%,1088px);margin:0 auto;color:var(--site-ink);font-family:var(--site-sans);
+  scroll-margin-top:var(--site-header)
+}
+.work-chapter+.work-chapter {border-top:1px solid var(--site-line)}
+.work-chapter :is(h2,h3,h4,p,ol,figure) {margin:0;padding:0}
+.work-chapter a {color:var(--site-link);text-decoration:none}
+.work-chapter :is(a,button):focus-visible {outline:3px solid var(--site-gold);outline-offset:3px}
+.work-chapter h2 {font:var(--site-heading);letter-spacing:.02em;text-wrap:balance}
+.work-chapter :is(h3,h4) {font:600 clamp(21px,1.85vw,30px)/1.5 var(--site-serif);text-wrap:pretty}
+.work-chapter p {font:400 clamp(15px,1.15vw,18px)/1.88 var(--site-sans);color:var(--site-muted);text-wrap:pretty}
+.work-chapter .work-label,.work-chapter .prize,.work-chapter .press-kind,.teaching li>span {
+  display:flex;align-items:center;font:600 14px/1.6 var(--site-sans);color:var(--site-link);letter-spacing:.045em
+}
+.work-chapter .work-label {gap:14px;margin-bottom:13px}
+.work-chapter .work-label::before {content:"";width:30px;height:2px;background:var(--site-gold);rotate:-6deg}
+.work-chapter .prize {margin:12px 0 0;font-weight:500;letter-spacing:.02em}
+.work-chapter .credit {font-size:14px;color:var(--site-link)}
+.work-chapter :is(.paper-link,.teaching li a) {display:inline-flex;align-items:center;min-height:44px;font:600 15px/1.5 var(--site-sans);text-decoration:underline;text-underline-offset:6px}
+.lesson-spread,.app-story {
+  display:grid;grid-template-columns:minmax(0,42fr) minmax(0,52fr);grid-template-areas:"head art" "text art";
+  column-gap:6%;grid-template-rows:auto auto;align-content:center
+}
+.lesson-title,.app-heading {grid-area:head;align-self:end}
+.lesson-title h2 {margin-left:-.47em}
+.lesson-text,.app-copy {grid-area:text;align-self:start;margin-top:21px}
+.lesson-text p+p,.app-copy p+p {margin-top:12px}
+.lesson-film {grid-area:art;display:block;position:relative;align-self:center;overflow:hidden;aspect-ratio:16/9;width:100%;border-radius:5px;background:#eae5d9}
+.lesson-film img,.trial img {width:100%;display:block;height:auto}
+.lesson-film span {position:absolute;right:16px;bottom:15px;display:inline-flex;align-items:center;gap:10px;color:var(--site-ink);background:var(--site-sun);padding:0 19px;min-height:42px;border-radius:30px;font:600 14px var(--site-sans)}
+.lesson-film i {width:0;height:0;border-block:6px solid transparent;border-left:9px solid currentColor}
+.teaching {margin-top:clamp(36px,5vw,70px)}
+.teaching-intro {display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--site-ink);padding:0 0 12px}
+.teaching ol {display:grid;list-style:none;grid-template-columns:repeat(3,1fr);gap:5%;margin:26px 0}
+.teaching li {display:flex;flex-direction:column;align-items:flex-start}
+.teaching li>span {font-size:14px;letter-spacing:.12em}
+.teaching li h4 {margin:10px 0 7px;font-size:clamp(18px,1.6vw,23px)}
+.teaching li p {font-size:15px;line-height:1.85;margin-bottom:9px;flex:1}
+.teaching .trial {display:grid;grid-template-columns:44% 1fr;gap:6%;align-items:center;background:#f4efe3}
+.trial a {cursor:zoom-in}
+.trial figcaption {padding:25px 9% 25px 0}
+.trial h4 {margin-bottom:10px}
+.bridge {margin-top:clamp(44px,5vw,76px);padding-top:clamp(44px,5vw,76px);border-top:1px solid var(--site-line);grid-template-areas:"art head" "art text";grid-template-columns:minmax(0,52fr) minmax(0,42fr)}
+.bridge .paper-link {margin-top:7px}
+#project-development.app-story {background:transparent}
+.route-chapter .panel-project-development .handset:first-child {rotate:-8deg;translate:-5% 2%;height:73%}
+.route-chapter .panel-project-development .handset:nth-child(2) {rotate:7deg;translate:1% -3%}
+.app-story {grid-template-columns:minmax(0,38fr) minmax(0,57fr);column-gap:5%}
+.app-copy h3 {font-size:clamp(19px,1.45vw,24px);margin-bottom:8px}
+.work-chapter .scan-code {display:flex;align-items:center;gap:20px;padding-top:20px;margin-top:24px;border-top:1px solid var(--site-line)}
+.scan-code img {display:block;width:108px;height:auto}
+.scan-code figcaption {font:400 14px/1.7 var(--site-sans);color:var(--site-muted)}
+.scan-code strong {display:block;margin-bottom:5px;font:600 19px/1.6 var(--site-serif);color:var(--site-ink)}
+.scan-code a {cursor:zoom-in}
+poetry-reader {display:block;grid-area:art;min-width:0;align-self:center}
+.poetry-stage {
+  --screen:clamp(188px,min(19vw,30svh),248px);position:relative;isolation:isolate;
+  height:calc(var(--screen)*2.174 + 36px);overflow:hidden;display:grid;place-items:center;
+  user-select:none;touch-action:pan-y pinch-zoom;perspective:1280px
+}
+.poetry-stage::before {content:"";position:absolute;inset:13% 0;z-index:-1;background:url("../images/competition/poet.webp") center / cover;opacity:.35;mask-image:radial-gradient(ellipse,#000 42%,transparent 74%)}
+.poetry-stage a {
+  grid-area:1/1;width:var(--screen);aspect-ratio:1206/2622;overflow:hidden;border-radius:12%/5.6%;
+  box-shadow:0 0 0 4px #153046,0 0 0 6px #a3aeb5,0 13px 26px #061f3d30;
+  background:#fbf8ee;cursor:pointer;opacity:0;pointer-events:none;transform:scale(.7);
+  -webkit-tap-highlight-color:transparent
+}
+.poetry-stage img {width:100%;display:block;height:auto;pointer-events:none}
+.poetry-stage a[data-offset="0"] {z-index:3;opacity:1;transform:none;cursor:zoom-in;pointer-events:auto}
+.poetry-stage a:is([data-offset="-1"],[data-offset="1"]) {z-index:2;opacity:.91;pointer-events:auto}
+.poetry-stage a[data-offset="-1"] {transform:translateX(-82%) scale(.81) rotateY(10deg)}
+.poetry-stage a[data-offset="1"] {transform:translateX(82%) scale(.81) rotateY(-10deg)}
+.poetry-nav:not([hidden]) {display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+.poetry-nav button,.art-bar button {width:44px;height:44px;cursor:pointer;border:1px solid #8296a6;border-radius:50%;background:none;color:inherit;font:21px/1 var(--site-sans)}
+.poetry-nav output {text-align:center;font:500 14px/1.5 var(--site-sans);min-width:10em;font-variant-numeric:tabular-nums}
+#wechat-operations .work-lead {max-width:39em;margin-top:15px}
+.press-wall {column-count:2;column-gap:6%;margin-top:clamp(28px,4vw,50px)}
+.press-wall article {break-inside:avoid;page-break-inside:avoid;padding:0 0 clamp(32px,4vw,62px)}
+.press-wall article:last-child {padding-bottom:0}
+.press-cover {position:relative;aspect-ratio:1158/493;display:block;overflow:hidden;cursor:zoom-in;border-radius:4px;background:#efe9dd}
+.press-cover img {position:absolute;left:50%;top:0;height:auto;max-width:none}
+@media(min-width:661px){
+  .press-wall article:first-child {column-span:all;display:grid;grid-template-columns:52% 1fr;column-gap:6%;align-items:center;border-bottom:1px solid var(--site-line);margin-bottom:clamp(36px,4vw,50px)}
+  .press-wall article:first-child .press-cover {grid-row:1/3}
+  .press-wall article:first-child .press-copy {align-self:end;margin:0}
+  .press-wall .scan-code {align-self:start}
+  .press-wall article:nth-child(3) {padding-bottom:0}
+}
+.press-cover span {position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--site-paper);color:var(--site-ink);box-shadow:0 2px 10px #00203f20;font-size:19px}
+.press-copy {margin-top:20px}
+.press-copy h3 {margin:5px 0 8px}
+.press-wall .scan-code {gap:12px;border:none;padding:0;margin-top:14px}
+.press-wall .scan-code img {width:120px}
+body main #project-testing .practice-crosslink {margin:30px 0 0;width:100%}
+html:has(.art-viewer[open]) {overflow:hidden}
+.art-viewer {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;border:none;background:#06192dfc;color:white;box-sizing:border-box}
+.art-viewer[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+.art-bar {display:flex;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) 5% 10px;gap:12px}
+.art-bar p {font:500 15px/1.6 var(--site-sans);margin:0}
+.art-bar button {flex:none;font-size:26px}
+.art-scroll {overflow:auto;overscroll-behavior:contain;display:grid;place-items:center;padding-bottom:env(safe-area-inset-bottom)}
+.art-scroll img {display:block;height:auto;max-width:100%;max-height:calc(100svh - 82px);cursor:zoom-in}
+.art-scroll[data-large] {place-items:start;grid-template-columns:max-content;grid-template-rows:max-content}
+.art-scroll[data-large] img {width:max(115vw,768px);max-width:none;max-height:none;cursor:zoom-out}
+.art-scroll a {color:white}
+@media(prefers-reduced-motion:no-preference) {
+  .poetry-stage a {transition:transform .49s var(--site-curve),opacity .35s}
+  .lesson-film img,.press-cover span {transition:scale .42s var(--site-curve)}
+  @media(hover:hover) {
+    .lesson-film:hover img {scale:1.025}
+    .press-cover:hover span {background:var(--site-sun);scale:1.08}
+    .poetry-nav button:hover {background:var(--site-ink);color:white}
+  }
+}
+@media(max-width:1000px) {
+  .poetry-stage {--screen:clamp(160px,19vw,190px)}
+  .teaching ol {gap:3%}
+}
+@media(max-width:800px) {
+  .lesson-spread,.app-story {grid-template-columns:100%;grid-template-areas:"head" "art" "text";row-gap:20px}
+  .lesson-text,.app-copy {margin-top:0}
+  .work-chapter .work-label,.work-chapter .prize {font-size:13px}
+  .work-chapter .prize {margin-top:8px}
+  .work-chapter .work-label {margin-bottom:8px}
+  .lesson-film span {min-height:36px;font-size:13px;bottom:12px;right:12px;padding-inline:14px}
+  .teaching ol {grid-template-columns:1fr;gap:20px}
+  .teaching li {position:relative;padding:0 0 0 20px;border-left:1px solid var(--site-line)}
+  .teaching li::before {content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;background:var(--site-gold);border-radius:50%}
+  .teaching li h4 {margin:5px 0}
+  .teaching li p {margin-bottom:0}
+  .teaching .trial {display:block}
+  .trial figcaption {padding:20px}
+  .teaching-intro .paper-link {font-size:14px}
+  .poetry-stage {mask-image:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);--screen:clamp(155px,min(48vw,25svh),215px)}
+  .poetry-stage a[data-offset="-1"] {transform:translateX(-67%) scale(.76) rotateY(11deg)}
+  .poetry-stage a[data-offset="1"] {transform:translateX(67%) scale(.76) rotateY(-11deg)}
+  .poetry-nav:not([hidden]) {margin-top:4px}
+  .press-wall {column-gap:5%}
+}
+@media(max-width:660px) {
+  .press-wall {column-count:1}
+  .press-wall article+article {border-top:1px solid var(--site-line);padding-top:30px}
+  .press-copy {margin-top:16px}
+  .press-copy h3 {margin-top:4px}
+  .scan-code img {width:95px}
+  .scan-code {gap:14px}
+}
+
+/* Layout counterparts of the Next.js utilities used inside the three offline chapters. */
+.field-page main > .field-filter {width:min(88%,1088px);margin:10px auto 0;gap:clamp(12px,4vw,38px);border-bottom:1px solid var(--site-line)}
+.field-page main > .field-filter button {padding:0;border:none;line-height:1.5;color:var(--site-muted);font-size:clamp(12px,3.3vw,15px);background:none}
+.field-page main > .field-filter [aria-pressed=true] {font-weight:600;color:var(--site-ink);box-shadow:inset 0 -3px var(--site-sun)}
+.field-page main [data-group][hidden] {display:none}
+.field-page main > section.relative {border-block-start:1px solid var(--site-line)}
+.field-page main > section.relative>.mx-auto {width:min(88%,1088px);margin:auto}
+.field-page main > section.relative .max-w-2xl {margin-bottom:clamp(26px,4.5vw,48px)}
+.field-page section.relative .max-w-2xl .flex {color:var(--site-link);font:600 14px/1.65 var(--site-sans)}
+.field-page section.relative .max-w-2xl .flex::before {display:inline-block;content:"";width:28px;height:2px;background:var(--site-gold);margin-right:12px;vertical-align:middle}
+.field-page section.relative .max-w-2xl p {color:var(--site-muted);margin:0}
+.field-page section.relative h2 {margin:12px 0 0}
+.field-page section.relative .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.field-page section.relative .grid+.grid {margin-top:24px}
+.field-page .site-reveal {color:var(--site-ink);font:400 15px/1.85 var(--site-sans)}
+.field-page .site-reveal h3 {margin:0;font-family:var(--site-serif);font-weight:600}
+.field-page .site-reveal p {margin:3px 0 12px;color:var(--site-link)}
+.field-page .site-reveal :is(p.text-muted,ul) {color:var(--site-muted)}
+.field-page .site-reveal .flex:not(li) {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.field-page .site-reveal .justify-between {justify-content:space-between}
+.field-page .site-reveal div.flex>span {font-size:13px;color:var(--site-muted)}
+.field-page .site-reveal .mt-4 {margin-top:14px}
+.field-page .site-reveal ul {padding:0 0 0 19px;margin:12px 0}
+.field-page .site-reveal li {margin-bottom:8px}
+.field-page .site-reveal .mt-auto {margin-top:auto}
+.field-page .site-reveal .pt-5 {padding-top:16px}
+.field-page .site-reveal .absolute {display:none}
+.field-page .site-reveal + .site-reveal:not(.grid>div) {margin-top:25px}
+@media(max-width:767px) {
+  .field-page section.relative .grid {grid-template-columns:1fr}
+  .field-page main > .field-filter {justify-content:space-between;gap:4px}
+}

@@ -11,7 +11,7 @@ const stops = [
 ];
 
 const works = [
-  { id: "video-works", sign: "微课与影像", title: "微课与动画", note: "一首杜甫的诗，一座赵州桥。和队友一起做的《茅屋为秋风所破歌》和《赵州匠魂》，都获得了全国三等奖。" },
+  { id: "video-works", sign: "微课与影像", title: "微课与动画", note: "《茅屋为秋风所破歌》把公众号、视频和小程序串成一堂课。它和动画《赵州匠魂》都获得了全国三等奖。" },
   { id: "project-testing", sign: "项目测试", title: "IMS 销量报表系统", note: "报表上的销量是怎么算出来的？我从原始数据算起，用 Excel 逐项核对了 50+ 项核心指标。" },
   { id: "project-development", sign: "小程序开发", title: "古诗词练习小程序", note: "读诗、练习、与诗人对话。这是我从策划到上线完成的微信小程序。" },
   { id: "wechat-operations", sign: "公众号运营", title: "诗行小筑", note: "把对诗词的兴趣延伸到内容运营。这里也收着我在校园和机构参与过的公众号工作。" },

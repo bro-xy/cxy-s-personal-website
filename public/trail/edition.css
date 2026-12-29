@@ -2,7 +2,7 @@
 body .chapter-pass {
   --paper:var(--site-paper);--navy:var(--site-ink);--sun:var(--site-sun);--folio-font:var(--site-sans)
 }
-body .author-spread,body .contact-spread,.poem-feature,app-reader,.reader-window,.distinctions,.ability-spread {box-sizing:border-box}
+body .author-spread,body .contact-spread,.distinctions,.ability-spread {box-sizing:border-box}
 body .author-spread {display:grid;align-items:center;grid-template-columns:40% minmax(0,1fr);gap:clamp(38px,6.4vw,98px);padding:2vw 0}
 .author-spread figure {position:relative;margin:0;isolation:isolate}
 .author-spread figure::before {
@@ -123,43 +123,6 @@ body main #honors .max-w-2xl {position:sticky;top:calc(var(--site-header) + 44px
 .test-report li,.test-report p {font-size:15px;line-height:1.85}
 .test-report ul li span {flex:none;margin-top:.8em}
 .test-report .project-metrics dd {font-size:clamp(24px,2.5vw,36px);color:var(--site-link)}
-body main #wechat-operations .group,body main #video-works .video-work {
-  background:transparent;box-shadow:none;border:none;border-radius:0
-}
-body main #wechat-operations .group>div:nth-child(2) {padding:18px 0}
-body:has(.route-chapter) main #video-works .video-work::before {border:0}
-body main #wechat-operations .group span.w-fit {border:none;background:none;padding:0;color:var(--site-link);font:500 13px/1.5 var(--site-sans)}
-.poem-feature {display:grid;grid-template-columns:1.14fr 1fr;gap:7%;align-items:center;min-width:0;color:var(--site-ink)}
-.poem-detail h3 {font:600 clamp(22px,2vw,32px)/1.55 var(--site-serif);margin:0}
-.poem-detail p,.poem-detail li,.poem-detail figcaption {font:400 clamp(15px,1.12vw,18px)/1.9 var(--site-sans);color:var(--site-muted);margin:0;text-wrap:pretty}
-.poem-detail .poem-byline,.poem-detail .poem-stack {font-size:14px;color:var(--site-link);margin:5px 0 18px}
-.poem-detail ul {padding:0;margin:18px 0;list-style:none}
-.poem-detail li {position:relative;padding-left:21px;margin-bottom:8px}
-.poem-detail li::before {position:absolute;content:"";top:.9em;left:0;width:10px;height:1px;background:var(--site-link)}
-.poem-detail figure {display:flex;align-items:center;border-top:1px solid var(--site-line);gap:20px;padding-top:18px;margin:0}
-.poem-detail figure img {width:clamp(96px,10vw,132px);height:auto}
-.poem-detail figure strong {display:block;margin-bottom:5px;font:600 19px/1.5 var(--site-serif);color:var(--site-ink)}
-app-reader {display:grid;position:relative;justify-items:center;isolation:isolate;min-width:0;gap:25px;align-content:center}
-app-reader::before {
-  content:"";position:absolute;z-index:-1;inset:0 0 69px;margin:auto;
-  border-radius:50%;aspect-ratio:1;width:min(100%,450px);background:url("./autumn.webp") 75% center/cover
-}
-.reader-window {display:flex;width:min(55%,247px);aspect-ratio:1206/2622;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
-  border-radius:clamp(24px,2.5vw,36px);box-shadow:0 0 0 4px #102c41,0 0 0 6px #aab4b7,0 13px 28px #18314b32;background:#fefbf1}
-.reader-window img {display:block;flex:none;width:100%;height:100%;scroll-snap-align:center;object-fit:contain}
-.reader-nav:not([hidden]) {display:flex;align-items:center;justify-content:center;gap:14px}
-.reader-nav button {cursor:pointer;color:var(--site-ink);border:1px solid #7791a4;border-radius:50%;background:transparent;width:42px;height:42px;font:21px/1 var(--site-sans)}
-.reader-nav button:disabled {opacity:.4;cursor:default}
-.reader-nav button:enabled:hover {background:var(--site-ink);color:white}
-.reader-nav output {font:500 14px/1.5 var(--site-sans);color:var(--site-ink);min-width:130px;text-align:center;font-variant-numeric:tabular-nums}
-@media(max-width:760px){
-  .poem-feature {grid-template-columns:minmax(0,1fr);gap:38px}
-  app-reader {width:min(100%,400px);margin-inline:auto}
-  .reader-window {width:min(65%,210px)}
-  .reader-nav {gap:8px}
-  .poem-detail figcaption {font-size:14px}
-}
-
 /* Contact details stay visible and work independently of scripts. */
 body main #contact-methods.contact-spread {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;color:var(--site-ink);margin-top:clamp(46px,6vw,88px)}
 .contact-spread h2 {font:var(--site-heading);margin:0 0 22px}
@@ -259,22 +222,10 @@ body main #resumes.resume-section {margin:clamp(40px,5vw,70px) 0 0}
 body main #resumes .resume-options {gap:0 6%}
 body main #resumes .resume-option h3 {font:600 clamp(18px,1.6vw,23px)/1.5 var(--site-serif)}
 body main .contact-spread dl a svg {flex:none}
-@media(min-width:761px) {
-  body:has(.route-chapter) main section#project-development {padding-block:clamp(38px,6.5svh,80px)}
-  section#project-development>.mx-auto {
-    display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);column-gap:7%;align-items:center
-  }
-  section#project-development .poem-feature {display:contents}
-  section#project-development .max-w-2xl {grid-column:1;align-self:end;margin:0 0 22px}
-  section#project-development .poem-detail {grid-column:1;align-self:start}
-  section#project-development app-reader {grid-column:2;grid-row:1/3}
-  .reader-window {width:min(55%,247px,32svh)}
-  app-reader::before {width:min(100%,445px,55svh)}
-}
 @media(min-aspect-ratio:1001/1000) {
   .trail-story .atlas-signs [data-pin="0"] {left:19%;top:80%}
 }
-body #current-work .work-directory a:focus-visible,.reader-window:focus-visible,.reader-nav button:focus-visible,.trail-end a:focus-visible {outline:3px solid var(--site-gold);outline-offset:5px}
+body #current-work .work-directory a:focus-visible,.trail-end a:focus-visible {outline:3px solid var(--site-gold);outline-offset:5px}
 body main .ability-plot {overflow:visible;max-width:96%}
 @media(min-width:1024px) {
 }

@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 const dimensions = [
   { label: "软件测试", value: 92 },
   { label: "项目管理", value: 85 },
@@ -13,7 +9,7 @@ const dimensions = [
 const SIZE = 560;
 const CX = SIZE / 2;
 const CY = SIZE / 2;
-const R = SIZE / 2 - 96;
+const R = 160;
 const N = dimensions.length;
 const RING_LEVELS = [0.25, 0.5, 0.75, 1];
 
@@ -33,21 +29,14 @@ function pathFor(values: number[]) {
   );
 }
 
-function labelAnchor(angle: number): "start" | "middle" | "end" {
-  const a = ((angle % 360) + 360) % 360;
-  if (a < 15 || a >= 345) return "middle";
-  if (a < 180) return "start";
-  return "end";
-}
-
 export function SkillRadar() {
   const fullPath = pathFor(dimensions.map((d) => d.value));
-  const zeroPath = pathFor(dimensions.map(() => 0.1));
+  const scores = dimensions.map(d => d.label + " " + d.value).join("，");
 
   return (
     <svg
       viewBox={`0 0 ${SIZE} ${SIZE}`}
-      className="ability-plot"
+      className="ability-plot" role="img" aria-label={scores}
     >
       {RING_LEVELS.map((lv) => {
         const pts = dimensions
@@ -82,48 +71,44 @@ export function SkillRadar() {
         );
       })}
 
-      <motion.path
-        d={fullPath}
-        initial={{ d: zeroPath }}
-        whileInView={{ d: fullPath }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        fill="#2790a920"
-        stroke="#175988"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
+      <g className="radar-area">
+        <path
+          d={fullPath}
+          fill="#277eaa30"
+          stroke="#175988"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+
+        {dimensions.map((d, i) => {
+          const [x, y] = polar((R * d.value) / 100, -90 + (i * 360) / N);
+          return (
+            <circle key={i} cx={x} cy={y} r="7" fill="#ffdc64" stroke="#103355" strokeWidth={2} />
+          );
+        })}
+      </g>
 
       {dimensions.map((d, i) => {
-        const [x, y] = polar((R * d.value) / 100, -90 + (i * 360) / N);
-        return (
-          <circle key={i} cx={x} cy={y} r="7" fill="#ffdc64" stroke="#103355" strokeWidth={2} />
-        );
-      })}
-
-      {dimensions.map((d, i) => {
-        const angle = -90 + (i * 360) / N;
-        const [x, y] = polar(R + 27, angle);
-        const anchor = labelAnchor(angle + 90);
+        const [x, y] = [[280, 61], [495, 202], [411, 461], [149, 461], [65, 202]][i];
         return (
           <g key={`l-${i}`}>
             <text
               x={x}
               y={y - 8}
-              textAnchor={anchor}
+              textAnchor="middle"
               dominantBaseline="middle"
               fill="#103355"
-              style={{ fontSize: 17, fontWeight: 600 }}
+              style={{ fontSize: 26, fontWeight: 600 }}
             >
               {d.label}
             </text>
             <text
               x={x}
-              y={y + 12}
-              textAnchor={anchor}
+              y={y + 24}
+              textAnchor="middle"
               dominantBaseline="middle"
-              fill="#6e6e73"
-              style={{ fontSize: 15, fontFamily: "var(--site-mono)" }}
+              fill="#175988"
+              style={{ fontSize: 24, fontFamily: "var(--site-mono)" }}
             >
               {d.value}
             </text>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { ChapterPass, PageHeader, ProjectCover } from "@/components/page-header";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
@@ -20,22 +21,21 @@ export default function ProjectsPage() {
       <PageHeader scene="projects"
         eyebrow="作品集"
         title="项目与作品"
-        links={[["视频作品","video-works"],["项目测试","project-testing"],["项目开发","project-development"],["公众号运营","wechat-operations"]]}
-        description="和队友做过水墨微课和三维动画，也独立开发了古诗词小程序。这里还有我在企业项目里做软件测试的经历。"
+        links={[["微课与动画","video-works"],["小程序","project-development"],["公众号","wechat-operations"],["软件测试","project-testing"]]}
+        description="从杜甫的一首诗出发，我和队友做了微课，也把课堂延伸到了小程序和公众号。"
       >
         <ProjectCover />
       </PageHeader>
 
-      <nav className="practice-crosslink" aria-label="近期项目">
-        <a href="/ai">AI 项目经验 · 从兼职通告到测试工作台 <span aria-hidden>↗</span></a>
-      </nav>
       <VideoWorks />
+      <FeaturedProject />
+      <ContentOps />
 
       {/* 企业项目 */}
       <Section
         id="project-testing"
-        eyebrow="项目测试"
-        title="从需求到上线的全流程"
+        eyebrow="企业项目"
+        title="软件测试"
         description="在阙天商务实习时，我参与了两套医药行业系统的 Web 功能测试。一套要核准销量，另一套要跟踪订单、审批和返利。"
       >
         <div className="grid gap-5 md:grid-cols-2">
@@ -45,10 +45,18 @@ export default function ProjectsPage() {
             </Reveal>
           ))}
         </div>
+        <nav className="practice-crosslink" aria-label="近期项目">
+          <a href="/ai#testing">查看 AI 辅助测试工作台 <span aria-hidden>↗</span></a>
+        </nav>
       </Section>
-
-      <FeaturedProject />
-      <ContentOps />
+      <dialog className="art-viewer" aria-label="作品大图">
+        <div className="art-bar">
+          <p aria-live="polite" />
+          <button type="button" aria-label="关闭大图">×</button>
+        </div>
+        <div className="art-scroll" />
+      </dialog>
+      <Script src="/journal/folio.js" strategy="afterInteractive" />
       <ChapterPass next="activities" />
     </>
   );

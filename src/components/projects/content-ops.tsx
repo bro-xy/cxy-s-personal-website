@@ -1,51 +1,36 @@
 import Image from "next/image";
 import { contentAccounts } from "@/content";
-import { Reveal } from "@/components/ui/reveal";
-import { Section } from "@/components/ui/section";
 
 export function ContentOps() {
   return (
-    <Section
-      id="wechat-operations"
-      eyebrow="公众号运营"
-      title="我做过的公众号内容"
-      description="从自己的诗词分享号到校园和企业公众号，每个账号里我做的事都不太一样。"
-    >
-      <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+    <section id="wechat-operations" className="work-chapter" aria-labelledby="accounts-title">
+      <p className="work-label">内容策划与制作</p>
+      <h2 id="accounts-title">公众号运营</h2>
+      <p className="work-lead">我运营自己的「诗行小筑」，也参与过企业、学校、学院和青少年服务中心的公众号工作。点开封面，可以查看公众号主页截图。</p>
+      <div className="press-wall">
         {contentAccounts.map((acc, i) => (
-          <Reveal key={acc.name} delay={(i % 3) * 0.05}>
-            <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-shadow hover:shadow-card">
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface-2">
-                {acc.image ? (
-                  <Image
-                    src={acc.image}
-                    alt={`${acc.name} 公众号展示`}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-contain"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center font-display text-3xl font-semibold text-dim">
-                    {acc.name.charAt(0)}
-                  </div>
-                )}
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-display text-base font-semibold tracking-tight text-foreground">
-                  {acc.name}
-                </h3>
-                <span className="mt-2 inline-flex w-fit rounded-full border border-line bg-surface-2 px-2.5 py-0.5 font-mono text-[11px] text-muted">
-                  {acc.positioning}
-                </span>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {acc.responsibility}
-                </p>
-              </div>
+          <article key={acc.name}>
+            <a className="press-cover" data-view={acc.name + " · 公众号主页"} href={acc.image} aria-label={`放大查看${acc.name}公众号主页`}>
+              <Image src={acc.image} width={1206} height={2622} alt={acc.coverAlt + "推文封面"}
+                style={{width: `${1206 / (acc.coverWidth ?? 1158) * 100}%`, transform: `translate(-50%, -${acc.coverTop / 2622 * 100}%)`}} unoptimized />
+              <span aria-hidden>↗</span>
+            </a>
+            <div className="press-copy">
+              <p className="press-kind">{acc.positioning}</p>
+              <h3>{acc.name}</h3>
+              <p>{acc.responsibility}</p>
             </div>
-          </Reveal>
+            {i === 0 && (
+              <figure className="scan-code">
+                <a href="/images/wechat/poetry-qr.jpg" data-view="诗行小筑 · 公众号二维码">
+                  <Image src="/images/wechat/poetry-qr.jpg" alt="诗行小筑公众号二维码" width={1086} height={1164} unoptimized />
+                </a>
+                <figcaption><strong>关注「诗行小筑」</strong>长按识别公众号二维码</figcaption>
+              </figure>
+            )}
+          </article>
         ))}
       </div>
-    </Section>
+    </section>
   );
 }

@@ -62,7 +62,10 @@ export interface ContentAccount {
   name: string;
   positioning: string;
   responsibility: string;
-  image?: string;
+  image: string;
+  coverTop: number;
+  coverWidth?: number;
+  coverAlt: string;
 }
 
 export interface VideoWork {

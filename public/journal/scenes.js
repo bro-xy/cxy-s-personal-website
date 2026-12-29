@@ -57,47 +57,6 @@
   }
   if (!customElements.get("wechat-copy")) customElements.define("wechat-copy",WechatCopy);
 
-  class AppReader extends HTMLElement {
-    connectedCallback() {
-      this.frame = requestAnimationFrame(() => {
-        const viewport = this.querySelector(".reader-window");
-        const controls = this.querySelector(".reader-nav");
-        if (!viewport || !controls) return;
-        const screens = [...viewport.children];
-        const [prev, status, next] = controls.children;
-        const events = new AbortController();
-        const options = {signal:events.signal};
-        let index = 0;
-        const update = () => {
-          index = Math.max(0,Math.min(screens.length-1,Math.round(viewport.scrollLeft / viewport.clientWidth)));
-          status.textContent = screens[index].alt + "　" + (index+1) + " / " + screens.length;
-          prev.disabled = index === 0;
-          next.disabled = index === screens.length-1;
-        };
-        const move = n => viewport.scrollTo({
-          left: n * viewport.clientWidth, behavior:motion.matches ? "instant" : "smooth"
-        });
-        viewport.addEventListener("scroll", update, options);
-        viewport.addEventListener("keydown", e => {
-          if (!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
-          e.preventDefault();
-          if (e.key === "Home" || e.key === "End") move(e.key === "Home" ? 0 : screens.length-1);
-          else move(index + (e.key === "ArrowLeft" ? -1 : 1));
-        }, options);
-        prev.addEventListener("click", () => move(index - 1), options);
-        next.addEventListener("click", () => move(index + 1), options);
-        controls.hidden = screens.length < 2;
-        update();
-        this.cleanup = () => events.abort();
-      });
-    }
-    disconnectedCallback() {
-      cancelAnimationFrame(this.frame);
-      this.cleanup?.();
-    }
-  }
-  if (!customElements.get("app-reader")) customElements.define("app-reader",AppReader);
-
   class JournalScene extends HTMLElement {
     connectedCallback() {
       if (this.ui) return;
@@ -159,10 +118,10 @@
     }
     deck(works) {
       const slides = works ? [
+        ["茅屋为秋风所破歌","三合一微课","video-works"],
         ["古诗词练习","项目开发","project-development","miniapp","06-poet"],
-        ["茅屋为秋风所破歌","获奖微课","video-works"],
-        ["IMS 销量报表系统","项目测试","project-testing"],
-        ["诗行小筑","公众号运营","wechat-operations"]
+        ["诗行小筑","公众号运营","wechat-operations"],
+        ["IMS 销量报表系统","项目测试","project-testing"]
       ] : JSON.parse(this.dataset.album);
       let index = 0, startX = null;
       const stage = el("div",works?"work-stage":"album-stage");
@@ -170,7 +129,7 @@
       stage.setAttribute("role","region");
       stage.setAttribute("aria-label",works?"作品展台，左右方向键切换":"生活相册，左右方向键翻页");
       const cards = slides.map((s,i)=>{
-        const card=el("div",works?"work-panel panel-"+i:"album-print");
+        const card=el("div",works?"work-panel panel-"+s[2]:"album-print");
         if (!works) {
           const photo = picture(s.src, s.alt);
           if (i > 2) photo.loading = "lazy";
@@ -183,9 +142,9 @@
             const frame=el("div","handset");
             frame.append(picture(source,alt));return frame;
           };
-          if(i===0)card.append(device(this.asset("miniapp","01-home"),"古诗词练习首页"),device(this.asset(s[3],s[4]),"与诗人对话"));
-          if(i===1)card.append(el("div","cinema-print"));
-          if(i===2){
+          if(s[2]==="project-development")card.append(device(this.asset("miniapp","01-home"),"古诗词练习首页"),device(this.asset(s[3],s[4]),"与诗人对话"));
+          if(s[2]==="video-works")card.append(el("div","cinema-print"));
+          if(s[2]==="project-testing"){
             const chart=el("div","chart-print");
             chart.setAttribute("aria-hidden","true");
             chart.append(el("b","","IMS"));
@@ -195,7 +154,7 @@
             }
             chart.append(bars);card.append(chart);
           }
-          if(i===3)card.append(device(this.hasAttribute("preview")?"chapter-assets/images/wechat/shixingxiaozhu.jpg":this.asset("wechat","shixingxiaozhu"),"诗行小筑公众号"));
+          if(s[2]==="wechat-operations")card.append(device(this.hasAttribute("preview")?"chapter-assets/images/wechat/shixingxiaozhu.jpg":this.asset("wechat","shixingxiaozhu"),"诗行小筑公众号"));
           card.append(caption);
         }
         stage.append(card);return card;

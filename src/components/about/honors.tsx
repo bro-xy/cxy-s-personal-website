@@ -6,8 +6,8 @@ export function Honors() {
     <Section
       id="honors"
       eyebrow="荣誉奖项"
-      title="用结果证明实力"
-      description="覆盖技术竞赛、学业荣誉、创新创业多个维度，按含金量与岗位相关性排序。"
+      title="竞赛与荣誉"
+      description="从软件测试、计算机设计到创新创业，这些是我在校期间参与的比赛与获得的荣誉。"
     >
       <ol className="distinctions">
         {honors.map(h => (

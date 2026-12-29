@@ -40,12 +40,12 @@ export default function ContactPage() {
         description="需要活动督导，或想聊项目与实习机会，欢迎联系我。你也可以按岗位方向下载对应的简历。"
       >
         <address className="direct-contact">
-          <a href={`mailto:${contact.email}`}>
-            <Mail aria-hidden="true" /><span className="sr-only">写邮件给</span>
+          <a href={`mailto:${contact.email}`} aria-label={`写邮件给 ${contact.email}`}>
+            <Mail aria-hidden="true" />
             <span>{contact.email}</span><ArrowUpRight aria-hidden="true" />
           </a>
-          <a href={`tel:${contact.phone}`}>
-            <Phone aria-hidden="true" /><span className="sr-only">拨打电话</span>
+          <a href={`tel:${contact.phone}`} aria-label={`拨打电话 ${contact.phone}`}>
+            <Phone aria-hidden="true" />
             <span>{contact.phone}</span><ArrowUpRight aria-hidden="true" />
           </a>
         </address>

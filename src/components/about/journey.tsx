@@ -13,7 +13,7 @@ export function Journey() {
         id="journey"
         eyebrow="成长路径"
         title="从计算机到软件工程"
-        description="一路在技术、统筹与运营之间穿梭，把每一个身份都做扎实。"
+        description="在学校，我一边学编程和软件测试，一边在学生组织里做活动和宣传。"
       >
         <div className="grid gap-4 md:grid-cols-2">
           {education.map((edu) => (

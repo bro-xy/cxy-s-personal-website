@@ -113,7 +113,7 @@ export default function ActivitiesPage() {
         </section>
       </Container>
       <Link className="field-return" href="/#stop-activities">← 回到这段山路</Link>
-      <ChapterPass next="contact" />
+      <ChapterPass next="testing" />
     </>
   );
 }

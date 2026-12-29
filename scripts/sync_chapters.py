@@ -103,7 +103,7 @@ def render(slug):
             script.decompose()
         assert len(doc.select(".test-case")) == 2
     if slug == "index":
-        for selector in (".atlas-signs", ".atlas-paper"):
+        for selector in ("#journey-title", ".atlas-signs", ".atlas-paper"):
             doc.select_one(selector).replace_with(part(src, selector))
         work = part(src, "#current-work")
         work.find(recursive=False)["class"] = ["work-inner"]
@@ -155,6 +155,13 @@ def render(slug):
         doc.main.append(part(src, ".chapter-pass"))
         assert len(doc.select(".ability-plot circle")) == 5
         assert doc.select_one(".radar-area path")["d"].startswith("M280.00,132.80")
+    # Every next-chapter label follows the same route as the home trail.
+    passage = doc.main.select_one(".chapter-pass")
+    passage.replace_with(part(src, ".chapter-pass"))
+    if slug in {"testing", "ai"}:
+        for old in doc.main.select(".field-return"):
+            old.decompose()
+        doc.main.select_one(".chapter-pass").insert_before(part(src, ".field-return"))
     if slug == "contact":
         assert "写邮件给" not in doc.select_one(".direct-contact").get_text()
     for attr in ("src", "href", "data-original"):
@@ -163,26 +170,38 @@ def render(slug):
             if not url.scheme and url.path and url.path not in {s + ".html" for s in chapters}:
                 assert (book / url.path).is_file(), url.path
     html = str(doc)
-    for key in ("viewBox", "textAnchor", "dominantBaseline", "preserveAspectRatio"):
+    for key in ("viewBox", "pathLength", "textAnchor", "dominantBaseline", "preserveAspectRatio"):
         html = html.replace(" " + key.lower() + "=", " " + key + "=")
     assert "/_next/" not in html
     return html
 
 
 if __name__ == "__main__":
-    for file in ("trail/edition.css", "trail/stories.css", "trail/theme.css", "trail/profile.css",
+    for file in ("trail/journey.js", "trail/edition.css", "trail/stories.css", "trail/theme.css", "trail/profile.css",
                  "journal/field.css", "journal/field.js", "journal/scenes.js", "journal/folio.js"):
         sync(public / file, book / file)
     sync(public / "images/competition/poet.webp", book / "chapter-assets/images/competition/poet.webp")
     # Chromium restricts external SVG masks in pages opened over file://.
     edge = base64.b64encode((public / "trail/paper-edge.svg").read_bytes()).decode("ascii")
-    route_css = (public / "trail/chapter-route.css").read_text(encoding="utf-8")
-    (book / "trail/chapter-route.css").write_text(
-        route_css.replace("./paper-edge.svg", "data:image/svg+xml;base64," + edge), encoding="utf-8"
-    )
+    for style in ("trail/journey.css", "trail/chapter-route.css"):
+        route_css = (public / style).read_text(encoding="utf-8")
+        (book / style).write_text(
+            route_css.replace("./paper-edge.svg", "data:image/svg+xml;base64," + edge), encoding="utf-8"
+        )
+    for art in ("wild-vista", "step-blue", "summit"):
+        sync(public / f"trail/{art}.webp", book / f"trail/{art}.webp")
     css = book / "trail/folio.css"
     css.write_text((public / "trail/folio.css").read_text(encoding="utf-8").replace("../images/", "../chapter-assets/images/"), encoding="utf-8")
     pages = {slug: render(slug) for slug in chapters}
+    trail = BeautifulSoup(pages["index"], "html.parser")
+    stops = trail.select(".hike-stations article")
+    assert len(stops) == len(trail.select(".hike-index button")) == len(trail.select(".trail-art i"))
+    for i, stop in enumerate(stops):
+        page = stop["id"].removeprefix("stop-")
+        chapter = BeautifulSoup(pages[page], "html.parser")
+        assert chapter.select_one(f'a[href="index.html#{stop["id"]}"]'), page
+        following = stops[i+1]["id"].removeprefix("stop-") if i+1 < len(stops) else "home"
+        assert chapter.select_one(".chapter-pass")["data-next"] == following, page
     for slug, html in pages.items():
         (book / (slug + ".html")).write_text(html, encoding="utf-8")
         print(slug, "verified")

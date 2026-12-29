@@ -112,21 +112,68 @@ function paintHiker(g,art,steps,grade,arrival) {
   joint(ex,ey,angle,scale,art.sleeve,510,663);
 }
 
+// Warm flashes follow the bends of the stream in the source painting.
+// Scroll supplies the phase, so stopping or reversing never restarts a loop.
+function valley(g, image, w, h, t, alpha) {
+  const zoom = Math.max(w / image.width, h / image.height) * (1.43 - .06 * t);
+  const width = image.width * zoom;
+  const x = (w-width) * (w<=h ? .707 + t*.07 : .55 + t*.17);
+  const y = (h-image.height*zoom) * .14;
+  g.save();
+  g.translate(x,y);
+  g.scale(zoom,zoom);
+  g.globalAlpha=alpha;
+  g.drawImage(image,0,0);
+  g.fillStyle="#fff4bc";
+  for(const [sx,sy] of [[1050,294],[1092,311],[1176,308],[1123,475],[1090,500],[1120,527],[1222,590],[1308,635]]){
+    for(let i=0;i<5;i++){
+      const glow = .5+.5*Math.sin(i*13+sx+t*15);
+      g.globalAlpha=alpha*glow*.88;
+      g.fillRect(sx+15*Math.cos(i*9),sy+i*3,1+glow*7,1.4);
+    }
+  }
+  g.restore();
+}
+
+function eveningSky(g,w,h,t,alpha) {
+  const sky=g.createLinearGradient(0,0,0,h*.83);
+  sky.addColorStop(0,"#061638ef");
+  sky.addColorStop(.34,"#0b2b61dc");
+  sky.addColorStop(.62,"#333e8096");
+  sky.addColorStop(.86,"#ff87643b");
+  sky.addColorStop(1,"#ff9e5100");
+  g.save();
+  g.globalAlpha=alpha;
+  g.fillStyle=sky;
+  g.fillRect(0,0,w,h);
+  g.fillStyle="#fff7db";
+  for(let i=0;i<145;i++){
+    const x=((i*.618034+.1)%1)*w;
+    const y=((i*i*.2777+.035)%1)*h*.49;
+    const size=.35+((i*17)%19)*.037;
+    g.globalAlpha=alpha*(.58+.35*Math.sin(i*3+t*7));
+    g.beginPath();
+    g.arc(x,y,size,0,tau);
+    g.fill();
+  }
+  g.restore();
+}
+
 // The ground and bridge are expressed in the same world units as the gait.
 // Parallax layers are drawn back to front, with one shared camera and horizon.
-function landscape(g,images,w,h,t,passage,pull) {
+function landscape(g,images,w,h,t,passage,pull,end) {
   const portrait=w<=h;
-  const intro=smooth(.04,.96,t), sunset=smooth(3.22,4.06,t);
-  const travel=Math.min(4,t);
+  const intro=smooth(.04,.96,t), sunset=smooth(end-.8,end-.02,t);
+  const travel=Math.min(end,t);
   // Land at double support on every section marker, in either direction.
   const span=1.75*travel+.125*(1-Math.cos(travel*Math.PI));
   const distance=span*stride;
   const scale=(portrait?Math.min(h*.397,w*.96):h*.607)/470 *
-    (1-.16*Math.sin(Math.PI*t/4.3)-.038*Math.sin(t*3.5));
+    (1-.16*Math.sin(Math.PI*t/(end+.3))-.038*Math.sin(t*3.5));
   const x=w*(portrait?.646-.065*intro:.742-.026*intro)-w*.105*sunset;
   const y=h*(portrait?.855-.227*intro:.817)-h*.035*Math.sin(.82*t) + h*smooth(.04,.84,passage);
   const grade=-.06+.055*Math.sin(t*1.8);
-  const shade=smooth(2.32,2.82,t)*(1-smooth(3.16,3.68,t));
+  const shade=smooth(2.32,2.82,t)*(1-smooth(3.12,3.79,t));
   const scene=(img,anchor,alpha,offset)=>{
     if(alpha<=0)return;
     const zoom=Math.max(w/img.width,h/img.height)*1.11;
@@ -139,10 +186,16 @@ function landscape(g,images,w,h,t,passage,pull) {
   const a=smooth(.17,.88,t),b=smooth(1.14,1.92,t);
   if(a<1)scene(images.blue,portrait?.44:.63,1,t);
   if(b<1)scene(images.wood,.59,a,t-1);
-  if(sunset<1)scene(images.water,.52,b,t-2.12);
+  const river=smooth(3.12,3.87,t), stars=smooth(4.12,4.91,t);
+  if(river<1)scene(images.water,.52,b,t-2.12);
   if(shade>0)scene(images.wood,.66,shade,t-3);
+  if(river>0 && stars<1)valley(g,images.vista,w,h,t-4,river);
+  if(stars>0 && sunset<1){
+    scene(images.blue,portrait?.36:.12,stars,t-5);
+    eveningSky(g,w,h,t-5,stars);
+  }
   const vista=smooth(.12,.74,passage);
-  if(vista<1)scene(images.gold,portrait?.595:.24,sunset,t-4);
+  if(vista<1)scene(images.gold,portrait?.595:.24,sunset,t-end);
   if(vista>0){
     const img=images.vista;
     const zoom=Math.max(w/img.width,h/img.height)*(1+.37*(1-smooth(0,1,pull)));
@@ -229,7 +282,7 @@ function landscape(g,images,w,h,t,passage,pull) {
   }
 }
 
-function createWalk(hero, schedule, signal, reduce) {
+function createWalk(hero, schedule, signal, reduce, end) {
   const images={};
   const canvas=document.createElement("canvas");
   canvas.setAttribute("aria-hidden","true");
@@ -262,7 +315,7 @@ function createWalk(hero, schedule, signal, reduce) {
         canvas.width=width*ratio;canvas.height=height*ratio;
         g.setTransform(ratio,0,0,ratio,0,0);
       }
-      if(resize || previous!==t || previousPull!==pull)landscape(g,images,width,height,t,passage,pull);
+      if(resize || previous!==t || previousPull!==pull)landscape(g,images,width,height,t,passage,pull,end);
       previousPull=pull;
       previous=t;
       return true;
@@ -300,16 +353,23 @@ class HikeTour extends HTMLElement {
     const listen = (el, type, fn) => el.addEventListener(type, fn, {signal:events.signal});
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const last = stops.length - 1;
+    const skyStop = stops.findIndex(stop => stop.id === "stop-ai");
+    route.style.setProperty("--travel", (100 + (last + .3)*86) + "svh");
     let current = -1;
     const markers = stops.map((stop,i) => {
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.pin = i;
+      button.setAttribute("aria-label",stop.dataset.place + " · " + stop.querySelector(".hike-sign").firstChild.textContent.trim());
       const num = document.createElement("small");
       num.textContent = steps[i].textContent;
       button.append(num, stop.dataset.place);
       overview.querySelector("nav").append(button);
-      listen(button, "click", () => go(i));
+      listen(button, "click", () => {
+        toggle.click();
+        toggle.focus({preventScroll:true});
+        go(i, true);
+      });
       return button;
     });
 
@@ -333,7 +393,7 @@ class HikeTour extends HTMLElement {
       if (!this.frame) this.frame = requestAnimationFrame(draw);
     };
     let lastPull = -1;
-    const walk = createWalk(hero, schedule, events.signal, reduce);
+    const walk = createWalk(hero, schedule, events.signal, reduce, stops.length);
     const draw = now => {
       this.frame = 0;
       const bounds = route.getBoundingClientRect();
@@ -374,9 +434,13 @@ class HikeTour extends HTMLElement {
       hero.style.setProperty("--sky-shade",1-enter);
       hero.toggleAttribute("data-behind", moving && t >= .92);
       this.inert = moving && t <= .43;
-      const shift = moving ? Math.min(t,4)-index-1 : 0;
-      this.style.setProperty("--caption-offset", (-shift*23).toFixed(2)+"svh");
-      this.style.setProperty("--caption-alpha", moving ? 1-smooth(.28,.5,Math.abs(shift)) : 1);
+      const shift = moving ? Math.min(t,stops.length)-index-1 : 0;
+      const captionMotion = clamp(Math.abs(velocity)*1.6);
+      const skyPhase = moving ? t-skyStop-1 : index-skyStop;
+      this.style.setProperty("--starlight", smooth(-.83,-.04,skyPhase)*(1-smooth(.13,.78,skyPhase)));
+      this.style.setProperty("--constellation", smooth(-.76,-.015,skyPhase));
+      this.style.setProperty("--caption-offset", (-shift*16*captionMotion).toFixed(2)+"svh");
+      this.style.setProperty("--caption-alpha", moving ? 1-smooth(.24,.5,Math.abs(shift))*captionMotion : 1);
       this.style.setProperty("--arrival", (1-enter)*13+"svh");
       this.style.setProperty("--path", (100*clamp((t-1)/last)).toFixed(2)+"%");
       // The last screen of walking, the photographs and the map share one backdrop.
@@ -397,6 +461,7 @@ class HikeTour extends HTMLElement {
     const go = (index, jump=false) => {
       const box = route.getBoundingClientRect();
       const travel = box.height - this.offsetHeight;
+      if (jump) needsLayout = true;
       if (!travel || reduce.matches) select(index);
       const y = scrollY + box.top + travel * index / (last + .3);
       window.scrollTo({top:y, behavior:jump || reduce.matches ? "instant" : "smooth"});
@@ -421,6 +486,9 @@ class HikeTour extends HTMLElement {
       toggle.setAttribute("aria-pressed", String(open));
       toggle.title = open ? "回到沿途风景" : "俯瞰整条山路";
       toggle.setAttribute("aria-label", toggle.title);
+    });
+    listen(this, "keydown", e => {
+      if (e.key === "Escape" && !overview.hidden) { toggle.click(); toggle.focus({preventScroll:true}); }
     });
     steps.forEach((step,i) => listen(step, "click", () => go(i)));
     listen(back, "click", () => go(Math.max(0,current-1)));
@@ -454,6 +522,7 @@ class HikeTour extends HTMLElement {
       walk.dispose();
       markers.forEach(m => m.remove());
       route.removeAttribute("data-travel");
+      route.style.removeProperty("--travel");
       hero.style.removeProperty("--departure");
       hero.removeAttribute("data-behind");
       hero.style.removeProperty("--sky-shade");

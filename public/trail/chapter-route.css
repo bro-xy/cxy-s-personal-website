@@ -343,6 +343,8 @@ body:has(.route-chapter) .field-body strong {color:var(--navy)}
 }
 .chapter-pass[data-next=projects] {--pass:url("./step-water.webp")}
 .chapter-pass[data-next=activities] {--pass:url("./folio-ford.webp")}
+.chapter-pass[data-next=testing] {--pass:url("./wild-vista.webp")}
+.chapter-pass[data-next=ai] {--pass:linear-gradient(180deg,#081a51d9,#153f7142),url("./step-blue.webp")}
 .chapter-pass[data-next=contact] {--pass:url("./step-gold.webp")}
 .chapter-pass::before {content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(95deg,#002e60cb,#00274918 72%,#00274b5c),var(--pass) center 54%/cover;

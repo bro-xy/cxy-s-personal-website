@@ -6,14 +6,8 @@ import "../../public/journal/scenes.css";
 import "./chapters.css";
 import { RidgeAmbient } from "./ridge-ambient";
 import Link from "next/link";
+import { stationLabel, trailStops, type TrailSlug } from "@/content/trail";
 import "../../public/trail/chapter-route.css";
-
-const trailheads = {
-  about: ["01", "林口晨光"],
-  projects: ["02", "雪岭湖畔"],
-  activities: ["03", "林间木桥"],
-  contact: ["04", "山顶暮色"],
-};
 
 export function PageHeader({ scene, eyebrow, title, description, links, children }: {
   scene: "about" | "projects" | "activities" | "contact";
@@ -23,6 +17,7 @@ export function PageHeader({ scene, eyebrow, title, description, links, children
   links: [string, string][];
   children: ReactNode;
 }) {
+  const [number, place] = stationLabel(scene);
   const visual = createElement("journal-scene", {
     kind: scene,
     "data-album": scene === "about" ? JSON.stringify(lifePhotos) : undefined,
@@ -31,7 +26,7 @@ export function PageHeader({ scene, eyebrow, title, description, links, children
     <><RidgeAmbient /><header className="field-header route-chapter" data-stop={scene}>
       <div className="field-spread">
         <div className="field-copy">
-          <p className="field-kicker"><span className="chapter-mile">{trailheads[scene][0]}</span> / {trailheads[scene][1]} · {eyebrow}</p>
+          <p className="field-kicker"><span className="chapter-mile">{number}</span> / {place} · {eyebrow}</p>
           <h1>{scene === "about" ? title : <span className="brush-text">{title}</span>}</h1>
           <p className="field-lead">{description}</p>
           {scene === "contact" && visual}
@@ -68,12 +63,12 @@ export function ProjectCover() {
   );
 }
 
-export function ChapterPass({ next }: { next: keyof typeof trailheads | "home" }) {
-  const names = { projects: "项目与作品", activities: "兼职与副业", contact: "联系我", home: "向野而生", about: "关于我" };
-  const mile = next === "home" ? "首页" : trailheads[next].join(" / ");
+export function ChapterPass({ next }: { next: TrailSlug | "home" }) {
+  const name = next === "home" ? "向野而生" : next === "activities" ? "兼职与副业" : trailStops.find(stop => stop.slug === next)?.sign;
+  const mile = next === "home" ? "首页" : stationLabel(next).join(" / ");
   return (
     <Link className="chapter-pass" data-next={next} href={next === "home" ? "/" : "/" + next}>
-      <span><small>{mile}</small><strong>{names[next]}</strong></span>
+      <span><small>{mile}</small><strong>{name}</strong></span>
       <i aria-hidden="true">→</i>
     </Link>
   );

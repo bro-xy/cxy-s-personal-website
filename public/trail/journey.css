@@ -20,10 +20,12 @@ hike-tour [hidden],work-map [hidden] {display:none!important}
   position:absolute;inset:0;pointer-events:none;background:var(--art) 69% center/cover no-repeat;
 }
 .trail-art {z-index:-4}
-.trail-art i:nth-child(1) {--art:url("./wild-forest.webp")}
-.trail-art i:nth-child(2) {--art:url("./wild-lake.webp")}
-.trail-art i:nth-child(3) {--art:url("./wild-bridge.webp")}
-.trail-art i:nth-child(4) {--art:url("./wild-dusk.webp")}
+.trail-art i[data-scenery=about] {--art:url("./wild-forest.webp")}
+.trail-art i[data-scenery=projects] {--art:url("./wild-lake.webp")}
+.trail-art i[data-scenery=activities] {--art:url("./wild-bridge.webp")}
+.trail-art i[data-scenery=testing] {--art:url("./wild-vista.webp")}
+.trail-art i[data-scenery=ai] {background:linear-gradient(#07183cec,#0b265cc9 33%,#29387652 60%,transparent 87%),url("./summit.webp") 77% 50%/cover}
+.trail-art i[data-scenery=contact] {--art:url("./wild-dusk.webp")}
 .trail-art i:not(:first-child) {visibility:hidden}
 hike-tour[data-rendered] .trail-art i:not(:first-child) {visibility:visible}
 .trail-overview::before,.work-atlas::before {
@@ -114,10 +116,10 @@ hike-tour::before,.work-atlas::after {
   content:"";position:absolute;inset:78% 25% auto;height:3px;border-radius:90% 40%;
   transform:rotate(-6deg);background:currentColor;
 }
-.hike-basic {position:absolute;bottom:3%;left:var(--edge);display:flex;gap:1em}
+.hike-basic {position:absolute;bottom:2%;left:var(--edge);right:var(--edge);display:flex;gap:.35em 1em;flex-wrap:wrap;font-size:14px}
 .hike-basic a {color:white}
 
-/* Both routes use the same four coordinates along the path in the valley. */
+/* The four work signs and the six trail stops share a visual style. */
 .atlas-line,.atlas-signs,.trail-overview nav {
   position:absolute;left:44%;top:13%;width:50%;height:75%;opacity:var(--text-in,1);
 }
@@ -136,6 +138,23 @@ hike-tour::before,.work-atlas::after {
 .trail-story [data-pin="2"] {left:25.375%;top:34.167%}
 .trail-story [data-pin="3"] {left:71.875%;top:10.333%}
 .trail-story [data-pin][aria-pressed=true] {background:var(--sun);transform:translate(-30%,-50%) rotate(-5deg) scale(1.09)}
+.trail-dipper {
+  pointer-events:none;position:absolute;top:6%;left:48%;width:min(32vw,54svh);height:auto;
+  opacity:var(--starlight,0);color:#fff3bd;filter:drop-shadow(0 0 6px #ffd2769c)
+}
+.trail-dipper polyline {stroke:currentColor;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--constellation,0))}
+.trail-dipper g {fill:currentColor}
+hike-tour:has(.trail-overview:not([hidden])) .trail-dipper {display:none}
+.trail-story .trail-overview [data-pin] {transform:translate(-50%,-50%) rotate(-3deg)}
+.trail-story .trail-overview [data-pin][aria-pressed=true] {transform:translate(-50%,-50%) rotate(-4deg) scale(1.06)}
+.trail-story .trail-overview [data-pin]:nth-child(odd) {left:23%}
+.trail-story .trail-overview [data-pin]:nth-child(even) {left:68%}
+.trail-story .trail-overview [data-pin="0"] {top:90%}
+.trail-story .trail-overview [data-pin="1"] {top:74%}
+.trail-story .trail-overview [data-pin="2"] {top:58%}
+.trail-story .trail-overview [data-pin="3"] {top:42%}
+.trail-story .trail-overview [data-pin="4"] {top:26%}
+.trail-story .trail-overview [data-pin="5"] {top:10%}
 @media(hover:hover) {
   .trail-story [data-pin]:hover,.hike-stations .hike-sign:hover,.atlas-paper a:hover {background:#ffe88b}
   .hike-stations .hike-sign:hover span,.atlas-paper a:hover span {transform:translate(3px,-3px)}
@@ -170,13 +189,22 @@ hike-tour::before,.work-atlas::after {
   .trail-story :is(.hike-stations,.atlas-paper) h3 {font-size:clamp(22px,3.25svh,34px);margin:.75svh 0}
   .hike-caption p:last-child,.atlas-paper h3+p {line-height:1.72}
   .hike-stations .hike-sign,.atlas-paper a {height:44px;margin-top:2svh;font-size:14px}
-  .hike-console {bottom:2.5%;left:5vw;right:5vw;gap:1vw}
+  .trail-dipper {top:23%;left:8vw;width:min(48vw,23svh)}
+  .trail-art i[data-scenery=testing] {background-position:67% center}
+  .hike-console {bottom:max(2.5%,env(safe-area-inset-bottom));left:5vw;right:5vw;gap:1vw}
+  .hike-console .hike-index {display:grid;grid-template-columns:repeat(6,1fr);gap:0;flex:1}
+  .hike-console .hike-index button {min-width:0}
+  .hike-console .hike-index button+button::before {width:1.5vw;right:calc(100% - .75vw)}
+  .hike-console [data-next] {font-size:0;gap:0;min-width:42px;min-height:42px;border:1px solid #fffd;border-radius:50%;background:#032f5145}
+  .hike-console [data-next] span {font-size:19px}
+  hike-tour:has(.trail-overview:not([hidden])) .hike-heading span {visibility:hidden}
+  hike-tour .trail-overview .atlas-line,hike-tour .trail-overview nav {top:20%;height:37%;left:6%;width:88%}
+  .trail-story .trail-overview [data-pin] {font-size:clamp(12px,3.36vw,16px);min-height:39px}
+
   .hike-console button {font-size:13px;min-width:max(36px,7vw);letter-spacing:0}
   .hike-console button[data-back] {font-size:18px;min-width:42px;min-height:42px}
   .hike-console [data-next] {gap:5px;white-space:nowrap}
   .hike-console [data-next] span {font-size:18px}
-  .hike-index {gap:2vw}
-  .hike-index button+button::before {width:2vw}
   .atlas-line,.atlas-signs,.trail-overview nav {left:4%;top:26%;width:88%;height:35%}
   .trail-story [data-pin] {font-size:13px;padding:0 .9em 0 .55em;min-height:40px;gap:.4em}
   .trail-story [data-pin="1"] {left:64%}
@@ -184,8 +212,6 @@ hike-tour::before,.work-atlas::after {
 }
 @media(max-width:355px) {
   .hike-console {left:4%;right:4%}
-  .hike-index button {min-width:31px}
-  .hike-console [data-next] {font-size:12px}
 }
 @media(max-height:720px) and (max-aspect-ratio:1/1) {
   .hike-heading,.atlas-heading {width: min(64vw,35svh)}
@@ -193,6 +219,9 @@ hike-tour::before,.work-atlas::after {
   .atlas-line,.atlas-signs,.trail-overview nav {top:23%;height:32%}
   .hike-caption p:last-child,.atlas-paper h3+p {line-height:1.55}
   .hike-console {bottom:1%}
+  hike-tour .trail-overview .atlas-line,hike-tour .trail-overview nav {top:18%;height:34%}
+  .trail-story .trail-overview [data-pin] {min-height:34px}
+  .trail-dipper {top:23%;left:7%;width:min(44vw,23svh)}
 }
 @media(max-height:625px) and (min-aspect-ratio:1001/1000) {
   .hike-heading,.atlas-heading {top:11%;width:min(40vw,57svh)}
@@ -201,6 +230,29 @@ hike-tour::before,.work-atlas::after {
   .hike-stations .hike-sign,.atlas-paper a {margin-top:1.5svh;height:44px}
   .hike-caption p:last-child,.atlas-paper h3+p {line-height:1.6}
   .trail-story :is(.hike-stations,.atlas-paper) h3 {font-size:22px}
+}
+/* In a short landscape viewport the full trail is button-driven. */
+@media(orientation:landscape) and (max-height:509px) {
+  hike-tour {--edge:6vw;min-height:320px}
+  .hike-heading {top:6%;width:min(31vw,53svh)}
+  .hike-heading span {display:none}
+  .hike-stations {top:29%;width:41vw;font-size:13px}
+  .trail-story .hike-stations h3 {font-size:20px;margin:3px 0}
+  .hike-caption p:last-child {line-height:1.5}
+  .hike-stations .hike-sign {height:38px;margin-top:10px;font-size:13px}
+  .hike-console {inset:auto 5vw 3% 6vw;gap:1.2vw}
+  .hike-index {gap:1.8vw}
+  .hike-index button+button::before {width:1.8vw}
+  .hike-console button {font-size:13px}
+  hike-tour .trail-overview .atlas-line,hike-tour .trail-overview nav {left:47%;width:46%;top:7%;height:75%}
+  .trail-story .trail-overview [data-pin] {min-height:36px;padding:0 .85em 0 .55em;gap:.45em;font-size:12px}
+  .trail-view {top:4%;right:3%}
+  .trail-dipper {top:8%;left:44%;width:25vw}
+}
+@media(orientation:landscape) and (max-height:360px) {
+  .hike-stations {top:26%}
+  .hike-console {bottom:1.5%}
+  .hike-stations .hike-sign {margin-top:6px}
 }
 @media(prefers-reduced-motion:reduce) {
   .trail-story [data-pin],.hike-stations .hike-sign span,.atlas-paper a span {transition:none}
@@ -217,7 +269,7 @@ hike-tour::before,.work-atlas::after {
 [data-walking] .wild-still,[data-walking] .trail-art {display:none}
 [data-walking] hike-tour {background:transparent}
 .trail-story:has([data-travel]) .wild-cover {height:100svh}
-#journey-title[data-travel] {height:430svh}
+#journey-title[data-travel] {height:var(--travel,100svh)}
 #journey-title[data-travel] .hike-heading {translate:0 var(--arrival,0)}
 #journey-title[data-travel] .hike-stations {
   translate:0 var(--caption-offset,0);opacity:var(--caption-alpha,1);

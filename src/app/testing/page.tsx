@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { stationLabel } from "@/content/trail";
 import { createElement } from "react";
 import Link from "next/link";
 import Script from "next/script";
@@ -22,7 +23,7 @@ export default function TestingPage() {
       <header className="route-chapter field-header project-sky testing-sky" data-stop="testing">
         {createElement("journal-scene", { kind: "testing" },
           <div className="project-heading">
-            <p>陈熙雅　／　软件测试</p>
+            <p>{stationLabel("testing").join(" / ")} · 陈熙雅</p>
             <h1>测试项目</h1>
             <p>在阙天商务实习时，我参与了两个医药行业系统的测试，共设计 <strong>800+ 条测试用例</strong>。</p>
           </div>
@@ -42,7 +43,8 @@ export default function TestingPage() {
           <Link href="/contact#resumes">查看简历 ↗</Link>
         </nav>
       </div>
-      <ChapterPass next="projects" />
+      <Link className="field-return" href="/#stop-testing">← 回到这段山路</Link>
+      <ChapterPass next="ai" />
       <Script src="/journal/scenes.js" strategy="afterInteractive" />
     </>
   );

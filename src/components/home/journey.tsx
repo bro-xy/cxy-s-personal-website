@@ -1,14 +1,8 @@
 import { createElement } from "react";
 import Link from "next/link";
 import { TrailEngine } from "./trail-engine";
+import { trailStops as stops } from "@/content/trail";
 import "../../../public/trail/journey.css";
-
-const stops = [
-  { slug: "about", place: "林口晨光", title: "从山口出发。", note: "我是陈熙雅。趁山里的雾还没散，一起走一段吧。", sign: "关于我" },
-  { slug: "projects", place: "雪岭湖畔", title: "山背后，有一片湖。", note: "走到开阔的地方，停下来看看我做过的小程序、微课和项目。", sign: "项目与作品" },
-  { slug: "activities", place: "林间木桥", title: "在路上遇见人。", note: "周末常在赛事、车展和研学活动做督导。换一个现场，就遇见一群新朋友。", sign: "兼职活动" },
-  { slug: "contact", place: "山顶暮色", title: "一起看看日落。", note: "路走到这里，正好聊两句。你也可以在这里找到我的联系方式和简历。", sign: "联系我" },
-];
 
 const works = [
   { id: "video-works", sign: "微课与影像", title: "微课与动画", note: "《茅屋为秋风所破歌》把公众号、视频和小程序串成一堂课。它和动画《赵州匠魂》都获得了全国三等奖。" },
@@ -17,12 +11,31 @@ const works = [
   { id: "wechat-operations", sign: "公众号运营", title: "诗行小筑", note: "把对诗词的兴趣延伸到内容运营。这里也收着我在校园和机构参与过的公众号工作。" },
 ];
 
+// Seven stars and the closing edge of the bowl share the same coordinates.
+const dipper = [[14, 58], [77, 23], [134, 27], [204, 52], [234, 111], [317, 115], [352, 34]];
+
+function Dipper() {
+  return (
+    <svg className="trail-dipper" viewBox="0 0 366 136" fill="none" aria-hidden="true">
+      <polyline points={[...dipper, dipper[3]].map(point => point.join(",")).join(" ")} pathLength={1} />
+      {dipper.map(([x, y], i) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <circle r={i % 3 ? 7 : 10} opacity=".17" />
+          <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10" />
+          <circle r={i % 3 ? 2.7 : 3.6} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function Journey() {
   return <>
     <section id="journey-title" aria-labelledby="journey-heading">
       {createElement("hike-tour", {},
-        <div className="trail-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>,
-        <div className="trail-overview" hidden><svg aria-hidden="true" className="atlas-line" viewBox="0 0 800 600" preserveAspectRatio="none"><path d="M260 515 C90 440 496 497 428 340 S65 340 203 205 S656 216 575 62"></path></svg><nav aria-label="山路全景"></nav></div>,
+        <div className="trail-art" aria-hidden="true">{stops.map(s => <i key={s.slug} data-scenery={s.slug} />)}</div>,
+        <Dipper />,
+        <div className="trail-overview" hidden><svg aria-hidden="true" className="atlas-line" viewBox="0 0 800 600" preserveAspectRatio="none"><path d="M184 540 C280 460 612 550 544 444 S100 456 184 348 S614 342 544 252 S125 267 184 156 S658 182 544 60"></path></svg><nav aria-label="山路全景"></nav></div>,
         <button className="trail-view" type="button" hidden aria-label="俯瞰整条山路" aria-pressed="false" title="俯瞰整条山路"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 19 9 5l6 10 3-5 5 9H1ZM6 11l3 1 2-3"/></svg></button>,
         <div className="hike-heading"><h2 id="journey-heading">我走过的路</h2><span>向下滑动，和我一起走</span></div>,
         <div className="hike-stations" aria-live="polite" aria-atomic="true">{stops.map((s,i) =>
@@ -33,7 +46,7 @@ export function Journey() {
         <div className="hike-console" hidden>
           <button type="button" data-back="" aria-label="回到上一站" disabled>←</button>
           <nav className="hike-index" aria-label="选择徒步站点">{stops.map((s,i) =>
-            <button type="button" key={s.slug} data-stop={i} aria-label={"前往" + s.place} aria-current={i === 0 ? "step" : undefined}>{String(i+1).padStart(2,"0")}</button>)}</nav>
+            <button type="button" key={s.slug} data-stop={i} aria-label={"前往" + s.place + " · " + s.sign} aria-current={i === 0 ? "step" : undefined}>{String(i+1).padStart(2,"0")}</button>)}</nav>
           <button type="button" data-next="">继续前进 <span aria-hidden="true">→</span></button>
         </div>,
         <noscript><nav className="hike-basic">{stops.map(s=><Link key={s.slug} href={"/"+s.slug}>{s.sign}</Link>)}</nav></noscript>)}

@@ -58,21 +58,21 @@
 
 ## 兼职记录、作品和简历怎么更新
 
-首页「我走过的路」的四站与作品地图的四块路牌在 `src/components/home/journey.tsx`。在这里维护站名、正文、页面链接及站点 ID。封面、四站、生活碎片和作品地图放在同一层 `trail-story` 内，滚动时共用固定的山景。请保留 `src/app/page.tsx` 中的顺序和容器，否则相册与地图之间会露出分割线。顶栏显示姓名，首页主按钮进入督导经历，旁边保留关于我。右上角地图按钮在沿途近景和俯瞰全景之间切换。两种视图都使用手绘画稿。作品地图的路牌切换手记，手记内的链接进入项目详情。
+首页「我走过的路」有六站。站名、正文、站点 ID 和顺序集中在 `src/content/trail.ts`。山路与作品地图在 `src/components/home/journey.tsx` 生成，作品地图仍为四块独立的作品路牌。封面、六站、生活碎片和作品地图放在同一层 `trail-story` 内，滚动时共用固定的山景。请保留 `src/app/page.tsx` 中的顺序和容器，否则相册与地图之间会露出分割线。顶栏显示姓名，首页主按钮进入督导经历，旁边保留关于我。右上角地图按钮在沿途近景和俯瞰全景之间切换。两种视图都使用手绘画稿。作品地图的路牌切换手记，手记内的链接进入项目详情。
 
-`src/components/home/trail-engine.tsx` 使用 Next Script 加载 `public/trail/journey.js`。脚本在原生滚动上用临界阻尼平滑播放进度，按站点 ID 恢复内页返回位置。`paintHiker` 计算脚步落点、膝肘关节和登山杖支撑位置，`landscape` 在同一画布绘制山景、前景草地、树林和木桥。资源为 `public/trail/step-*.webp`，修改开场姿势时要同步重录横竖屏首帧 `dawn.webp`、`dawn-phone.webp`。减少动态效果模式和高度不足一屏时使用按钮选站。样式在 `journey.css`，静态回退四站顺序对应 `wild-forest.webp`、`wild-lake.webp`、`wild-bridge.webp` 和 `wild-dusk.webp`，俯瞰与作品共用 `wild-vista.webp`。标题下方保留可访问的原文，白色笔迹来自透明的 `wild-road.webp`、`wild-life.webp` 和 `wild-work.webp`。更新画稿时核对横竖屏裁切、标题和正文对比度、路牌位置。
+`src/components/home/trail-engine.tsx` 使用 Next Script 加载 `public/trail/journey.js`。脚本在原生滚动上用临界阻尼平滑播放进度，按站点 ID 恢复内页返回位置。`paintHiker` 计算脚步落点、膝肘关节和登山杖支撑位置，`landscape` 在同一画布绘制山景、前景草地、树林和木桥。资源为 `public/trail/step-*.webp`，修改开场姿势时要同步重录横竖屏首帧 `dawn.webp`、`dawn-phone.webp`。减少动态效果模式和高度不足一屏时使用按钮选站。样式在 `journey.css`，静态回退按照 data-scenery 选择各站的图像。第四站溪谷寻源取山谷近景，水面反光随滚动方向变化。第五站云岭观星使用山脊、渐暗天色和七星连线，静态画面使用 `summit.webp`。俯瞰与作品共用 `wild-vista.webp`。标题下方保留可访问的原文，白色笔迹来自透明的 `wild-road.webp`、`wild-life.webp` 和 `wild-work.webp`。更新画稿时核对横竖屏裁切、标题和正文对比度、路牌位置。
 
-生活碎片使用 `src/content/site.ts` 的 `lifePhotos` 和 `src/components/home/life-gallery.tsx`。每张照片填写 src 和 alt，关于我页由 PageHeader 把同一份列表传给 journal-scene。独立版须同时更新首页的照片序列和关于我页的 data-album。山顶暮色之后，`journey.js` 按滚动距离移动人物和草坡，并逐渐拉远 `wild-vista.webp`。首页与关于我生活照每 3.2 秒自动翻页，鼠标悬停不暂停。手动换图后重新计时，点暂停后保持静止直到访客恢复轮播。首页另支持点击、横滑和方向键。减少动态效果时关闭自动翻页，使用静态山景。山路最后一站的按钮先进入生活碎片，再由相册的作品地图链接继续。作品地图选中路牌后显现金色轨迹。生活照只保留读屏所需的 alt，播放进度由 journey.js 的同一计时长度控制。调整相册高度需同步核对山谷拉远的距离和 `#life`、`#work-atlas` 两处定位。
+生活碎片使用 `src/content/site.ts` 的 `lifePhotos` 和 `src/components/home/life-gallery.tsx`。每张照片填写 src 和 alt，关于我页由 PageHeader 把同一份列表传给 journal-scene。独立版须同时更新首页的照片序列和关于我页的 data-album。山顶暮色之后，`journey.js` 按滚动距离移动人物和草坡，并逐渐拉远 `wild-vista.webp`。首页与关于我生活照每 3.2 秒自动翻页，鼠标悬停不暂停。手动换图后重新计时，点暂停后保持静止直到访客恢复轮播。首页另支持点击、横滑和方向键。减少动态效果时关闭自动翻页，使用静态山景。山路最后一站的按钮先进入生活碎片，再由相册的作品地图链接继续。作品地图选中路牌后显现金色轨迹。生活照只保留读屏所需的 alt，播放进度由 journey.js 的同一计时长度控制。调整站数时同时调整六站俯瞰图的曲线、路牌坐标及相应的绘制时机。调整相册高度需同步核对山谷拉远的距离和 `#life`、`#work-atlas` 两处定位。
 
-离线版同步 `个人网站风格重构/index.html` 中的首页结构和相对链接，并更新各内页的站点名称。离线相册与正式站同序，更新时同时检查 `chapter-assets/images/avatar/` 的文件名与格式。将上述脚本、样式、画稿及 `chapter-route.css`、`paper-edge.svg` 复制到其 `trail/` 目录。离线版 `journey.css` 和 `chapter-route.css` 中的纸边遮罩内嵌同一 SVG 的 data URL，避免直接打开本地文件时被浏览器拦截。脚本可以直接加载，无需打包 Three.js。
+运行 `scripts/sync_chapters.py` 同步离线版 `个人网站风格重构/index.html` 的山路、选站按钮、各章末尾链接和相对路径。脚本核对站点、按钮、静态背景数量及各章的往返链接。离线相册与正式站同序，更新时同时检查 `chapter-assets/images/avatar/` 的文件名与格式。将上述脚本、样式、画稿及 `chapter-route.css`、`paper-edge.svg` 复制到其 `trail/` 目录。离线版 `journey.css` 和 `chapter-route.css` 中的纸边遮罩内嵌同一 SVG 的 data URL，避免直接打开本地文件时被浏览器拦截。脚本可以直接加载，无需打包 Three.js。
 
-四个内页使用 `src/components/page-header.tsx` 的 `PageHeader` 与 `ChapterPass`。页首「回到这段山路」返回首页对应站点，页尾依次从关于我走到项目与作品、兼职与副业、联系我，再回到首页。正文与章节跳转样式一起维护在 `public/trail/chapter-route.css`。四张 `folio-<页面名>.webp` 为透明标题笔迹，加载后覆盖 `brush-text` 原文。换标题需同时更新文字与字图。活动页使用 `folio-ford.webp` 木桥，其他站使用 `step-*.webp`。
+六个内页共用 `src/components/page-header.tsx` 的 `ChapterPass`。「回到这段山路」返回首页对应站点。页尾顺序为关于我、项目与作品、兼职与副业、测试项目、AI 项目、联系我，再回到首页。测试和 AI 的锚点是 `/#stop-testing` 与 `/#stop-ai`。正文与章节跳转样式一起维护在 `public/trail/chapter-route.css`。四张 `folio-<页面名>.webp` 为透明标题笔迹，加载后覆盖 `brush-text` 原文。换标题需同时更新文字与字图。活动页使用 `folio-ford.webp` 木桥，其他站使用 `step-*.webp`。
 
 `public/journal/scenes.js` 控制相册翻页、项目切换、现场照片和页首视差。联系页在 `src/app/contact/page.tsx` 直接渲染邮箱和电话链接，首屏与下方联系方式共用 `src/content/site.ts` 的 `contact` 数据。变更时一并更新独立版 `contact.html`。项目一次只展示当前项，检查小程序截图、微课、动画与公众号图片的正文锚点。修改素材路径时核对独立预览版 `chapter-assets/images/` 中的对应文件。同步独立 HTML 页的标题与页尾链接、`journal/scenes.js` 和 `trail/` 下的样式与画稿。
 
-山行人物使用 `public/trail/step-hiker.webp`。发髻和帽子随上身移动，袖口、手指和杖柄随前臂移动。`prepareHiker` 加载时一次性裁出关节画稿，坐标以 1672 × 941 原画为准。换图时同步校正手肘、握把、膝盖与鞋踝的旋转中心。`landscape` 以行进距离驱动地面和落脚，四个停靠点处双脚接地。调整时检查正向、倒滚、换脚和四站的姿势。录制首帧时用 1728 × 972 与 780 × 1688 的画布，进度归零，只导出山景和人物。
+山行人物使用 `public/trail/step-hiker.webp`。发髻和帽子随上身移动，袖口、手指和杖柄随前臂移动。`prepareHiker` 加载时一次性裁出关节画稿，坐标以 1672 × 941 原画为准。换图时同步校正手肘、握把、膝盖与鞋踝的旋转中心。`landscape` 以行进距离驱动地面和落脚，四个停靠点处双脚接地。调整时检查正向、倒滚、换脚和六站的姿势。录制首帧时用 1728 × 972 与 780 × 1688 的画布，进度归零，只导出山景和人物。
 
-四个内页通过 `RidgeAmbient` 共用首页的无字山景。更新画面时一并替换 `public/trail/` 下横屏和竖屏的 ridge 视频与首帧。模糊与遮罩在 `ambient.css`，宽度不超过 1000 像素时只显示静态背景，避免悬浮控件遮住正文。播放、暂停、减少动态效果和后台暂停在 `ambient.js`。
+六个内页通过 `RidgeAmbient` 共用首页的无字山景。更新画面时一并替换 `public/trail/` 下横屏和竖屏的 ridge 视频与首帧。模糊与遮罩在 `ambient.css`，宽度不超过 1000 像素时只显示静态背景，避免悬浮控件遮住正文。播放、暂停、减少动态效果和后台暂停在 `ambient.js`。
 
 - **活动**。在 `src/content/activities.ts` 新增活动名称、手机目录简称 shortName、分类 category、角色、时间、简述和亲自负责的事项。现有活动角色均为督导。用唯一的 `slug` 标识活动，把照片放在 `public/images/activities/<slug>/` 并在活动条目里引用。暂时只有文字也可以更新，`photos` 使用空数组。活动直接使用现场照片，不再要求单独的场景插画。活动目录的布局与交互在 `public/journal/field.css` 和 `field.js`，链接 `/activities#event-<slug>` 直达对应记录。离线预览须同步首页与兼职页的 `field-journal` 结构、脚本、样式和相对素材路径。时间按 `YYYY` 或 `YYYY.MM` 填写。不清楚年份时可以使用“中秋”等原始标记，仅在未指定年份时显示。新照片按编号存放并给 photos 传入第三个参数 "webp"。同月多场活动可以用 `sortDate` 保存 YYYY-MM-DD 格式的排序日期。
 - **软件测试经历**。在 `src/content/about.ts` 更新求职方向、实习岗位与技能，实习经历可从 `/about#internships` 进入。两项测试项目在 `src/content/projects.ts` 的 `enterpriseProjects`，每项用 `metrics` 分别记录用例、缺陷和修复率。保留提交与发现、百分比与下限的区别。首页作品地图及项目入口摘要分别在 `src/components/home/journey.tsx` 和 `quick-links.tsx`。同步独立版的首页、关于我、测试项目、作品集和联系页。

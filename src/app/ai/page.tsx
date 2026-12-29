@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { stationLabel } from "@/content/trail";
 import { createElement } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -79,7 +80,7 @@ export default function AIPage() {
       <header className="route-chapter field-header project-sky" data-stop="ai">
         {createElement("journal-scene", { kind: "ai" },
           <div className="project-heading">
-            <p>陈熙雅　／　项目手记</p>
+            <p>{stationLabel("ai").join(" / ")} · 陈熙雅</p>
             <h1>我的 AI 项目经验</h1>
             <p>从兼职群里的一条通告，到软件测试里的一条审批规则。我用 AI 把想法做成原型，再拿工作中遇到的例子逐一验证。</p>
           </div>
@@ -120,7 +121,8 @@ export default function AIPage() {
           </div>
         </article>
       </div>
-      <ChapterPass next="projects" />
+      <Link className="field-return" href="/#stop-ai">← 回到这段山路</Link>
+      <ChapterPass next="contact" />
       <Script src="/journal/scenes.js" strategy="afterInteractive" />
       <Script src="/journal/cases.js" strategy="afterInteractive" />
     </>

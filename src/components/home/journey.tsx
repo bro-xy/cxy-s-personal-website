@@ -11,14 +11,14 @@ const works = [
   { id: "wechat-operations", sign: "公众号运营", title: "诗行小筑", note: "把对诗词的兴趣延伸到内容运营。这里也收着我在校园和机构参与过的公众号工作。" },
 ];
 
-// Seven stars and the closing edge of the bowl share the same coordinates.
-const dipper = [[14, 58], [77, 23], [134, 27], [204, 52], [234, 111], [317, 115], [352, 34]];
+// Draw a message in flight as the path reaches the notice project.
+const stars = [[11, 114], [69, 61], [124, 85], [190, 57], [288, 120], [351, 11], [235, 86], [238, 120], [259, 101]];
 
-function Dipper() {
+function SkyLetter() {
   return (
     <svg className="trail-dipper" viewBox="0 0 366 136" fill="none" aria-hidden="true">
-      <polyline points={[...dipper, dipper[3]].map(point => point.join(",")).join(" ")} pathLength={1} />
-      {dipper.map(([x, y], i) => (
+      <polyline points={[...stars.slice(0, 6), stars[3], stars[6], stars[7], stars[8], stars[5], stars[6]].map(point => point.join(",")).join(" ")} pathLength={1} />
+      {stars.map(([x, y], i) => (
         <g key={x} transform={`translate(${x} ${y})`}>
           <circle r={i % 3 ? 7 : 10} opacity=".17" />
           <path d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10" />
@@ -34,14 +34,14 @@ export function Journey() {
     <section id="journey-title" aria-labelledby="journey-heading">
       {createElement("hike-tour", {},
         <div className="trail-art" aria-hidden="true">{stops.map(s => <i key={s.slug} data-scenery={s.slug} />)}</div>,
-        <Dipper />,
+        <SkyLetter />,
         <div className="trail-overview" hidden><svg aria-hidden="true" className="atlas-line" viewBox="0 0 800 600" preserveAspectRatio="none"><path d="M184 540 C280 460 612 550 544 444 S100 456 184 348 S614 342 544 252 S125 267 184 156 S658 182 544 60"></path></svg><nav aria-label="山路全景"></nav></div>,
         <button className="trail-view" type="button" hidden aria-label="俯瞰整条山路" aria-pressed="false" title="俯瞰整条山路"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 19 9 5l6 10 3-5 5 9H1ZM6 11l3 1 2-3"/></svg></button>,
         <div className="hike-heading"><h2 id="journey-heading">我走过的路</h2><span>向下滑动，和我一起走</span></div>,
         <div className="hike-stations" aria-live="polite" aria-atomic="true">{stops.map((s,i) =>
           <article id={"stop-" + s.slug} key={s.slug} data-place={s.place} hidden={i !== 0}>
             <div className="hike-caption"><p>{s.place}</p><h3>{s.title}</h3><p>{s.note}</p></div>
-            <Link className="hike-sign" href={"/" + s.slug}>{s.sign} <span aria-hidden="true">↗</span></Link>
+            <Link className="hike-sign" href={"href" in s ? s.href : "/" + s.slug}>{s.sign} <span aria-hidden="true">↗</span></Link>
           </article>)}</div>,
         <div className="hike-console" hidden>
           <button type="button" data-back="" aria-label="回到上一站" disabled>←</button>
@@ -49,7 +49,7 @@ export function Journey() {
             <button type="button" key={s.slug} data-stop={i} aria-label={"前往" + s.place + " · " + s.sign} aria-current={i === 0 ? "step" : undefined}>{String(i+1).padStart(2,"0")}</button>)}</nav>
           <button type="button" data-next="">继续前进 <span aria-hidden="true">→</span></button>
         </div>,
-        <noscript><nav className="hike-basic">{stops.map(s=><Link key={s.slug} href={"/"+s.slug}>{s.sign}</Link>)}</nav></noscript>)}
+        <noscript><nav className="hike-basic">{stops.map(s=><Link key={s.slug} href={"href" in s ? s.href : "/" + s.slug}>{s.sign}</Link>)}</nav></noscript>)}
     </section>
     <TrailEngine />
   </>;

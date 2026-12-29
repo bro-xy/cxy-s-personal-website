@@ -64,7 +64,7 @@ export function ProjectCover() {
 }
 
 export function ChapterPass({ next }: { next: TrailSlug | "home" }) {
-  const name = next === "home" ? "向野而生" : next === "activities" ? "兼职与副业" : trailStops.find(stop => stop.slug === next)?.sign;
+  const name = next === "home" ? "向野而生" : next === "activities" ? "兼职与副业" : next === "ai" ? "AI 项目" : trailStops.find(stop => stop.slug === next)?.sign;
   const mile = next === "home" ? "首页" : stationLabel(next).join(" / ");
   return (
     <Link className="chapter-pass" data-next={next} href={next === "home" ? "/" : "/" + next}>

@@ -4,9 +4,9 @@ export const site = {
   name: "陈熙雅",
   englishName: "lvy",
   personality: "ENFJ",
-  title: "软件测试 / 兼职督导",
-  slogan: "软件测试、兼职督导、AI 项目和我的日常。",
-  status: "周中做软件测试 · 周末做活动督导",
+  title: "软件测试实习生 / 活动督导 / SPIKE 老师 / 家教",
+  slogan: "从一隅裂缝里生长，走向更辽阔的山野与世界。",
+  status: "软件测试实习中 · AI 学习中",
   location: "上海",
 } as const;
 
@@ -30,7 +30,7 @@ export const contact: Contact = {
 export const hero = {
   greeting: "嗨，我是",
   subtitle:
-    "周中在公司做软件测试，周末在上海做活动督导，去过车展、赛场和研学课堂。忙完这些，我喜欢往山里走。",
+    "周中在公司，我会把一笔销量从头算一遍，看报表对不对。周末在活动现场，我要确认每个岗位谁来、几点到。做 SPIKE 老师和家教时，我喜欢先听孩子讲讲自己的思路。忙完这些，我喜欢往山里走。",
 };
 
 export const lifePhotos = [

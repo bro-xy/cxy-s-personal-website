@@ -74,7 +74,7 @@ def render(slug):
     src = parse(web / (slug + ".html"))
     template = "ai" if slug == "testing" else slug
     doc = parse(book / (template + ".html"))
-    if slug in {"testing", "projects"}:
+    if slug in {"testing", "projects", "about", "index", "ai"}:
         doc.title.string = src.title.get_text()
         for old in doc.select('meta[name="description"]'):
             old.decompose()
@@ -103,11 +103,16 @@ def render(slug):
             script.decompose()
         assert len(doc.select(".test-case")) == 2
     if slug == "index":
-        for selector in ("#journey-title", ".atlas-signs", ".atlas-paper"):
+        for selector in (".wild-copy", ".wild-footer", "#journey-title", ".atlas-signs", ".atlas-paper"):
             doc.select_one(selector).replace_with(part(src, selector))
         work = part(src, "#current-work")
         work.find(recursive=False)["class"] = ["work-inner"]
         doc.select_one("#current-work").replace_with(work)
+        assert len(doc.select('a[href="ai.html#notice"]')) >= 3
+    if slug == "ai":
+        doc.select_one(".project-book").replace_with(part(src, ".project-book"))
+        assert len(doc.select("#notice .case-window img")) == len(doc.select("#notice [data-slide]")) == 5
+        assert len(doc.select("shift-example input")) == 2
     if slug == "activities":
         for selector in (".field-shortcuts", "#activity-log"):
             doc.select_one(selector).replace_with(part(src, selector))
@@ -178,7 +183,7 @@ def render(slug):
 
 if __name__ == "__main__":
     for file in ("trail/journey.js", "trail/edition.css", "trail/stories.css", "trail/theme.css", "trail/profile.css",
-                 "journal/field.css", "journal/field.js", "journal/scenes.js", "journal/folio.js"):
+                 "journal/field.css", "journal/field.js", "journal/cases.js", "journal/scenes.js", "journal/folio.js"):
         sync(public / file, book / file)
     sync(public / "images/competition/poet.webp", book / "chapter-assets/images/competition/poet.webp")
     # Chromium restricts external SVG masks in pages opened over file://.

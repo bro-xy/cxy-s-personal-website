@@ -92,3 +92,64 @@ case-reader dialog .case-controls {width:min(94%,640px);margin:18px auto}
 @media(min-width:901px) and (max-width:1120px){
   body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav){gap:1.5vw}
 }
+
+/* An interactive two-day notice beside the actual mobile prototype. */
+body main #notice {scroll-margin-top:calc(var(--site-header) + 60px)}
+#notice {grid-template-columns:minmax(0,1.22fr) minmax(345px,1fr);column-gap:7%;align-content:center}
+#notice .case-name h2 {display:flex;align-items:center;gap:.86em;font-size:clamp(18px,1.7vw,25px);margin-bottom:1.2em}
+#notice .case-name h2 span {font-size:2.15em;line-height:1.3;letter-spacing:.045em;background:linear-gradient(transparent 76%,var(--site-sun) 76% 92%,transparent 92%)}
+#notice .case-notes h3 {margin-bottom:6px}
+#notice case-reader {scroll-margin-top:calc(var(--site-header) + 9px);position:relative;isolation:isolate;display:grid;justify-items:center;align-self:center;gap:19px}
+#notice case-reader::before {
+  position:absolute;content:"";inset:12% 0 13%;z-index:-1;
+  background:radial-gradient(ellipse closest-side,#ffe497 25%,#ffedb6 75%,#ffefbf 99%,transparent 100%);
+  pointer-events:none
+}
+#notice .case-window {
+  width:min(78%,clamp(246px,33svh,312px));aspect-ratio:390/844;box-sizing:content-box;
+  border:6px solid var(--site-ink);border-radius:25px;box-shadow:0 16px 34px -14px #0c325460,0 2px 5px #0c325423;background:white;
+}
+#notice .case-window a {min-width:0;overflow:hidden}
+#notice case-reader>.case-controls {width:min(100%,345px);margin:0}
+.case-steps:not([hidden]) {display:flex;width:min(100%,450px);justify-content:space-between;border-bottom:1px solid var(--site-line)}
+.case-steps [data-slide] {
+  position:relative;width:auto;min-height:44px;padding:0 .2em;border:none;border-radius:0;
+  font:500 clamp(13px,1.06vw,16px)/1.35 var(--site-sans);color:var(--site-muted)
+}
+.case-steps button:enabled:hover {background:transparent;color:var(--site-link)}
+.case-steps [aria-pressed=true] {color:var(--site-ink);font-weight:700}
+.case-steps [aria-pressed=true]::after {content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--site-gold)}
+shift-example {display:block;margin:24px 0 20px;font:500 clamp(14px,1.12vw,17px)/1.5 var(--site-sans);font-variant-numeric:tabular-nums}
+shift-example fieldset {border:0;min-width:0;padding:0;margin:0}
+shift-example legend,shift-example fieldset>div {display:flex;align-items:baseline;justify-content:space-between;gap:4px;color:var(--site-muted);font-size:.94em}
+shift-example legend {width:100%;padding:0 0 12px;color:var(--site-link);font-weight:650}
+shift-example legend span {font-weight:500;color:var(--site-muted)}
+shift-example label {
+  display:grid;grid-template-columns:auto 1fr 1.3fr auto;align-items:center;gap:clamp(10px,1.2vw,17px);
+  padding:.92em .94em;border-top:1px solid var(--site-line);cursor:pointer;
+}
+shift-example label:last-of-type {border-bottom:1px solid var(--site-line)}
+shift-example label:has(:checked) {background:#ffedb6}
+shift-example input {accent-color:var(--site-ink);width:18px;height:18px;margin:0;cursor:pointer}
+shift-example label:focus-within {outline:2px solid var(--site-link);outline-offset:1px}
+shift-example fieldset>div {padding-top:12px}
+shift-example output {font-size:1.08em;font-weight:650;color:var(--site-ink)}
+@media(max-width:850px) {
+  #notice {grid-template-columns:100%;grid-template-areas:"name" "notes" "preview";justify-items:stretch}
+  #notice .case-notes {margin:0}
+  #notice .case-notes p {max-width:none}
+  #notice case-reader {margin:22px auto 0;width:min(100%,480px);gap:16px}
+  #notice .case-name h2 {margin-bottom:16px}
+  #notice .case-notes small {margin-top:14px}
+  shift-example {margin:18px 0}
+}
+@media(max-width:420px) {
+  #notice .case-name h2 {font-size:clamp(16px,4.7vw,19px)}
+  #notice .case-notes h3 {font-size:clamp(15px,4.4vw,18px)}
+  .case-steps [data-slide] {font-size:clamp(12px,3.42vw,14px);padding-inline:.1em}
+  shift-example label {padding:13px 8px;gap:8px}
+}
+@media(max-width:350px) {
+  shift-example {font-size:13px}
+  #notice .case-name p {font-size:13px;letter-spacing:0;gap:9px}
+}

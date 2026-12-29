@@ -4,6 +4,8 @@ import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
+const description = "我是陈熙雅，周中是软件测试实习生，周末做活动督导、教 SPIKE 编程，也做家教。最近在学 AI，正在做兼职报名系统「煎职」。";
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://nshmpp.cn"),
   icons: { icon: "/trail/peak.svg" },
@@ -11,8 +13,7 @@ export const metadata: Metadata = {
     default: "陈熙雅 · 向野而生",
     template: "%s · 陈熙雅",
   },
-  description:
-    "陈熙雅，在上海做活动督导，读软件工程。这里有展会、赛事与研学现场，也有软件测试和 AI 项目记录。",
+  description,
   keywords: [
     "陈熙雅",
     "项目管理",
@@ -27,8 +28,7 @@ export const metadata: Metadata = {
   authors: [{ name: "陈熙雅" }],
   openGraph: {
     title: "陈熙雅 · 向野而生",
-    description:
-      "周中做软件测试，周末在上海做活动督导。这里记录了我的现场经历和正在做的 AI 项目。",
+    description,
     type: "website",
     locale: "zh_CN",
   },

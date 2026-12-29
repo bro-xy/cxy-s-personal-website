@@ -7,20 +7,23 @@ import Script from "next/script";
 import { ChapterPass } from "@/components/page-header";
 import { RidgeAmbient } from "@/components/ridge-ambient";
 
+const description = "我正在学 AI，最近把活动督导的排班经验做成了「煎职」。这里可以试选班次，也能看到测试工作台、上海天文馆研学护照和 AI 诗人对话。";
+
 export const metadata: Metadata = {
   title: "AI 项目经验",
-  description: "陈熙雅的兼职通告系统、AI 辅助测试工作台、上海天文馆研学护照和古诗词练习小程序。",
+  description,
+  openGraph: { title: "陈熙雅 · 煎职与我的 AI 项目", description, locale: "zh_CN" },
 };
 
 const cases = [
   {
-    id: "notice", tab: "兼职通告", name: <><span>兼职通告智能解析</span><span>与报名管理系统</span></>,
-    stage: "毕业设计 · V2.2 交互原型",
-    question: "一条通告招好几天，能不能只报其中一天？",
-    detail: "做督导时，我经常要从群消息里逐日核对时间、人数和工资。我用 AI 帮我整理不同的报名规则，分别做出领队和兼职人员的操作原型。领队粘贴通告后按天复核，成员能看到哪些日期可以分开报名。",
-    check: "我会核对每天的时段和名额，还要检查几天合计的报酬有没有被误算成日薪。",
-    note: "当前原型用本地规则解析演示通告，大模型接入仍在规划中。",
-    screens: ["成员端 · 通告大厅", "领队端 · 按日复核"],
+    id: "notice", tab: "煎职", name: <><span>煎职</span>兼职报名与排班系统</>,
+    stage: "毕业设计 · V2.6 交互原型",
+    question: "活动招两天，我只去一天行吗？",
+    detail: "做督导时，一条群通告里常常有好几天的班，时间和名额还不一样。我想让领队贴一次通告就能逐日排班，也让兼职的同学一眼看出哪天能去。",
+    check: "我用 AI 辅助梳理报名规则、搭建原型，再切换到领队端做测试。比如同一个人报了两场活动，时间有重叠，系统能不能在录用前提醒我？",
+    note: "原型使用模拟数据，按本地规则解析通告。试选班次不会提交报名。",
+    screens: ["通告大厅", "发布通告", "核对班次", "按日录用", "兼职圈"],
   },
   {
     id: "testing", tab: "测试工作台", name: "AI 辅助测试工作台",
@@ -34,22 +37,46 @@ const cases = [
   {
     id: "museum", tab: "天文馆研学", name: <><span>上海天文馆</span><span>《星际寻梦》</span></>,
     stage: "AI Passport · 开发预览",
-    question: "换个角度，北斗七星还是一把勺子吗？",
-    detail: "我参与开发互动研学护照，用 AI 辅助把课程内容做成可操作的观察任务。学生能转动北斗七星，看清星星之间的远近，也能移动月球，对照从地球上看到的月相。",
-    check: "我会按学生的操作顺序，核对提示、画面变化和答题反馈。三个展区串起 13 个观察站、65 道挑战题。",
+    question: "一张研学护照，怎样带学生走完三个展区？",
+    detail: "我参与开发《星际寻梦》互动研学护照，用 AI 辅助把课程内容做成观察任务。学生带着护照走过三个展区的 13 个观察站，沿途有 65 道挑战题。",
+    check: "我顺着学生的操作检查每一步。比如移动月球后，画面里的月相有没有跟着变？答题后的提示，能不能引导学生回到展品前再看一眼？",
     note: "完整网页预览，包含模拟设备和演示面板。",
     screens: ["探索封面", "转一转北斗七星", "月相放映机"],
   },
 ];
 
+function ShiftExample() {
+  const rate = 250;
+  return createElement("shift-example", { "data-rate": rate },
+    <fieldset>
+      <legend>试选班次<span>上海文创展 · 签到协助</span></legend>
+      {[
+        { day: "1 月 16 日", hours: "09:00–18:00", spots: 4 },
+        { day: "1 月 17 日", hours: "09:00–15:00", spots: 3 },
+      ].map(({ day, hours, spots }, index) => (
+        <label key={day}>
+          <input type="checkbox" defaultChecked={index === 0} value={day} />
+          <strong>{day}</strong><span>{hours}</span><span>招 {spots} 人</span>
+        </label>
+      ))}
+      <div><span>{rate} 元 / 天 · 包午餐</span><output aria-live="polite" hidden /></div>
+    </fieldset>
+  );
+}
+
 function Preview({ item }: { item: typeof cases[number] }) {
+  const phone = item.id === "notice";
   return createElement("case-reader", { role: "region", "aria-label": item.tab + "界面预览" },
+    phone && <div className="case-steps" role="group" aria-label="选择煎职原型界面" hidden>
+      {item.screens.map(label => <button type="button" key={label} data-slide="">{label}</button>)}
+    </div>,
     <div className="case-window" tabIndex={0} aria-label="左右滑动或按方向键查看界面">
       {item.screens.map((label, i) => {
-        const src = `/images/ai-previews/${item.id}-${i+1}.webp`;
+        const src = `/images/ai-previews/${phone ? "jianzhi" : item.id}-${i+1}.webp`;
         return (
           <a href={src} key={label} data-name={label} aria-label={`放大查看${label}`}>
-            <Image src={src} alt={item.tab + " · " + label} width={1440} height={960}
+            <Image src={src} alt={item.tab + " · " + label} width={phone ? 780 : 1440} height={phone ? 1688 : 960}
+              loading={phone && i === 0 ? "eager" : "lazy"}
               unoptimized />
           </a>
         );
@@ -81,8 +108,8 @@ export default function AIPage() {
         {createElement("journal-scene", { kind: "ai" },
           <div className="project-heading">
             <p>{stationLabel("ai").join(" / ")} · 陈熙雅</p>
-            <h1>我的 AI 项目经验</h1>
-            <p>从兼职群里的一条通告，到软件测试里的一条审批规则。我用 AI 把想法做成原型，再拿工作中遇到的例子逐一验证。</p>
+            <h1>我的 AI 学习手记</h1>
+            <p>我在学着用 AI 做项目。最近做的「煎职」，灵感来自周末当督导时，手机里那一长串报名消息。</p>
           </div>
         )}
       </header>
@@ -101,6 +128,7 @@ export default function AIPage() {
             <div className="case-notes">
               <h3>{item.question}</h3>
               <p>{item.detail}</p>
+              {item.id === "notice" && <ShiftExample />}
               <p>{item.check}</p>
               <small>{item.note}</small>
             </div>

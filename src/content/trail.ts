@@ -8,9 +8,9 @@ export const trailStops = [
     sign: "测试项目",
   },
   {
-    slug: "ai", place: "云岭观星", title: "换个角度看北斗。",
-    note: "在上海天文馆的研学项目里，我用 AI 辅助制作能转动的北斗星图。",
-    sign: "AI 项目",
+    slug: "ai", place: "云岭传信", title: "只报一天，行吗？",
+    note: "群里一条通告招好几天，谁哪天能来？我边学 AI，边把这个问题做成了兼职报名系统「煎职」。",
+    sign: "看看煎职", href: "/ai#notice",
   },
   { slug: "contact", place: "山顶暮色", title: "一起看看日落。", note: "路走到这里，正好聊两句。你也可以在这里找到我的联系方式和简历。", sign: "联系我" },
 ] as const;

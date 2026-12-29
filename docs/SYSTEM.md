@@ -1,6 +1,6 @@
 # 陈熙雅个人网站系统说明书
 
-这是陈熙雅的个人网站。首页保留山行和生活照片，首屏可以直接进入督导经历。访客可以先认识她，再了解软件开发、项目交付、测试、内容运营、活动和店铺经营经历。
+这是陈熙雅的个人网站。首页保留山行和生活照片，首屏介绍 AI 学习、周中软件测试实习、周末活动督导、SPIKE 教学与家教。三个入口分别直达「煎职」、督导经历和测试项目。访客可以先认识她，再了解软件开发、项目交付、测试、内容运营、活动和店铺经营经历。
 
 公开入口为 [nshmpp.cn](http://nshmpp.cn/)。源码和开发历史集中在 [GitHub 仓库](https://github.com/bro-xy/cxy-s-personal-website)。本说明对应仓库版本，线上发布进度见[需求变更文档](REQUIREMENTS-CHANGELOG.md)。
 
@@ -21,12 +21,12 @@
 | 首页 `/` | 滚动山行、生活图集、作品地图、山间肖像与项目索引、近期活动和课堂小店入口 | `src/content/site.ts`、`src/components/home/` |
 | 关于我 `/about` | 自我介绍、教育、实习、学生组织、荣誉和技能 | `src/content/about.ts` |
 | 测试项目 `/testing` | IMS 销量报表系统、经销商管理平台的测试过程与结果 | `src/app/testing/page.tsx`、`src/content/projects.ts` |
-| AI 项目 `/ai` | 兼职通告、测试工作台、天文馆预览、古诗词小程序 | `src/app/ai/page.tsx`、`public/journal/cases.js` |
+| AI 项目 `/ai` | 煎职选班体验、测试工作台、天文馆研学护照、古诗词小程序 | `src/app/ai/page.tsx`、`public/journal/cases.js` |
 | 作品集 `/projects` | 微课与动画获奖作品、古诗词小程序和公众号作品 | `src/content/projects.ts` |
 | 兼职与副业 `/activities` | 督导介绍、展开的现场记录、SPIKE 编程课、家教反馈、1688 相框小店和采购助理 | `src/content/activities.ts`、`src/components/activities/` |
 | 联系我 `/contact` | 联系渠道、微信二维码、电子名片、两种简历 | `src/app/contact/page.tsx`、`src/content/site.ts`、`public/resume/` |
 
-首页作品地图后用真实山间照片和简短自述接回站主本人，六行索引分别链接到活动督导、AI 实践、视频、测试、公众号和小程序。首页旧 #project-development 锚点保留在索引上，完整小程序介绍只在项目页展示。小程序九个界面从 projects.ts 的 screenshots 读取。poetry-reader 以原比例展示九张界面，支持手势、方向键、按钮切换和大图预览。首页展示最近三场督导活动，支持按钮切换。兼职页直接展开全部经历，按类型和年份筛选。两处共用 field-journal，分别用 preview 与 full 模式，支持原图、缩略图、横滑、暂停与键盘操作。可见区域内的现场照片每 3.8 秒轮换，各场次独立控制。系统开启减少动态效果时，只提供手动切换。顶栏、首页按钮和页脚的简历入口都指向联系页的 `#resumes`。访客可以下载项目管理版或软件测试版。
+首页作品地图后用真实山间照片和简短自述接回站主本人，六行索引分别链接到活动督导、测试、AI 学习、视频、公众号和小程序。首页旧 #project-development 锚点保留在索引上，完整小程序介绍只在项目页展示。小程序九个界面从 projects.ts 的 screenshots 读取。poetry-reader 以原比例展示九张界面，支持手势、方向键、按钮切换和大图预览。首页展示最近三场督导活动，支持按钮切换。兼职页直接展开全部经历，按类型和年份筛选。两处共用 field-journal，分别用 preview 与 full 模式，支持原图、缩略图、横滑、暂停与键盘操作。可见区域内的现场照片每 3.8 秒轮换，各场次独立控制。系统开启减少动态效果时，只提供手动切换。顶栏和页脚的简历入口都指向联系页的 `#resumes`。访客可以下载项目管理版或软件测试版。
 
 ## 微信分享和现场督导
 
@@ -34,7 +34,7 @@
 
 `src/content/activities.ts` 中的 supervision 按 role 为督导的记录计数，每条记录计一项，跨月活动同样计一项。类别按 category 去重。首页、关于页、督导页和分享摘要共用项目数。照片仅用于浏览，不纳入个人经历统计。类别在 Activity 类型里维护。筛选器先选年份，再在当年项目中筛选类型。选回“年份”可恢复所有年份。未标明年份的活动仅在不限年份时出现。单条经历链接会重置筛选。
 
-关于页的个人优势围绕软件测试和兼职督导展开，维护位置为 `src/components/about/intro.tsx` 与 `src/content/about.ts`。两项业务系统的用例数合计为 800+，更新简历时同时复核 `enterpriseProjects` 中的分项数字。电话用 tel 链接，微信号在 `/contact#wechat`，可复制或长按选择。
+关于页列出煎职原型、SPIKE 课堂、家教反馈入口。个人优势围绕软件测试和兼职督导展开，维护位置为 `src/components/about/intro.tsx` 与 `src/content/about.ts`。两项业务系统的用例数合计为 800+，更新简历时同时复核 `enterpriseProjects` 中的分项数字和首页的测试入口、项目索引。电话用 tel 链接，微信号在 `/contact#wechat`，可复制或长按选择。
 
 ## 作品集、能力雷达与联系页
 
@@ -52,19 +52,21 @@
 
 各页通过主导航进入 `/ai`。兼职通告系统介绍仅在 AI 项目页展示。页面内的 `#notice`、`#testing`、`#museum` 和 `#poetry` 分别对应通告、工作台、天文馆和小程序。说明当前开发阶段，区分 AI 辅助制作、原型中的本地演示和已经上线的功能。
 
+「煎职」沿用 `/ai#notice`。首页学习状态、第五站和项目索引均可直达。V2.6 使用本地规则解析通告。选班示例来自原型内置的上海文创展签到协助，两个日期的时段和名额不同，按天计费。修改 `ShiftExample` 时将费率和界面示例一起核对。浏览器只计算勾选的天数与报酬，不收集报名资料或调用外部模型。五张手机预览按通告大厅、发布通告、核对班次、按日录用和兼职圈排序，文件为 `jianzhi-1.webp` 至 `jianzhi-5.webp`，尺寸为 780 × 1688。更新截图时使用内置示例，不向网站复制毕业设计原型源码。
+
 原型截图使用演示数据，按项目名和编号保存到 `public/images/ai-previews/`。上海天文馆只展示完整网页开发预览，保留模拟设备与操作面板。用 `case-reader` 横向翻页、点开大图和局部放大，脚本在 `public/journal/cases.js`。小程序引用已有对话界面。两部获奖作品的封面位于 `public/images/competition/`，作品页 `#video-works` 的封面和文字入口共用各自的 `watchUrl`。
 
 同步静态预览时更新七个页面的导航和页脚、profile.css、stories.css、共用脚本和相对链接。证件照、现场照和研学截图跟随正式版路径复制到 chapter-assets/images 下。生活照片保留 alt，去掉所有可见的个人照片图注，包括离线关于页的附加相册。
 
 ## 兼职记录、作品和简历怎么更新
 
-首页「我走过的路」有六站。站名、正文、站点 ID 和顺序集中在 `src/content/trail.ts`。山路与作品地图在 `src/components/home/journey.tsx` 生成，作品地图仍为四块独立的作品路牌。封面、六站、生活碎片和作品地图放在同一层 `trail-story` 内，滚动时共用固定的山景。请保留 `src/app/page.tsx` 中的顺序和容器，否则相册与地图之间会露出分割线。顶栏显示姓名，首页主按钮进入督导经历，旁边保留关于我。右上角地图按钮在沿途近景和俯瞰全景之间切换。两种视图都使用手绘画稿。作品地图的路牌切换手记，手记内的链接进入项目详情。
+首页「我走过的路」有六站。站名、正文、站点 ID 和顺序集中在 `src/content/trail.ts`。山路与作品地图在 `src/components/home/journey.tsx` 生成，作品地图仍为四块独立的作品路牌。封面、六站、生活碎片和作品地图放在同一层 `trail-story` 内，滚动时共用固定的山景。请保留 `src/app/page.tsx` 中的顺序和容器，否则相册与地图之间会露出分割线。顶栏显示姓名，首页主按钮进入督导经历，旁边是 800+ 条测试用例，个人介绍和关于我入口在项目索引上方。右上角地图按钮在沿途近景和俯瞰全景之间切换。两种视图都使用手绘画稿。作品地图的路牌切换手记，手记内的链接进入项目详情。
 
-`src/components/home/trail-engine.tsx` 使用 Next Script 加载 `public/trail/journey.js`。脚本在原生滚动上用临界阻尼平滑播放进度，按站点 ID 恢复内页返回位置。`paintHiker` 计算脚步落点、膝肘关节和登山杖支撑位置，`landscape` 在同一画布绘制山景、前景草地、树林和木桥。资源为 `public/trail/step-*.webp`，修改开场姿势时要同步重录横竖屏首帧 `dawn.webp`、`dawn-phone.webp`。减少动态效果模式和高度不足一屏时使用按钮选站。样式在 `journey.css`，静态回退按照 data-scenery 选择各站的图像。第四站溪谷寻源取山谷近景，水面反光随滚动方向变化。第五站云岭观星使用山脊、渐暗天色和七星连线，静态画面使用 `summit.webp`。俯瞰与作品共用 `wild-vista.webp`。标题下方保留可访问的原文，白色笔迹来自透明的 `wild-road.webp`、`wild-life.webp` 和 `wild-work.webp`。更新画稿时核对横竖屏裁切、标题和正文对比度、路牌位置。
+`src/components/home/trail-engine.tsx` 使用 Next Script 加载 `public/trail/journey.js`。脚本在原生滚动上用临界阻尼平滑播放进度，按站点 ID 恢复内页返回位置。`paintHiker` 计算脚步落点、膝肘关节和登山杖支撑位置，`landscape` 在同一画布绘制山景、前景草地、树林和木桥。资源为 `public/trail/step-*.webp`，修改开场姿势时要同步重录横竖屏首帧 `dawn.webp`、`dawn-phone.webp`。减少动态效果模式和高度不足一屏时使用按钮选站。样式在 `journey.css`，静态回退按照 data-scenery 选择各站的图像。第四站溪谷寻源取山谷近景，水面反光随滚动方向变化。第五站云岭传信在山脊夜空用星点连起纸飞机，站点链接读取可选的 href，静态画面使用 `summit.webp`。俯瞰与作品共用 `wild-vista.webp`。标题下方保留可访问的原文，白色笔迹来自透明的 `wild-road.webp`、`wild-life.webp` 和 `wild-work.webp`。更新画稿时核对横竖屏裁切、标题和正文对比度、路牌位置。
 
 生活碎片使用 `src/content/site.ts` 的 `lifePhotos` 和 `src/components/home/life-gallery.tsx`。每张照片填写 src 和 alt，关于我页由 PageHeader 把同一份列表传给 journal-scene。独立版须同时更新首页的照片序列和关于我页的 data-album。山顶暮色之后，`journey.js` 按滚动距离移动人物和草坡，并逐渐拉远 `wild-vista.webp`。首页与关于我生活照每 3.2 秒自动翻页，鼠标悬停不暂停。手动换图后重新计时，点暂停后保持静止直到访客恢复轮播。首页另支持点击、横滑和方向键。减少动态效果时关闭自动翻页，使用静态山景。山路最后一站的按钮先进入生活碎片，再由相册的作品地图链接继续。作品地图选中路牌后显现金色轨迹。生活照只保留读屏所需的 alt，播放进度由 journey.js 的同一计时长度控制。调整站数时同时调整六站俯瞰图的曲线、路牌坐标及相应的绘制时机。调整相册高度需同步核对山谷拉远的距离和 `#life`、`#work-atlas` 两处定位。
 
-运行 `scripts/sync_chapters.py` 同步离线版 `个人网站风格重构/index.html` 的山路、选站按钮、各章末尾链接和相对路径。脚本核对站点、按钮、静态背景数量及各章的往返链接。离线相册与正式站同序，更新时同时检查 `chapter-assets/images/avatar/` 的文件名与格式。将上述脚本、样式、画稿及 `chapter-route.css`、`paper-edge.svg` 复制到其 `trail/` 目录。离线版 `journey.css` 和 `chapter-route.css` 中的纸边遮罩内嵌同一 SVG 的 data URL，避免直接打开本地文件时被浏览器拦截。脚本可以直接加载，无需打包 Three.js。
+运行 `scripts/sync_chapters.py` 同步离线版 `个人网站风格重构/index.html` 的首屏、山路和选站按钮，以及 AI 页完整内容、各章末尾链接和相对路径。脚本核对站点、按钮、静态背景数量及各章的往返链接。离线相册与正式站同序，更新时同时检查 `chapter-assets/images/avatar/` 的文件名与格式。将上述脚本、样式、画稿及 `chapter-route.css`、`paper-edge.svg` 复制到其 `trail/` 目录。离线版 `journey.css` 和 `chapter-route.css` 中的纸边遮罩内嵌同一 SVG 的 data URL，避免直接打开本地文件时被浏览器拦截。脚本可以直接加载，无需打包 Three.js。
 
 六个内页共用 `src/components/page-header.tsx` 的 `ChapterPass`。「回到这段山路」返回首页对应站点。页尾顺序为关于我、项目与作品、兼职与副业、测试项目、AI 项目、联系我，再回到首页。测试和 AI 的锚点是 `/#stop-testing` 与 `/#stop-ai`。正文与章节跳转样式一起维护在 `public/trail/chapter-route.css`。四张 `folio-<页面名>.webp` 为透明标题笔迹，加载后覆盖 `brush-text` 原文。换标题需同时更新文字与字图。活动页使用 `folio-ford.webp` 木桥，其他站使用 `step-*.webp`。
 

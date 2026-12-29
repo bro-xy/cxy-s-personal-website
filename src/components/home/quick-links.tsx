@@ -13,21 +13,21 @@ const fieldLinks: { title: string; description: string; id: string; href?: strin
     href: "/activities",
   },
   {
-    title: "AI 项目",
-    description: "兼职通告系统、测试工作台、上海天文馆研学和 AI 诗人对话。",
+    title: "测试项目",
+    href: "/testing",
+    description: "实习期间设计了 800+ 条测试用例，覆盖销量报表、订单审批、返利和核销。",
+    id: "project-testing",
+  },
+  {
+    title: "AI 学习中",
+    description: "我把群里反复核对的排班表，做成了可以按天报名的「煎职」。",
     id: "ai-practice",
-    href: "/ai",
+    href: "/ai#notice",
   },
   {
     title: "微课与动画",
     description: videoWorks.map(work => work.title).join("、") + "，计算机设计大赛获奖作品。",
     id: "video-works",
-  },
-  {
-    title: "测试项目",
-    href: "/testing",
-    description: "在 IMS 报表里复算销量，在经销商管理平台验证订单审批、返利和核销。",
-    id: "project-testing",
   },
   {
     title: "公众号运营",

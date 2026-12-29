@@ -95,7 +95,7 @@
       const draw=()=>{
         this.frame=0;
         const rect=page.getBoundingClientRect();
-        page.toggleAttribute("data-past",rect.bottom<90);
+        page.toggleAttribute("data-past",rect.bottom<112);
         if(motion.matches) {
           page.removeAttribute("style");
           return;

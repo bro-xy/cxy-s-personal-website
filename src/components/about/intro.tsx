@@ -22,7 +22,9 @@ export function Intro() {
         ))}
         <div><p>{sideProjects}</p></div>
         <nav className="profile-links" aria-label="项目经验">
-          <a href="/ai">我的 AI 项目经验 ↗</a>
+          <a href="/ai#notice">煎职原型 ↗</a>
+          <a href="/activities#spike">SPIKE 课堂 ↗</a>
+          <a href="/activities#tutoring">家教反馈 ↗</a>
         </nav>
       </div>
       <div className="bio-more">

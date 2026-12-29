@@ -12,7 +12,7 @@ export const basicInfo: { label: string; value: string }[] = [
   { label: "学校", value: "上海第二工业大学 · 软件工程" },
   { label: "发展方向", value: "软件测试 · 兼职督导" },
   { label: "期望城市", value: "上海" },
-  { label: "当前状态", value: "周中实习 · 周末活动督导" },
+  { label: "当前状态", value: site.status },
 ];
 
 export const intro = [
@@ -32,7 +32,7 @@ export const intro = [
   },
 ];
 
-export const sideProjects = "我也教 SPIKE 编程、做公众号运营，经营着一家 1688 相框小店。工作之外，我喜欢徒步，也喜欢把日常遇到的问题做成小工具。";
+export const sideProjects = "我最近在学 AI，把督导排班时遇到的问题做成了「煎职」原型。周末除了带活动，我也当 SPIKE 编程老师，给中小学生辅导数学和计算机。平时还做公众号运营，经营一家 1688 相框小店。";
 
 export const education: Education[] = [
   {

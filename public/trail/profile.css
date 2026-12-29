@@ -1,12 +1,12 @@
 html:has(.route-chapter) {scroll-padding-top:0}
 body:has(.route-chapter) main :is(#strengths,#wechat,#activity-log) {scroll-margin-top:calc(var(--site-header) + 12px)}
-/* Short route from the personal cover to the Shanghai activity record. */
+/* Short routes from the cover to the field and testing records. */
 .wild-actions {display:flex;align-items:center;gap:clamp(20px,2.1vw,38px);margin-top:clamp(20px,3.9svh,52px)}
 .wild-actions .wild-enter {margin:0}
 .wild-actions .wild-about {display:flex;align-items:center;gap:7px;min-height:44px;color:white;font-weight:600;text-decoration:none;text-shadow:0 1px 8px #053154}
 .wild-about span {color:var(--site-sun)}
 .profile-links,.practice-crosslink,.field-shortcuts {display:flex;align-items:center;gap:26px}
-.profile-links {margin:20px 0 6px}
+.profile-links {margin:20px 0 6px;flex-wrap:wrap;gap:0 22px}
 .profile-links a,.practice-crosslink a,.practice-pair a,.field-shortcuts a,.field-return {
   color:var(--site-link);font:600 15px/1.55 var(--site-sans);text-decoration:none;display:inline-flex;align-items:center;min-height:44px
 }
@@ -136,7 +136,7 @@ body main #activity-log {margin:clamp(30px,3vw,48px) 0 0}
   #activity-log .field-notes h3 {font-size:clamp(19px,5.2vw,22px);text-wrap:pretty}
   .field-records [data-entry=ep-power] h3 {font-size:clamp(16px,4.85vw,21px);letter-spacing:0}
   #activity-log .field-exposures {gap:5px}
-  .profile-links {gap:22px}
+  .profile-links {gap:0 16px}
   .practice-crosslink a {font-size:14px}
 }
 @media(max-width:359px) {
@@ -145,4 +145,43 @@ body main #activity-log {margin:clamp(30px,3vw,48px) 0 0}
   #activity-log .activity-log-heading>div:first-child {gap:5px}
   body:has(.route-chapter) main #activity-log field-journal .activity-log-heading h2 {font-size:20px}
   #recent-field.field-records field-journal .activity-log-heading h2 {font-size:19px}
+}
+
+/* Keep the links above the hiker even on a short phone screen. */
+.trail-story .wild-motto {letter-spacing:.04em}
+.wild-motto a {display:inline-flex;align-items:center;color:white;min-height:44px;margin:-8px 0;text-decoration:none}
+.wild-motto strong {display:inline-flex;align-items:center;color:var(--site-sun);font-weight:700}
+.wild-motto strong::after {content:"";width:1.75em;height:1px;background:currentColor;margin:0 .85em}
+.wild-motto span {color:var(--site-sun);font-size:1.1em}
+.wild-motto a:hover,.wild-actions .wild-about:hover {text-decoration:underline;text-underline-offset:.32em}
+.trail-story .wild-summary {font-size:clamp(15px,1.28vw,22px);letter-spacing:.04em}
+.trail-story .wild-footer>span {font-size:clamp(11px,1vw,15px);letter-spacing:.06em}
+@media(max-width:1000px) {
+  .trail-story .wild-footer>span {font-size:0;gap:0}
+  .trail-story .wild-footer>span::after {content:"向野而生";font-size:12px;letter-spacing:.06em;margin-left:6px}
+}
+@media(max-aspect-ratio:1/1) {
+  .trail-story .wild-copy h1 {width:min(77vw,35.5svh)}
+  .trail-story .wild-summary {font-size:clamp(13px,min(4.02vw,2.15svh),20px);line-height:1.72;letter-spacing:.01em;margin-top:1.3svh}
+  .trail-story .wild-motto {font-size:clamp(14px,min(4.1vw,2.3svh),20px);margin-top:1.55svh}
+  .trail-story .wild-actions {margin-top:2svh;gap:clamp(13px,4.5vw,24px)}
+  .trail-story .wild-actions a {font-size:clamp(13px,3.6vw,16px)}
+  .trail-story .wild-actions .wild-enter {letter-spacing:.05em;padding:0 1.16em}
+}
+@media(max-height:780px) and (max-aspect-ratio:1/1) {
+  .trail-story .wild-cover .wild-copy {top:11.8%}
+  .trail-story .wild-cover .wild-copy h1 {width:min(71vw,34svh)}
+  .trail-story .wild-motto,.trail-story .wild-summary {margin-top:1svh}
+  .trail-story .wild-actions {margin-top:1.4svh;gap:13px}
+  .trail-story .wild-actions .wild-enter {padding:0 1em;gap:.55em}
+}
+@media(max-height:600px) and (max-aspect-ratio:1/1) {
+  .trail-story .wild-cover .wild-copy h1 {width:min(60vw,31svh)}
+  .trail-story .wild-actions .wild-enter {height:44px}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .trail-story .wild-summary {font-size:13px}
+  .trail-story .wild-actions {margin-top:1.8svh;gap:14px}
+  .trail-story .wild-actions a {font-size:13px}
+  .trail-story .wild-actions .wild-enter {padding-inline:1em;gap:.55em;height:44px}
 }

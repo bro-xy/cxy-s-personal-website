@@ -21,7 +21,7 @@ export const intro = [
     skill: "从业务规则里找出容易漏测的地方",
     detail: "在阙天商务，我参与了 IMS 销量报表和经销商管理平台的测试，累计设计 800+ 条测试用例。遇到销量偏差，我会从原始数据重新计算，逐项核对折算规则，再把复现步骤交给开发，跟进修复和回归。",
     link: "查看企业测试经历",
-    href: "/projects#project-testing",
+    href: "/testing",
   },
   {
     title: "兼职督导",

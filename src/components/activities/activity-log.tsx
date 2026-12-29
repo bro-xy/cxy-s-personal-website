@@ -33,9 +33,9 @@ export function ActivityLog({ activities, preview = false }: {
             </div>
           )}
         </div>,
-        <nav className="field-track" aria-label="选择督导项目" hidden>
+        preview && <nav className="field-track" aria-label="选择督导项目" hidden>
           {activities.map((a) => (
-            <button key={a.slug} type="button" data-year={yearOf(a)} data-category={a.category} data-label={a.shortName} data-slug={a.slug}
+            <button key={a.slug} type="button" data-label={a.shortName} data-slug={a.slug}
               title={a.name} aria-label={`${a.period} ${a.name}`}>
               <time>{a.period.split(" - ")[0]}</time>
               <span>{a.name}</span>
@@ -47,11 +47,11 @@ export function ActivityLog({ activities, preview = false }: {
           {activities.map((activity) => (
             <ActivityCard key={activity.slug} activity={activity} preview={preview} />
           ))}
-          <div className="field-turn" hidden>
+          {preview && <div className="field-turn" hidden>
             <button type="button" data-earlier="" aria-label="上一场活动">←</button>
             <output aria-live="polite" />
             <button type="button" data-later="" aria-label="下一场活动">→</button>
-          </div>
+          </div>}
         </div>,
         <dialog className="field-zoom" aria-label="查看照片">
           <button type="button" data-close="" aria-label="关闭大图">×</button>

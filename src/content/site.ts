@@ -13,6 +13,7 @@ export const site = {
 export const nav: NavItem[] = [
   { label: "首页", href: "/" },
   { label: "关于我", href: "/about" },
+  { label: "测试项目", href: "/testing" },
   { label: "AI 项目", href: "/ai" },
   { label: "作品集", href: "/projects" },
   { label: "兼职与副业", href: "/activities" },

@@ -63,7 +63,7 @@ body:has(.route-chapter) .field-records .activity-filters button[aria-pressed=tr
 .field-binding {min-width:0;grid-column:2}
 .field-leaf {margin:0;min-width:0}
 field-journal:not([ready]) .field-binding {grid-column:1/-1;grid-row:auto}
-field-journal:not([ready]) .field-leaf {max-width:720px;margin:0 auto 48px}
+field-journal[data-mode=preview]:not([ready]) .field-leaf {max-width:720px;margin:0 auto 48px}
 .field-roll {min-width:0}
 .field-negatives {
   display:grid;aspect-ratio:1.98;overflow:hidden;gap:5px;grid-template-rows:minmax(0,1fr);
@@ -123,10 +123,10 @@ html:has(.field-zoom[open]) {overflow:hidden}
 }
 @media(prefers-reduced-motion:no-preference) {
   .field-track button,.field-exposures button,.field-track i {transition:opacity .25s,color .25s,background-color .25s}
-  field-journal[ready] .field-leaf {animation:field-switch .38s cubic-bezier(.2,.76,.2,1) both}
+  field-journal[data-mode=preview][ready] .field-leaf {animation:field-switch .38s cubic-bezier(.2,.76,.2,1) both}
   .field-negatives button[data-offset="0"] img,.field-zoom[open] {animation:field-focus .4s ease-out}
 }
-@keyframes field-switch {from {opacity:0;transform:translateY(var(--shift))}}
+@keyframes field-switch {from {opacity:0;transform:translateY(var(--shift,10px))}}
 @keyframes field-focus {from {opacity:.65}}
 @media(max-width:950px) and (min-width:761px) {
   field-journal {grid-template-columns:36% 1fr;gap:18px 28px}
@@ -175,20 +175,35 @@ html:has(.field-zoom[open]) {overflow:hidden}
 }
 .home-page #recent-field {width:min(1100px,88%);margin:50px auto 85px}
 
-/* The index stays within reach as the archive grows. */
-.field-negatives button[data-offset="0"] {order:-1}
-@media(min-width:761px) {
-  field-journal[data-mode=full] .field-track {
-    --entry-h:clamp(64px,5vw,76px);
-    max-height:calc(7 * var(--entry-h));overflow-y:auto;scroll-snap-type:y proximity;
-    padding:0 14px 0 0;margin-bottom:58px;
-    scrollbar-width:thin;scrollbar-color:#a8b6bb transparent;
-  }
-  field-journal[data-mode=full] .field-track button {
-    min-height:var(--entry-h);padding-block:4px;flex:none;scroll-snap-align:start;
-  }
-  .field-track button:focus-visible {outline-offset:-3px}
+/* Keep the complete record readable even before the gallery script starts. */
+field-journal[data-mode=full] {display:block}
+field-journal[data-mode=full] .activity-log-heading {
+  position:sticky;top:var(--site-header);z-index:4;padding-block:12px;
+  background:var(--site-paper)
 }
+field-journal[data-mode=full] .field-leaf {
+  display:grid;align-items:center;grid-template-columns:minmax(0,41%) minmax(0,1fr);gap:6%;
+  padding:clamp(34px,4.5vw,68px) 0;border-bottom:1px solid var(--site-line)
+}
+body main #activity-log .field-leaf[id] {scroll-margin-top:calc(var(--site-header) + 88px)}
+field-journal[data-mode=full] .field-notes {padding:0;grid-column:1;grid-row:1}
+field-journal[data-mode=full] .field-roll {grid-column:2;grid-row:1}
+field-journal[data-mode=full] .field-negatives {aspect-ratio:1.75}
+@media(max-width:960px) {
+  field-journal[data-mode=full] .field-negatives {aspect-ratio:1.48}
+  body main #activity-log .field-leaf[id] {scroll-margin-top:calc(var(--site-header) + 106px)}
+}
+@media(max-width:760px) {
+  field-journal[data-mode=full] .activity-log-heading {padding-block:10px 0}
+  field-journal[data-mode=full] .field-leaf {display:flex;align-items:stretch;flex-direction:column-reverse;gap:15px;padding:26px 0 32px}
+  field-journal[data-mode=full] .field-negatives {aspect-ratio:1.6}
+}
+@media(max-height:500px) {
+  field-journal[data-mode=full] .activity-log-heading {position:relative;top:auto}
+  body main #activity-log .field-leaf[id] {scroll-margin-top:calc(var(--site-header) + 12px)}
+}
+.field-negatives button[data-offset="0"] {order:-1}
+.field-track button:focus-visible {outline-offset:-3px}
 @media(max-width:760px) {
   field-journal .field-track button,field-journal[data-mode=preview] .field-track button {
     flex-basis:33.3333%;min-height:54px;text-align:center;
@@ -202,9 +217,6 @@ html:has(.field-zoom[open]) {overflow:hidden}
   .field-zoom[open] p {font-size:13px}
 }
 
-@media(min-width:761px) and (max-width:950px) {
-  field-journal[data-mode=full] .field-track {--entry-h:78px;max-height:calc(5 * var(--entry-h))}
-}
 .field-records .field-notes h3 {text-wrap:balance}
 .field-negatives img[src*="glc"] {object-position:center 72%}
 @media(max-width:1150px) {

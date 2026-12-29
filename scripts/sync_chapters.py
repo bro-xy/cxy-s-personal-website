@@ -1,5 +1,6 @@
-"""Rebuild the offline projects, about, and contact chapters after next build."""
+"""Sync the shared content in the offline chapters after next build."""
 from pathlib import Path
+import base64
 import copy
 import json
 import shutil
@@ -11,12 +12,11 @@ site = Path(__file__).resolve().parent.parent
 book = site.parent / "个人网站风格重构"
 web = site / ".next/server/app"
 public = site / "public"
-chapters = ["projects", "about", "contact"]
+chapters = ["testing", "projects", "about", "contact", "index", "ai", "activities"]
 groups = {
     "video-works": "视频作品",
     "project-development": "独立开发",
     "wechat-operations": "公众号",
-    "project-testing": "企业项目",
 }
 
 def parse(path):
@@ -54,8 +54,7 @@ def part(src, selector):
         if node.name == "img":
             for att in ("srcset", "sizes", "data-nimg", "fetchpriority"):
                 node.attrs.pop(att, None)
-            if not node.find_parent(class_="press-cover"):
-                node.attrs.pop("style", None)
+            node.attrs.pop("style", None)
         if node.name == "journal-scene":
             node["preview"] = ""
             if "data-album" in node.attrs:
@@ -65,7 +64,7 @@ def part(src, selector):
                 node["data-album"] = json.dumps(photos, ensure_ascii=False, separators=(",", ":"))
         if "site-reveal" in node.get("class", []):
             node.attrs.pop("style", None)
-        for attr in ("src", "href"):
+        for attr in ("src", "href", "data-original"):
             if node.has_attr(attr):
                 node[attr] = local(node[attr])
     return root
@@ -73,18 +72,56 @@ def part(src, selector):
 
 def render(slug):
     src = parse(web / (slug + ".html"))
-    doc = parse(book / (slug + ".html"))
+    template = "ai" if slug == "testing" else slug
+    doc = parse(book / (template + ".html"))
+    if slug in {"testing", "projects"}:
+        doc.title.string = src.title.get_text()
+        for old in doc.select('meta[name="description"]'):
+            old.decompose()
+        doc.head.append(part(src, 'meta[name="description"]'))
+    for link in doc.header.select('a[href="ai.html"]'):
+        if not link.parent.select_one('a[href="testing.html"]'):
+            new = doc.new_tag("a", href="testing.html")
+            new.string = "测试项目"
+            link.insert_before(new)
+        if slug == "testing":
+            link.attrs.pop("aria-current", None)
+            link.parent.select_one('a[href="testing.html"]')["aria-current"] = "page"
+    assert len(doc.header.select('a[href="testing.html"]')) == 2
+    doc.footer.replace_with(part(src, "footer.trail-end"))
     if not doc.select_one('link[href="trail/folio.css"]'):
         doc.head.append(doc.new_tag("link", rel="stylesheet", href="trail/folio.css"))
-    doc.select_one("header.route-chapter").replace_with(part(src, "header.route-chapter"))
+    if slug != "index":
+        doc.select_one("header.route-chapter").replace_with(part(src, "header.route-chapter"))
+    if slug == "testing":
+        ridge = doc.main.find("ridge-ambient").extract()
+        header = doc.main.select_one("header.route-chapter").extract()
+        doc.main.clear()
+        for item in (ridge, header, part(src, ".testing-book"), part(src, ".chapter-pass")):
+            doc.main.append(item)
+        for script in doc.select('script[src="journal/cases.js"]'):
+            script.decompose()
+        assert len(doc.select(".test-case")) == 2
+    if slug == "index":
+        for selector in (".atlas-signs", ".atlas-paper"):
+            doc.select_one(selector).replace_with(part(src, selector))
+        work = part(src, "#current-work")
+        work.find(recursive=False)["class"] = ["work-inner"]
+        doc.select_one("#current-work").replace_with(work)
+    if slug == "activities":
+        for selector in (".field-shortcuts", "#activity-log"):
+            doc.select_one(selector).replace_with(part(src, selector))
+        for teaser in doc.select("#ai-projects"):
+            teaser.decompose()
+        assert not doc.select("#activity-log .field-track, #activity-log .field-leaf[hidden]")
     if slug == "projects":
         ridge = doc.main.find("ridge-ambient").extract()
         header = doc.main.select_one("header.route-chapter").extract()
         filters = doc.select_one(".field-filter").extract()
         filters.select_one('[value="视频作品"]').string = "微课与动画"
         filters.select_one('[value="独立开发"]').string = "小程序"
-        filters.select_one('[value="企业项目"]').string = "软件测试"
-        filters.append(filters.select_one('[value="企业项目"]').extract())
+        for button in filters.select('[value="企业项目"]'):
+            button.decompose()
         doc.main.clear()
         for item in (ridge, header, filters):
             doc.main.append(item)
@@ -92,11 +129,12 @@ def render(slug):
             section = part(src, "#" + key)
             section["data-group"] = title
             doc.main.append(section)
+        doc.main.append(part(src, ".testing-link"))
         doc.main.append(part(src, "dialog.art-viewer"))
         doc.main.append(part(src, ".chapter-pass"))
         if not doc.select_one('script[src="journal/folio.js"]'):
             doc.body.append(doc.new_tag("script", src="journal/folio.js", defer=""))
-        assert len(doc.select(".press-cover img[style]")) == 5
+        assert len(doc.select(".account-screen img")) == 5
         assert len(doc.select(".poetry-stage a")) == 9
         assert len(doc.select(".teaching li")) == 3
     if slug == "about":
@@ -119,10 +157,11 @@ def render(slug):
         assert doc.select_one(".radar-area path")["d"].startswith("M280.00,132.80")
     if slug == "contact":
         assert "写邮件给" not in doc.select_one(".direct-contact").get_text()
-    for n in doc.select("[src],[href]"):
-        url = urlsplit(n.get("href", n.get("src", "")))
-        if not url.scheme and url.path:
-            assert (book / url.path).is_file(), url.path
+    for attr in ("src", "href", "data-original"):
+        for n in doc.select("[" + attr + "]"):
+            url = urlsplit(n[attr])
+            if not url.scheme and url.path and url.path not in {s + ".html" for s in chapters}:
+                assert (book / url.path).is_file(), url.path
     html = str(doc)
     for key in ("viewBox", "textAnchor", "dominantBaseline", "preserveAspectRatio"):
         html = html.replace(" " + key.lower() + "=", " " + key + "=")
@@ -131,9 +170,16 @@ def render(slug):
 
 
 if __name__ == "__main__":
-    for file in ("trail/edition.css", "trail/stories.css", "journal/scenes.js", "journal/folio.js"):
+    for file in ("trail/edition.css", "trail/stories.css", "trail/theme.css", "trail/profile.css",
+                 "journal/field.css", "journal/field.js", "journal/scenes.js", "journal/folio.js"):
         sync(public / file, book / file)
     sync(public / "images/competition/poet.webp", book / "chapter-assets/images/competition/poet.webp")
+    # Chromium restricts external SVG masks in pages opened over file://.
+    edge = base64.b64encode((public / "trail/paper-edge.svg").read_bytes()).decode("ascii")
+    route_css = (public / "trail/chapter-route.css").read_text(encoding="utf-8")
+    (book / "trail/chapter-route.css").write_text(
+        route_css.replace("./paper-edge.svg", "data:image/svg+xml;base64," + edge), encoding="utf-8"
+    )
     css = book / "trail/folio.css"
     css.write_text((public / "trail/folio.css").read_text(encoding="utf-8").replace("../images/", "../chapter-assets/images/"), encoding="utf-8")
     pages = {slug: render(slug) for slug in chapters}

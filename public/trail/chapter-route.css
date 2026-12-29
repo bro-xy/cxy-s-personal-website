@@ -270,15 +270,7 @@ body:has(.route-chapter) #contact-methods .bg-surface.h-full {border:1px solid v
 }
 
 /* The journal continues below each painting. */
-.project-metrics {
-  position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
-  margin:20px 0 0;padding:14px 0;border-block:1px solid var(--site-line);
-}
-.project-metrics div {display:flex;flex-direction:column-reverse;align-items:flex-start;gap:5px}
-.project-metrics dt {font:400 clamp(11px,1vw,13px)/1.5 var(--site-sans);color:var(--site-muted)}
-.project-metrics dd {margin:0;font:600 clamp(19px,2.15vw,30px)/1.2 var(--site-serif);color:var(--site-ink);font-variant-numeric:tabular-nums}
-
-body:has(.route-chapter) :is(#journey,#project-testing) .glass {
+body:has(.route-chapter) #journey .glass {
   border-radius:0;border:0;border-top:1px solid var(--site-line);box-shadow:none;
   background:var(--site-sheet);backdrop-filter:none;
 }

@@ -9,17 +9,15 @@
   .supervisor-profile .supervisor-facts small {margin-left:2px}
 }
 .bio-direction strong {color:var(--site-link);font:600 clamp(15px,1.2vw,18px)/1.75 var(--site-sans);display:block;margin:10px 0 4px}
-.bio-direction a,.case-notes a,.notice-invite a {
+.bio-direction a,.case-notes a {
   display:inline-flex;align-items:center;gap:12px;color:var(--site-link);font:600 15px/1.45 var(--site-sans);
   min-height:44px;text-decoration:underline;text-underline-offset:5px;margin-top:5px
 }
-body main .notice-invite#ai-projects {margin:clamp(44px,5vw,70px) 0;padding:clamp(28px,4vw,58px) 0;border-block:1px solid var(--site-line)}
-body main .notice-invite h2 {font:var(--site-heading);color:var(--site-ink);margin:6px 0 16px}
-.notice-invite p,.case-notes p {margin:10px 0;color:var(--site-muted);font:400 clamp(15px,1.12vw,18px)/1.86 var(--site-sans);text-wrap:pretty;max-width:38em}
-body main :is(.notice-invite p:first-child,.case-name p) {
+.case-notes p {margin:10px 0;color:var(--site-muted);font:400 clamp(15px,1.12vw,18px)/1.86 var(--site-sans);text-wrap:pretty;max-width:38em}
+body main .case-name p {
   display:flex;gap:14px;align-items:center;letter-spacing:.055em;font:600 14px/1.6 var(--site-sans);color:var(--site-link);margin:0 0 12px
 }
-.notice-invite p:first-child::before,.case-name b::after {
+.case-name b::after {
   content:"";display:inline-block;width:30px;height:2px;background:var(--site-gold);rotate:-5deg
 }
 .route-chapter.project-sky::before {
@@ -92,5 +90,5 @@ case-reader dialog .case-controls {width:min(94%,640px);margin:18px auto}
   .poetry-frame img {width:145px}
 }
 @media(min-width:901px) and (max-width:1120px){
-  body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav){gap:1.8vw}
+  body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav){gap:1.5vw}
 }

@@ -69,7 +69,7 @@ body main #current-work .author-intro h2 {margin:21px 0 14px;font:600 clamp(35px
 @keyframes lift-photo {from {translate:0 5%} to {translate:0 0}}
 
 /* Section rhythm and typographic hierarchy for the interior pages. */
-body:has(.route-chapter) main :is(#journey,#internships,#honors,#skills,#video-works,#project-testing,#project-development,#wechat-operations) {
+body:has(.route-chapter) main :is(#journey,#internships,#honors,#skills,#video-works,#project-development,#wechat-operations) {
   padding-block:clamp(50px,6vw,92px)
 }
 body:has(.route-chapter) main section.relative h2.font-editorial {letter-spacing:.015em;text-wrap:balance}
@@ -80,17 +80,17 @@ body main section.relative .max-w-2xl {max-width:46rem}
 .profile-aside {border-left:3px solid var(--site-gold);margin-top:32px;padding:0 0 0 22px}
 .profile-aside strong {font:600 19px/1.6 var(--site-serif)}
 .profile-aside p {font-size:15px;line-height:1.9;color:var(--site-muted);margin:6px 0}
-body main #journey .grid,body main #project-testing .grid {column-gap:5%}
+body main #journey .grid {column-gap:5%}
 body main :is(#journey,#internships) .site-reveal .glass,
 body main #journey .site-reveal>div,body main #internships .site-reveal div.p-6 {
   background:transparent;box-shadow:none;border-radius:0;padding:23px 0 8px;border:0;border-top:1px solid var(--site-line);
   backdrop-filter:none
 }
 body main #journey :is(h3.font-display),body main #internships h3.font-display {font-size:clamp(19px,1.55vw,24px)}
-body main #journey .mt-4.flex.flex-wrap span,body main .test-report .mt-auto>span {
+body main #journey .mt-4.flex.flex-wrap span {
   background:none;color:var(--site-muted);font-size:13px;line-height:1.6;border:0;padding:0
 }
-body main :is(#journey .mt-4.flex.flex-wrap,.test-report .mt-auto) span+span::before {content:"/";margin-right:9px;color:#91a0ab}
+body main #journey .mt-4.flex.flex-wrap span+span::before {content:"/";margin-right:9px;color:#91a0ab}
 body main #internships li {line-height:1.85}
 body main #honors>.mx-auto {display:grid;grid-template-columns:31% 1fr;gap:8%;align-items:start}
 body main #honors .max-w-2xl {position:sticky;top:calc(var(--site-header) + 44px)}
@@ -118,11 +118,6 @@ body main #honors .max-w-2xl {position:sticky;top:calc(var(--site-header) + 44px
 }
 
 /* Open columns instead of tilt cards for longer case material. */
-.test-report {padding:22px 0 0;display:flex;flex-direction:column;height:100%;border-top:1px solid var(--site-ink)}
-.test-report h3 {font-size:clamp(22px,1.9vw,28px)}
-.test-report li,.test-report p {font-size:15px;line-height:1.85}
-.test-report ul li span {flex:none;margin-top:.8em}
-.test-report .project-metrics dd {font-size:clamp(24px,2.5vw,36px);color:var(--site-link)}
 /* Contact details stay visible and work independently of scripts. */
 body main #contact-methods.contact-spread {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;color:var(--site-ink);margin-top:clamp(46px,6vw,88px)}
 .contact-spread h2 {font:var(--site-heading);margin:0 0 22px}

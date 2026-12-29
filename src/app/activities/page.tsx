@@ -3,7 +3,6 @@ import Image from "next/image";
 import { createElement } from "react";
 import Script from "next/script";
 import Link from "next/link";
-import { AIProjects } from "@/components/activities/ai-projects";
 import { RidgeAmbient } from "@/components/ridge-ambient";
 import { ChapterPass } from "@/components/page-header";
 import { ActivityLog } from "@/components/activities/activity-log";
@@ -99,15 +98,13 @@ export default function ActivitiesPage() {
     <>
       <SupervisorHeader />
       <Container className="pb-20">
-        <nav className="field-shortcuts" aria-label="兼职与项目目录">
+        <nav className="field-shortcuts" aria-label="兼职与副业目录">
           <a href="#activity-log">督导记录</a>
-          <Link href="/ai">AI 项目</Link>
           <a href="#spike">编程课</a>
           <a href="#tutoring">家教</a>
           <a href="#shop">小店</a>
         </nav>
         <ActivityLog activities={recentActivities} />
-        <AIProjects />
         <section id="side-work" aria-labelledby="side-work-title">
           <h2 id="side-work-title">现场之外，我还在做这些</h2>
           <div className="story-spread">

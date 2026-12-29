@@ -58,14 +58,16 @@ export interface Project {
   link?: { label: string; href: string };
 }
 
+export interface TestingProject extends Omit<Project, "points"> {
+  question: string;
+  checks: { label: string; detail: string }[];
+}
+
 export interface ContentAccount {
   name: string;
   positioning: string;
   responsibility: string;
   image: string;
-  coverTop: number;
-  coverWidth?: number;
-  coverAlt: string;
 }
 
 export interface VideoWork {

@@ -1,4 +1,4 @@
-/* 向野而生 · 山野纪实. Shared by the five routes and the offline edition. */
+/* 向野而生 · 山野纪实. Shared by all routes and the offline edition. */
 @font-face {
   font-family:"Trail Serif";
   src:url("./trail-serif.woff2") format("woff2");
@@ -69,7 +69,7 @@ body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav) {
   display:flex;align-items:center;gap:clamp(18px,2.8vw,52px);overflow:visible;
 }
 body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav) a {
-  position:relative;display:inline-flex;align-items:center;min-height:44px;color:inherit;
+  position:relative;display:inline-flex;align-items:center;min-height:44px;color:inherit;white-space:nowrap;
   font:500 clamp(14px,1.06vw,18px)/1.5 var(--site-sans);letter-spacing:.08em;text-decoration:none;
 }
 body :is(.site-nav-desktop,.home-header .site-nav,.field-top>nav) a:not(:last-child)::after {
@@ -95,6 +95,7 @@ body :is(.site-header,.field-top) :focus-visible {outline:2px solid var(--site-s
   body :is(.wild-mobile-nav,.field-top details) summary {list-style:none;padding:10px;cursor:pointer;font-size:14px}
   body :is(.wild-mobile-links,.site-nav-mobile:not([hidden]),.field-top details nav) {
     position:absolute;z-index:1;left:auto;right:var(--site-edge);top:90%;display:grid;gap:0;min-width:11rem;
+    max-height:calc(100dvh - var(--site-header) - 16px);overflow-y:auto;box-sizing:border-box;
     padding:10px 24px;background:var(--site-paper);color:var(--site-ink);text-shadow:none;
     border:1px solid var(--site-line);border-radius:8px;box-shadow:0 12px 36px #00294936;
   }

@@ -24,7 +24,8 @@ const fieldLinks: { title: string; description: string; id: string; href?: strin
     id: "video-works",
   },
   {
-    title: "软件测试",
+    title: "测试项目",
+    href: "/testing",
     description: "在 IMS 报表里复算销量，在经销商管理平台验证订单审批、返利和核销。",
     id: "project-testing",
   },

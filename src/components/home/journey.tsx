@@ -12,7 +12,7 @@ const stops = [
 
 const works = [
   { id: "video-works", sign: "微课与影像", title: "微课与动画", note: "《茅屋为秋风所破歌》把公众号、视频和小程序串成一堂课。它和动画《赵州匠魂》都获得了全国三等奖。" },
-  { id: "project-testing", sign: "项目测试", title: "IMS 销量报表系统", note: "报表上的销量是怎么算出来的？我从原始数据算起，用 Excel 逐项核对了 50+ 项核心指标。" },
+  { id: "project-testing", sign: "测试项目", href: "/testing", title: "IMS 销量报表系统", note: "报表上的销量是怎么算出来的？我从原始数据算起，用 Excel 逐项核对了 50+ 项核心指标。" },
   { id: "project-development", sign: "小程序开发", title: "古诗词练习小程序", note: "读诗、练习、与诗人对话。这是我从策划到上线完成的微信小程序。" },
   { id: "wechat-operations", sign: "公众号运营", title: "诗行小筑", note: "把对诗词的兴趣延伸到内容运营。这里也收着我在校园和机构参与过的公众号工作。" },
 ];
@@ -49,10 +49,10 @@ export function WorkAtlas() {
       {createElement("work-map", {},
         <svg aria-hidden="true" className="atlas-line" viewBox="0 0 800 600" preserveAspectRatio="none"><path d="M260 515 C90 440 496 497 428 340 S65 340 203 205 S656 216 575 62" /></svg>,
         <nav aria-label="作品路牌" className="atlas-signs">{works.map((w,i) =>
-          <a key={w.id} className="hike-sign" data-pin={i} href={"/projects#" + w.id}><small>0{i+1}</small> {w.sign}</a>)}</nav>,
+          <a key={w.id} className="hike-sign" data-pin={i} href={w.href ?? "/projects#" + w.id}><small>0{i+1}</small> {w.sign}</a>)}</nav>,
         <div className="atlas-paper" aria-live="polite">{works.map((w,i)=>
           <article key={w.id} hidden={i!==0}><p className="atlas-leaf">作品手记　/　0{i+1}</p><h3>{w.title}</h3><p>{w.note}</p>
-          <Link href={"/projects#"+w.id}>打开作品 <span aria-hidden="true">↗</span></Link></article>)}</div>)}
+          <Link href={w.href ?? "/projects#" + w.id}>打开作品 <span aria-hidden="true">↗</span></Link></article>)}</div>)}
     </section>
   );
 }

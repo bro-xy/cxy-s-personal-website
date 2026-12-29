@@ -119,9 +119,9 @@
     deck(works) {
       const slides = works ? [
         ["茅屋为秋风所破歌","三合一微课","video-works"],
+        ["赵州匠魂","三维动画","animation"],
         ["古诗词练习","项目开发","project-development","miniapp","06-poet"],
-        ["诗行小筑","公众号运营","wechat-operations"],
-        ["IMS 销量报表系统","项目测试","project-testing"]
+        ["诗行小筑","公众号运营","wechat-operations"]
       ] : JSON.parse(this.dataset.album);
       let index = 0, startX = null;
       const stage = el("div",works?"work-stage":"album-stage");
@@ -144,16 +144,7 @@
           };
           if(s[2]==="project-development")card.append(device(this.asset("miniapp","01-home"),"古诗词练习首页"),device(this.asset(s[3],s[4]),"与诗人对话"));
           if(s[2]==="video-works")card.append(el("div","cinema-print"));
-          if(s[2]==="project-testing"){
-            const chart=el("div","chart-print");
-            chart.setAttribute("aria-hidden","true");
-            chart.append(el("b","","IMS"));
-            const bars=el("div","chart-bars");
-            for(const n of [4,7,6,9,5,8,10,7,12]){
-              const bar=el("i");bar.style.height=(n/12*100)+"%";bars.append(bar);
-            }
-            chart.append(bars);card.append(chart);
-          }
+          if(s[2]==="animation")card.append(el("div","cinema-print bridge-print"));
           if(s[2]==="wechat-operations")card.append(device(this.hasAttribute("preview")?"chapter-assets/images/wechat/shixingxiaozhu.jpg":this.asset("wechat","shixingxiaozhu"),"诗行小筑公众号"));
           card.append(caption);
         }

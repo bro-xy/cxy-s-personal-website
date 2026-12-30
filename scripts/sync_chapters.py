@@ -114,8 +114,10 @@ def render(slug):
         assert len(doc.select("#notice .case-window img")) == len(doc.select("#notice [data-slide]")) == 5
         assert len(doc.select("shift-example input")) == 2
     if slug == "activities":
-        for selector in (".field-shortcuts", "#activity-log"):
+        for selector in (".field-shortcuts", "#activity-log", "#tutoring"):
             doc.select_one(selector).replace_with(part(src, selector))
+        assert doc.select_one('#event-moon[data-year="2026"] time').get_text() == "2026.10"
+        assert len(doc.select("#tutoring .feedback-chat img")) == len(src.select("#tutoring .feedback-chat img")) > 0
         for teaser in doc.select("#ai-projects"):
             teaser.decompose()
         assert not doc.select("#activity-log .field-track, #activity-log .field-leaf[hidden]")

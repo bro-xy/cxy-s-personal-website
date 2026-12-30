@@ -16,12 +16,12 @@ export function Hero() {
       <div className="wild-copy">
         <h1 id="home-heading"><span>向野而生</span></h1>
         <p className="wild-motto">
-          <Link href="/ai#notice"><strong>AI 学习中</strong>正在做「煎职」<span aria-hidden>↗</span></Link>
+          <Link href="/ai#notice"><strong>边学 AI</strong>，边做兼职排班工具「煎职」<span aria-hidden>↗</span></Link>
         </p>
-        <p className="wild-summary">周中是软件测试实习生，周末做活动督导。<br />我也教 SPIKE 编程，做数学和计算机家教。</p>
+        <p className="wild-summary">周中是软件测试实习生，周末在活动现场带队。<br />课余教 SPIKE 编程，也做数学和计算机家教。</p>
         <div className="wild-actions">
-          <Link className="wild-enter" href="/activities"><span>{supervision.count} 项督导经历</span><span aria-hidden>→</span></Link>
-          <Link className="wild-about" href="/testing">800+ 条测试用例 <span aria-hidden>↗</span></Link>
+          <Link className="wild-enter" href="/activities"><span>督导 {supervision.count} 项活动</span><span aria-hidden>→</span></Link>
+          <Link className="wild-about" href="/testing" aria-label="查看测试项目，累计设计 800 多条测试用例">设计 800+ 条测试用例 <span aria-hidden>↗</span></Link>
         </div>
       </div>
       <div className="wild-footer">

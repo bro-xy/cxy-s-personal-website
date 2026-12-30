@@ -4,7 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
-const description = "我是陈熙雅，周中是软件测试实习生，周末做活动督导、教 SPIKE 编程，也做家教。最近在学 AI，正在做兼职报名系统「煎职」。";
+const description = "我是陈熙雅，周中在上海实习做软件测试，周末做活动督导。我也教 SPIKE 编程，辅导数学和计算机。最近边学 AI，边做兼职排班工具「煎职」。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://nshmpp.cn"),

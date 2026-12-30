@@ -19,8 +19,7 @@
       const track = this.querySelector(".field-track");
       const turns = this.querySelector(".field-turn");
       const dialog = this.querySelector("dialog");
-      const full = new Image();
-      full.draggable = false;
+      const full = document.createElement("div");
       dialog.prepend(full);
       const pages = [...this.querySelectorAll(".field-leaf")].map((page, i) => ({
         page, stop: track?.children[i], title: page.querySelector("h3").textContent,
@@ -34,9 +33,20 @@
       const display = (item, index) => {
         item.index = wrap(index, item.photos.length);
         const photo = item.photos[item.index];
-        full.alt = photo.dataset.photo || photo.querySelector("img").alt;
-        full.src = photo.dataset.original || photo.href;
-        dialog.querySelector("p").textContent = (item.title || full.alt) + "　" + (item.index+1) + " / " + item.photos.length;
+        const label = photo.dataset.photo || photo.querySelector("img").alt;
+        const chat = photo.classList.contains("feedback-chat");
+        full.classList.toggle("chat-preview",chat);
+        // Keep the excerpt together. The source conversation never ships with the site.
+        if (chat) {
+          full.replaceChildren(...Array.from(photo.querySelectorAll("img"), node => node.cloneNode()));
+        } else {
+          const image = new Image();
+          image.draggable = false;
+          image.alt = label;
+          image.src = photo.dataset.original || photo.href;
+          full.replaceChildren(image);
+        }
+        dialog.querySelector("p").textContent = (item.title || label) + "　" + (item.index+1) + " / " + item.photos.length;
         dialog.querySelectorAll("[data-backward],[data-onward]").forEach(button => {
           button.hidden = item.photos.length < 2;
         });
@@ -225,7 +235,7 @@
         }
       });
       listen(dialog,"click",e => { if (e.target === dialog) dialog.close(); });
-      listen(dialog,"close",() => { opened=null; full.removeAttribute("src"); refresh(); });
+      listen(dialog,"close",() => { opened=null; full.replaceChildren(); refresh(); });
       listen(document,"visibilitychange",refresh);
       listen(motion,"change",refresh);
       this.setAttribute("ready","");

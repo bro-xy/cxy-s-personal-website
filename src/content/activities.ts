@@ -114,7 +114,7 @@ export const activities: Activity[] = [
     shortName: "中秋艺术季",
     name: "上海小荧星中秋艺术季",
     role: "督导",
-    period: "中秋",
+    period: "2026.10",
     summary: "在舞台和候场区之间，按节目单协调小演员的出场顺序。",
     points: [
       "按节目单核对候场顺序，协调叫号、上台和退场",
@@ -257,10 +257,21 @@ export const otherWorks: OtherWork[] = [
     id: "tutoring",
     title: "家教辅导",
     description: "课余教中小学生计算机和数学。先听孩子讲一遍自己的思路，找到卡住的那一步，再一起把题拆开。",
-    feedback: "这次期中考试进步了很多，她自己也很开心",
-    photos: notePhotos("tutoring", [
-      "辅导时摊在桌上的课本和练习题", "家长发来的期中考试反馈节选",
-    ]),
+    photos: notePhotos("tutoring", ["辅导时摊在桌上的课本和练习题"]),
+    feedback: [
+      {
+        src: "/images/notes/tutoring/reply.png", height: 336,
+        alt: "家长说「谢谢哈」，我回复「没事呢。她自己挺愿意学的」",
+      },
+      {
+        src: "/images/notes/tutoring/02.webp", height: 220,
+        alt: "家长说「这次期中考试进步了很多，她自己也很开心」",
+      },
+      {
+        src: "/images/notes/tutoring/progress.png", height: 338,
+        alt: "家长说「你帮了大忙了」「之前数学都不及格，现在进步了很多」",
+      },
+    ],
   },
   {
     id: "shop",

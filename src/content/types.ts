@@ -100,6 +100,6 @@ export interface OtherWork {
   title: string;
   description: string;
   href?: string;
-  feedback?: string;
+  feedback?: { src: string; alt: string; height: number }[];
   photos?: { src: string; alt: string }[];
 }

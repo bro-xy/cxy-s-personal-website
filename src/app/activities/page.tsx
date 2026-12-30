@@ -61,7 +61,7 @@ function SupervisorHeader() {
 
 function PhotoStory({ work }: { work: OtherWork }) {
   const { id, title, description, photos, feedback, href } = work;
-  const visible = feedback ? 1 : href ? 3 : 4;
+  const visible = href ? 3 : 4;
   return (
     <article id={id} className="photo-story">
       <div className="story-copy">
@@ -73,12 +73,18 @@ function PhotoStory({ work }: { work: OtherWork }) {
       </div>
       {photos && (
         <div className="story-images">
-          {photos.map(({ src, alt }, i) => feedback && i === 1 ? (
-            <figure className="story-quote" key={src}>
-              <blockquote>“{feedback}”</blockquote>
-              <figcaption>家长反馈 <a className="story-link" href={src} data-photo={alt}>查看原话 ↗</a></figcaption>
+          {feedback && (
+            <figure className="tutor-feedback">
+              <figcaption><strong>家长反馈</strong>期中考试后的微信节选</figcaption>
+              <button className="feedback-chat" type="button" data-photo="家长反馈 · 微信节选"
+                aria-haspopup="dialog" title="放大查看家长反馈">
+                {feedback.map(({ src, height, alt }) => (
+                  <Image key={src} src={src} alt={alt} width={858} height={height} unoptimized />
+                ))}
+              </button>
             </figure>
-          ) : (
+          )}
+          {photos.map(({ src, alt }, i) => (
             <a key={src} href={src} data-photo={alt} hidden={i >= visible} aria-label={`放大 · ${alt}`}>
               {i < visible && <Image src={src} alt={alt} width={600} height={450}
                 sizes={href ? "(max-width:760px) 30vw, 190px" : "(max-width:760px) 90vw, 450px"} />}

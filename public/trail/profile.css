@@ -150,9 +150,8 @@ body main #activity-log {margin:clamp(30px,3vw,48px) 0 0}
 /* Keep the links above the hiker even on a short phone screen. */
 .trail-story .wild-motto {letter-spacing:.04em}
 .wild-motto a {display:inline-flex;align-items:center;color:white;min-height:44px;margin:-8px 0;text-decoration:none}
-.wild-motto strong {display:inline-flex;align-items:center;color:var(--site-sun);font-weight:700}
-.wild-motto strong::after {content:"";width:1.75em;height:1px;background:currentColor;margin:0 .85em}
-.wild-motto span {color:var(--site-sun);font-size:1.1em}
+.wild-motto strong {color:var(--site-sun);font-weight:700}
+.wild-motto span {color:var(--site-sun);font-size:1.1em;margin-left:.1em}
 .wild-motto a:hover,.wild-actions .wild-about:hover {text-decoration:underline;text-underline-offset:.32em}
 .trail-story .wild-summary {font-size:clamp(15px,1.28vw,22px);letter-spacing:.04em}
 .trail-story .wild-footer>span {font-size:clamp(11px,1vw,15px);letter-spacing:.06em}
@@ -164,9 +163,10 @@ body main #activity-log {margin:clamp(30px,3vw,48px) 0 0}
   .trail-story .wild-copy h1 {width:min(77vw,35.5svh)}
   .trail-story .wild-summary {font-size:clamp(13px,min(4.02vw,2.15svh),20px);line-height:1.72;letter-spacing:.01em;margin-top:1.3svh}
   .trail-story .wild-motto {font-size:clamp(14px,min(4.1vw,2.3svh),20px);margin-top:1.55svh}
-  .trail-story .wild-actions {margin-top:2svh;gap:clamp(13px,4.5vw,24px)}
+  .trail-story .wild-actions {margin-top:2svh;gap:clamp(10px,3.5vw,24px)}
   .trail-story .wild-actions a {font-size:clamp(13px,3.6vw,16px)}
-  .trail-story .wild-actions .wild-enter {letter-spacing:.05em;padding:0 1.16em}
+  .trail-story .wild-actions .wild-enter {letter-spacing:.035em;padding:0 1em;gap:.6em}
+  .trail-story .wild-actions .wild-about {gap:.24em}
 }
 @media(max-height:780px) and (max-aspect-ratio:1/1) {
   .trail-story .wild-cover .wild-copy {top:11.8%}
@@ -178,6 +178,17 @@ body main #activity-log {margin:clamp(30px,3vw,48px) 0 0}
 @media(max-height:600px) and (max-aspect-ratio:1/1) {
   .trail-story .wild-cover .wild-copy h1 {width:min(60vw,31svh)}
   .trail-story .wild-actions .wild-enter {height:44px}
+}
+@media(max-width:350px) {
+  .trail-story .wild-actions {gap:10px}
+  .trail-story .wild-actions .wild-enter {padding-inline:1.05em}
+  .trail-story .wild-enter span:last-child {display:none}
+}
+@media(orientation:landscape) {
+  .trail-story .wild-copy::before {
+    content:"";position:absolute;pointer-events:none;inset:20% -30% -36%;z-index:-1;
+    background:radial-gradient(ellipse closest-side at 50% 58%,#00264d94 16%,#00264d66 56%,transparent);
+  }
 }
 @media(max-height:500px) and (orientation:landscape) {
   .trail-story .wild-summary {font-size:13px}

@@ -2,7 +2,9 @@
 
 这是陈熙雅的个人网站。首页保留山行和生活照片，首屏介绍 AI 学习、周中软件测试实习、周末活动督导、SPIKE 教学与家教。三个入口分别直达「煎职」、督导经历和测试项目。访客可以先认识她，再了解软件开发、项目交付、测试、内容运营、活动和店铺经营经历。
 
-公开入口为 [nshmpp.cn](http://nshmpp.cn/)。源码和开发历史集中在 [GitHub 仓库](https://github.com/bro-xy/cxy-s-personal-website)。本说明对应仓库版本，线上发布进度见[需求变更文档](REQUIREMENTS-CHANGELOG.md)。
+自 2026 年 12 月 30 日起，本说明对应 [visual 分支](https://github.com/bro-xy/cxy-s-personal-website/tree/visual)的「向野而生」。[官网](http://nshmpp.cn/)使用[简约版](https://github.com/bro-xy/cxy-s-personal-website/tree/minimal)。两版分别维护，仓库截图与发布状态见各自的 README。
+
+本地「向野而生（视觉效果版）」为本站唯一维护目录。以前的独立 HTML 预览已归档，下文涉及离线版的步骤仅供恢复旧预览时参考。日常工作直接在本目录开发、构建和测试，发布情况见[需求变更文档](REQUIREMENTS-CHANGELOG.md)。
 
 ## 视觉与排版
 

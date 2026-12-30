@@ -1,152 +1,46 @@
-# 陈熙雅 · 个人作品站
+# 向野而生 · 陈熙雅的个人网站
 
-陈熙雅的个人作品站，展示项目管理、功能测试、独立开发、内容运营、活动统筹和副业实践。
+[切换到简约版](https://github.com/bro-xy/cxy-s-personal-website/tree/minimal) · [手机首页截图](docs/screenshots/home-390.jpg) · [系统说明](docs/SYSTEM.md) · [更新记录](docs/REQUIREMENTS-CHANGELOG.md)
 
-- [系统说明书](docs/SYSTEM.md)记录网站结构、内容入口和维护方式。
-- [需求变更文档](docs/REQUIREMENTS-CHANGELOG.md)记录每轮需求、改动、验证和发布状态。
+沿着一条山路，走过我的学习、工作和周末。首页从雪山前的徒步者开始，向下滚动可以走过六站，翻看生活照片，再从作品地图进入感兴趣的页面。也可以直接使用顶部导航。
 
-## 技术栈
+![向野而生首页，背包徒步者走在山间小径上](docs/screenshots/home-1440.jpg)
 
-| 类别 | 技术 |
-|------|------|
-| 框架 | Next.js 16 (App Router) |
-| 语言 | TypeScript 5 |
-| 样式 | Tailwind CSS v4 |
-| 动画 | Framer Motion |
-| 图标 | Lucide React |
-| 字体 | Sora · Noto Sans SC · Geist Mono (next/font) |
-| 构建 | Standalone 自包含输出 |
+## 七个页面
 
-## 项目结构
+| 页面 | 可以看到什么 |
+| --- | --- |
+| 首页 `/` | 山景封面、滚动山行、生活相册、作品地图 |
+| 关于我 `/about` | 教育背景、实习经历、荣誉与技能 |
+| 测试项目 `/testing` | IMS 销量复算、经销商平台审批和权限验证 |
+| AI 项目 `/ai` | 「煎职」试选班次、测试工作台、研学护照、AI 诗人对话 |
+| 作品集 `/projects` | 获奖微课与动画、古诗词小程序和公众号 |
+| 兼职与副业 `/activities` | 按年份和类别查看督导现场，了解编程教学、家教和相框小店 |
+| 联系我 `/contact` | 电子名片、项目管理与软件测试两份简历 |
 
-```
-src/
-├── app/                    # 页面路由 (App Router)
-│   ├── page.tsx            # 首页
-│   ├── about/page.tsx     # 关于我
-│   ├── projects/page.tsx   # 项目与作品
-│   ├── activities/page.tsx # 兼职活动
-│   ├── contact/page.tsx    # 联系我
-│   ├── layout.tsx          # 根布局 (字体 / SEO / 全局组件)
-│   ├── globals.css         # 全局样式 + 设计令牌
-│   ├── robots.ts            # robots.txt 生成
-│   └── sitemap.ts          # sitemap.xml 生成
-├── components/
-│   ├── home/               # 首页组件 (Hero / 生活图集 / 快捷入口)
-│   ├── about/              # 关于页组件 (介绍 / 技能雷达图 / 荣誉 / 成长路径)
-│   ├── projects/           # 项目组件 (独立项目 / 企业项目 / 内容运营)
-│   ├── activities/         # 活动组件 (年份筛选 / 照片轮播)
-│   ├── contact/            # 联系页组件 (vCard 下载)
-│   ├── ui/                 # 基础 UI 组件 (Badge / Button / Card / Reveal / Section)
-│   ├── navbar.tsx          # 导航栏
-│   ├── footer.tsx          # 页脚
-│   └── background.tsx      # 滚动网格背景
-├── content/               # 内容数据层 (集中管理所有页面文案)
-│   ├── site.ts             # 站点信息 / 导航 / 联系方式 / Hero 文案
-│   ├── about.ts            # 个人介绍 / 技能 / 荣誉 / 成长路径
-│   ├── projects.ts         # 项目列表 / 小程序 / 公众号
-│   ├── activities.ts       # 兼职活动 / 其他兼职
-│   ├── types.ts            # TypeScript 类型定义
-│   └── index.ts            # 统一导出
-└── lib/
-    ├── utils.ts            # cn() 类名合并工具
-    └── vcard.ts            # vCard 名片文件生成
+## 在「煎职」里试选一天
 
-public/                     # 静态资源
-├── images/                 # 图片 (头像 / 活动 / 小程序截图 / 公众号)
-├── resume/                 # PDF 简历
-└── videos/                 # 演示视频
-```
+在 AI 项目页勾选班次，可以看到选择变化。演示使用模拟数据，选班不会提交报名。项目原型和研学护照的网页预览均标明了开发阶段。
 
-## 本地开发
+![AI 项目页的山谷封面和煎职原型](docs/screenshots/ai-1440.jpg)
 
-### 环境要求
+## 视觉和交互
 
-- Node.js >= 20.9.0
-- npm 10+ (或 pnpm / yarn)
+山景封面为横屏和竖屏分别构图。点击右下角的暂停按钮可以停下动画。山行路线支持选站，返回首页后可以继续浏览。墨蓝、暖纸白与日光黄的实际用法见[视觉参考](docs/STYLE.html)。
 
-### 安装与运行
+本分支独立维护。截图来自本地构建，桌面为 1440 × 900，手机为 390 × 844。[官网](http://nshmpp.cn/)目前使用简约版。
+
+## 在本机查看
+
+两个版本可以同时运行。安装 Node.js 20.9 或以上版本，在本分支的项目根目录执行以下命令。
 
 ```bash
-# 安装依赖
-npm install
-
-# 启动开发服务器
-npm run dev
+npm ci
+npm run dev -- --port 3001
 ```
 
-浏览器访问 [http://localhost:3000](http://localhost:3000)
+打开 [localhost:3001](http://localhost:3001/)。修改前用 `git branch --show-current` 确认当前分支是 `visual`。
 
-### 环境变量
+项目使用 Next.js 16、React、TypeScript 和 Tailwind CSS。用 `npm run lint` 检查代码，`npm run build` 生成生产版本。发布前把 `NEXT_PUBLIC_SITE_URL` 设为实际域名。使用 standalone 部署时，将 `public` 和 `.next/static` 复制到 `.next/standalone` 下的相应相对位置，再运行 `node .next/standalone/server.js`。详见[部署说明](DEPLOY.md)。
 
-复制 `.env.example` 为 `.env.local`：
-
-```bash
-# 可选：生产站点 URL（用于 sitemap.xml / robots.txt 生成正确的绝对路径）
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
-
-### 构建与生产预览
-
-```bash
-# 构建生产版本
-npm run build
-
-# 本地启动生产服务器 (端口 3000)
-npm run start
-
-# 代码检查
-npm run lint
-```
-
-## 内容修改指南
-
-日常更新的主要文案集中在 `src/content/` 目录：
-
-| 文件 | 控制内容 |
-|------|----------|
-| `site.ts` | 站点名称、导航菜单、联系方式、首页文案、生活照、简历下载选项 |
-| `about.ts` | 个人介绍（支持富文本加粗/加大）、技能雷达图数据、荣誉列表、成长路径 |
-| `projects.ts` | 视频作品、企业项目、独立开发小程序、公众号运营列表 |
-| `activities.ts` | 兼职记录、活动照片、其他副业经历 |
-
-### 添加新活动
-
-在 `src/content/activities.ts` 的 `activities` 数组中新增条目：
-
-```ts
-{
-  slug: "event-slug",
-  name: "活动名称",
-  role: "督导",
-  period: "2026.08",
-  sortDate: "2026-08-16",
-  summary: "一句话概述",
-  points: ["要点一", "要点二"],
-  photos: ["/images/activities/event-slug/01.jpg"],
-}
-```
-
-照片放在 `public/images/activities/<slug>/`，也可以用空数组提交一条文字记录。页面会自动按日期倒序排列并更新年份筛选，首页会展示最新一条。`sortDate` 可选。只知道年份或月份时，填写 `period` 即可。同月有多场活动时，可以用 `sortDate` 指定具体日期。
-
-## 设计系统
-
-页面以暖纸色为底，用深绿和陶土色做强调。首页用旅行照做相册式构图。配色在 `globals.css`，首页、兼职页和简历区样式在 `personal.css`。
-
-- **颜色**：`--color-primary`（深绿）、`--color-accent`（陶土色）、`--color-background`（暖纸色）
-- **字体**：Sora（标题）、Noto Sans SC（正文）、Geist Mono（等宽 / 标签）
-- **动效**：Framer Motion 滚动渐入 + `prefers-reduced-motion` 降级
-- **响应式**：移动优先，断点 `sm:640px` → `md:768px` → `lg:1024px`
-
-## SEO 优化
-
-- 自动生成 `sitemap.xml` 和 `robots.txt`
-- Open Graph 元数据
-- 语义化 HTML + 无障碍 aria 标签
-- 图片自动优化 (AVIF / WebP)
-
-## 部署
-
-项目已配置 `output: "standalone"` 自包含构建，适合部署到自有服务器。
-
-详细部署教程见 [DEPLOY.md](./DEPLOY.md)。
+路线数据在 [trail.ts](src/content/trail.ts)，山行动画在 [public/trail](public/trail)，内页交互在 [public/journal](public/journal)。历史离线预览已归档，运行本分支不依赖它。

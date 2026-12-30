@@ -1,150 +1,50 @@
-# 陈熙雅 · 个人作品站
+# 陈熙雅的个人网站 · 简约版
 
-> 技术有底色 · 做事有章法 · 落地有结果
+[官网](http://nshmpp.cn/) · [切换到「向野而生」](https://github.com/bro-xy/cxy-s-personal-website/tree/visual) · [手机首页截图](docs/screenshots/home-390.jpg)
 
-软件工程应届生陈熙雅的个人作品集网站，展示项目管理、功能测试、活动统筹、独立开发与内容运营的实战经历。
+周中我做软件测试，周末在活动现场带队。这个版本把经历分成五页，方便想了解我的人从首页直接找到项目、现场照片和简历。
 
-## 技术栈
+![简约版首页，左侧是自我介绍，右侧是证件照](docs/screenshots/home-1440.jpg)
 
-| 类别 | 技术 |
-|------|------|
-| 框架 | Next.js 16 (App Router) |
-| 语言 | TypeScript 5 |
-| 样式 | Tailwind CSS v4 |
-| 动画 | Framer Motion |
-| 图标 | Lucide React |
-| 字体 | Sora · Noto Sans SC · Geist Mono (next/font) |
-| 构建 | Standalone 自包含输出 |
+## 从哪里开始看
 
-## 项目结构
+| 页面 | 内容 | 维护入口 |
+| --- | --- | --- |
+| 首页 `/` | 自我介绍、快速入口、小程序与生活照 | [站点信息](src/content/site.ts) |
+| 关于我 `/about` | 个人介绍、成长经历、荣誉、技能 | [个人资料](src/content/about.ts) |
+| 项目与作品 `/projects` | 两个企业系统、古诗词小程序、五个公众号、AI 项目和竞赛作品 | [项目资料](src/content/projects.ts) |
+| 兼职活动 `/activities` | 16 项督导经历、SPIKE 编程课、家教与采购实践 | [活动资料](src/content/activities.ts) |
+| 联系我 `/contact` | 联系渠道、电子名片、简历下载 | [联系页面](src/app/contact/page.tsx) |
 
-```
-src/
-├── app/                    # 页面路由 (App Router)
-│   ├── page.tsx            # 首页
-│   ├── about/page.tsx     # 关于我
-│   ├── projects/page.tsx   # 项目与作品
-│   ├── activities/page.tsx # 兼职活动
-│   ├── contact/page.tsx    # 联系我
-│   ├── layout.tsx          # 根布局 (字体 / SEO / 全局组件)
-│   ├── globals.css         # 全局样式 + 设计令牌
-│   ├── robots.ts            # robots.txt 生成
-│   └── sitemap.ts          # sitemap.xml 生成
-├── components/
-│   ├── home/               # 首页组件 (Hero / 生活图集 / 快捷入口)
-│   ├── about/              # 关于页组件 (介绍 / 技能雷达图 / 荣誉 / 成长路径)
-│   ├── projects/           # 项目组件 (独立项目 / 企业项目 / 内容运营)
-│   ├── activities/         # 活动组件 (自动轮播卡片)
-│   ├── contact/            # 联系页组件 (vCard 下载)
-│   ├── ui/                 # 基础 UI 组件 (Badge / Button / Card / Reveal / Section)
-│   ├── navbar.tsx          # 导航栏
-│   ├── footer.tsx          # 页脚
-│   └── background.tsx      # 全局背景效果
-├── content/               # 内容数据层 (集中管理所有页面文案)
-│   ├── site.ts             # 站点信息 / 导航 / 联系方式 / Hero 文案
-│   ├── about.ts            # 个人介绍 / 技能 / 荣誉 / 成长路径
-│   ├── projects.ts         # 项目列表 / 小程序 / 公众号
-│   ├── activities.ts       # 兼职活动 / 其他兼职
-│   ├── types.ts            # TypeScript 类型定义
-│   └── index.ts            # 统一导出
-└── lib/
-    ├── utils.ts            # cn() 类名合并工具
-    └── vcard.ts            # vCard 名片文件生成
+## 从现场问题到项目原型
 
-public/                     # 静态资源
-├── images/                 # 图片 (头像 / 活动 / 小程序截图 / 公众号)
-├── resume/                 # PDF 简历
-└── videos/                 # 演示视频
-```
+兼职群里一条消息招好几天，只有一天有空怎么报？「煎职」把通告拆成可选择的班次。测试工作台用采购审批演示如何检查需求边界。《星际寻梦》展示上海天文馆互动研学护照的开发预览。页面中的界面图可以点开看大图。
 
-## 本地开发
+![煎职、AI 辅助测试工作台和研学护照的界面与项目介绍](docs/screenshots/ai-1440.jpg)
 
-### 环境要求
+## 两部获奖作品
 
-- Node.js >= 18.18.0 (推荐 20 LTS)
-- npm 10+ (或 pnpm / yarn)
+和两位队友一起完成的[水墨微课《茅屋为秋风所破歌》](https://www.bilibili.com/video/BV1xS1izyEyQ/)和[三维动画《赵州匠魂》](https://www.bilibili.com/video/BV1g61izDE8Y/)都获得了 2026 年中国大学生计算机设计大赛全国三等奖，微课另获上海市一等奖。
 
-### 安装与运行
+![两部竞赛作品的封面、获奖记录和观看入口](docs/screenshots/awards-1440.jpg)
+
+## 版本记录
+
+2026 年 12 月 30 日，以服务器下载版为基础补充内容。保留「关于我」原有的照片、四段介绍、自我评价与重点字重。两个企业项目分别补充 300+ 和 500+ 条测试用例的工作经历。活动从 8 项补到 16 项，跨月项目只计一次。手机首页将生活相册的横向溢出限制在相册内。
+
+截图来自本地构建，桌面为 1440 × 900，手机为 390 × 844。官网仍运行此前发布的简约版。
+
+## 在本机查看
+
+两个版本可以同时运行。安装 Node.js 20.9 或以上版本，在本分支的项目根目录执行以下命令。
 
 ```bash
-# 安装依赖
-npm install
-
-# 启动开发服务器
-npm run dev
+npm ci
+npm run dev -- --port 3000
 ```
 
-浏览器访问 [http://localhost:3000](http://localhost:3000)
+打开 [localhost:3000](http://localhost:3000/)。修改前用 `git branch --show-current` 确认当前分支是 `minimal`。
 
-### 环境变量
+项目使用 Next.js 16、React、TypeScript 和 Tailwind CSS。用 `npm run lint` 检查代码，`npm run build` 生成生产版本。发布前把 `NEXT_PUBLIC_SITE_URL` 设为实际域名。使用 standalone 部署时，将 `public` 和 `.next/static` 复制到 `.next/standalone` 下的相应相对位置，再运行 `node .next/standalone/server.js`。详见[部署说明](DEPLOY.md)。
 
-复制 `.env.example` 为 `.env.local`：
-
-```bash
-# 可选：生产站点 URL（用于 sitemap.xml / robots.txt 生成正确的绝对路径）
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
-
-### 构建与生产预览
-
-```bash
-# 构建生产版本
-npm run build
-
-# 本地启动生产服务器 (端口 3000)
-npm run start
-
-# 代码检查
-npm run lint
-```
-
-## 内容修改指南
-
-所有页面文案集中在 `src/content/` 目录，修改后无需改动组件代码：
-
-| 文件 | 控制内容 |
-|------|----------|
-| `site.ts` | 站点名称、导航菜单、联系方式、首页 Hero 文案、生活照 |
-| `about.ts` | 个人介绍（支持富文本加粗/加大）、技能雷达图数据、荣誉列表、成长路径 |
-| `projects.ts` | 企业项目、独立开发小程序、公众号运营列表 |
-| `activities.ts` | 兼职活动（含照片轮播）、其他兼职经历 |
-
-### 添加新活动
-
-在 `src/content/activities.ts` 的 `activities` 数组中新增条目：
-
-```ts
-{
-  slug: "event-slug",
-  name: "活动名称",
-  role: "督导",
-  period: "2026.08",
-  summary: "一句话概述",
-  points: ["要点一", "要点二"],
-  photos: ["/images/activities/event-slug/01.jpg"],
-}
-```
-
-照片放在 `public/images/activities/<slug>/` 目录下，命名 `01.jpg`、`02.jpg`...
-
-## 设计系统
-
-采用 Apple 风格的黑白灰单色调设计系统，通过 CSS 变量（设计令牌）统一管理：
-
-- **颜色**：`--color-foreground`（近黑）、`--color-muted`（灰）、`--color-dim`（浅灰）、`--color-surface`（卡片白）
-- **字体**：Sora（标题）、Noto Sans SC（正文）、Geist Mono（等宽 / 标签）
-- **动效**：Framer Motion 滚动渐入 + `prefers-reduced-motion` 降级
-- **响应式**：移动优先，断点 `sm:640px` → `md:768px` → `lg:1024px`
-
-## SEO 优化
-
-- 自动生成 `sitemap.xml` 和 `robots.txt`
-- Open Graph 元数据
-- 语义化 HTML + 无障碍 aria 标签
-- 图片自动优化 (AVIF / WebP)
-
-## 部署
-
-项目已配置 `output: "standalone"` 自包含构建，适合部署到自有服务器。
-
-详细部署教程见 [DEPLOY.md](./DEPLOY.md)。
+简约版沿用 Sora、Noto Sans SC 和 Geist Mono。首次构建需要能访问 Google Fonts。更新个人介绍时，用 `intro` 中的 `bold` 和 `large` 标记强调内容。新增活动时，在 `public/images/activities/<slug>/` 按顺序放入照片，并填写对应的文件格式和张数。

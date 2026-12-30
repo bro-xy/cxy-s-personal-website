@@ -8,13 +8,13 @@ const entries = [
   {
     index: "02",
     title: "项目与作品",
-    desc: "企业项目 · 独立开发 · 运营",
+    desc: "测试 · AI 项目 · 获奖作品",
     href: "/projects",
   },
   {
     index: "03",
     title: "兼职活动",
-    desc: "大型活动 · 现场统筹",
+    desc: "现场督导 · 编程教学 · 家教",
     href: "/activities",
   },
   { index: "04", title: "联系我", desc: "期待与你的合作机会", href: "/contact" },

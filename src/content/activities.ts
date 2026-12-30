@@ -1,13 +1,109 @@
 import type { Activity, OtherWork } from "./types";
 
 /** 生成活动照片路径 */
-const photos = (slug: string, count: number) =>
+const photos = (slug: string, count: number, extension = "jpg") =>
   Array.from(
     { length: count },
-    (_, i) => `/images/activities/${slug}/${String(i + 1).padStart(2, "0")}.jpg`,
+    (_, i) => `/images/activities/${slug}/${String(i + 1).padStart(2, "0")}.${extension}`,
   );
 
 export const activities: Activity[] = [
+  {
+    slug: "ep-power",
+    name: "EP 电力展 · 海康威视与曜视爱谱展台",
+    role: "督导",
+    period: "2026.12",
+    summary: "在上海新国际博览中心，协调展台接待、参观引导和产品演示。",
+    points: [
+      "开馆前确认人员到岗，核对接待台、智能巡视展区和机器人展区的分工",
+      "根据展台客流安排引导，及时把有产品咨询需求的观众交接给讲解人员",
+    ],
+    photos: photos("ep-power", 5, "webp"),
+  },
+  {
+    slug: "winter-gala",
+    name: "小荧星冬季少儿艺术盛典",
+    role: "督导",
+    period: "2026.12",
+    summary: "从大厅集合到舞台谢幕，协调小演员分组、候场和合影。",
+    points: [
+      "按节目顺序组织各组小演员集合，与带队老师确认人数和候场位置",
+      "衔接舞台与大厅合影区，引导各组依次拍照、离场",
+    ],
+    photos: photos("winter-gala", 6, "webp"),
+  },
+  {
+    slug: "runway",
+    name: "梦笙文化·空中云端时装周品牌发布大秀",
+    role: "督导",
+    period: "2026.11",
+    summary: "在候场区和秀场之间，协调童装走秀的彩排与出场。",
+    points: [
+      "彩排时按品牌核对小模特的出场顺序和站位，带队熟悉上下场路线",
+      "根据台上进度通知下一组候场，协调工作人员引导观众和退场队伍分流",
+    ],
+    photos: photos("runway", 6, "webp"),
+  },
+  {
+    slug: "glc",
+    name: "梅赛德斯-奔驰 GLC / GLE 户外车展",
+    role: "督导",
+    period: "2026.10",
+    summary: "在广富林车展安排人员分工，和销售老师对接试驾邀请与现场引导。",
+    points: [
+      "安排各岗位的工作，确认人员到岗，协调现场秩序与岗位衔接",
+      "与销售老师确认试驾安排，邀请有意向的观众试驾并做好现场引导",
+    ],
+    photos: photos("glc", 7, "webp"),
+  },
+  {
+    slug: "run",
+    name: "上海数据集团健康跑",
+    role: "督导",
+    period: "2026.10",
+    summary: "沿途检查路线标识，和各点位的同事一起组织起跑与完赛分流。",
+    points: [
+      "赛前检查起点拱门、围挡和路线标识，安排沿线人员驻点",
+      "协调选手集结与出发，完赛时引导选手分流",
+    ],
+    photos: photos("run", 3, "webp"),
+  },
+  {
+    slug: "moon",
+    name: "上海小荧星中秋艺术季",
+    role: "督导",
+    period: "2026.10",
+    summary: "在舞台和候场区之间，按节目单协调小演员的出场顺序。",
+    points: [
+      "按节目单核对候场顺序，协调叫号、上台和退场",
+      "安排家长与观众入座，演出结束后组织颁奖合影",
+    ],
+    photos: photos("moon", 5, "webp"),
+  },
+  {
+    slug: "launch",
+    name: "萌象品牌发布会暨全国首家展厅开幕仪式",
+    role: "督导",
+    period: "2026.09",
+    summary: "从嘉宾入座到展厅参观，协调发布会各环节的人员和时间。",
+    points: [
+      "按流程表核对舞台、嘉宾席和展厅布置，安排接待人员到岗",
+      "协调嘉宾入场、开幕仪式与展厅参观，提醒各岗位提前就位",
+    ],
+    photos: photos("launch", 4, "webp"),
+  },
+  {
+    slug: "factory",
+    name: "纳福希智能工厂落成仪式",
+    role: "督导",
+    period: "2026.09",
+    summary: "在厂区门前和仪式现场之间，协调来宾签到、合影与入座。",
+    points: [
+      "检查签到区、合影区和户外会场的布置，确认各处的引导位置",
+      "协调礼仪接待和来宾入座，按仪式进度调度现场人员",
+    ],
+    photos: photos("factory", 5, "webp"),
+  },
   {
     slug: "benz-testdrive",
     name: "上海奔驰纯电 GLC 产品体验活动",
@@ -35,7 +131,7 @@ export const activities: Activity[] = [
   {
     slug: "study-tour",
     name: "研学课程活动",
-    role: "研学指导老师",
+    role: "督导",
     period: "2026.01",
     summary: "负责研学课程与活动的组织策划与现场执行。",
     points: [
@@ -47,7 +143,7 @@ export const activities: Activity[] = [
   {
     slug: "smg-camping",
     name: "SMG 青年城市露营交友活动",
-    role: "活动执行",
+    role: "督导",
     period: "2025.10",
     summary: "参与现场统筹、嘉宾对接与氛围引导。",
     points: [
@@ -59,7 +155,7 @@ export const activities: Activity[] = [
   {
     slug: "love-festival",
     name: "虹口青年爱情节",
-    role: "活动执行",
+    role: "督导",
     period: "2025.09",
     summary: "负责现场秩序维护与氛围引导，保障活动流程顺畅推进。",
     points: [
@@ -83,7 +179,7 @@ export const activities: Activity[] = [
   {
     slug: "community-festival",
     name: "上海西郊闲人社区节",
-    role: "活动执行",
+    role: "督导",
     period: "2025",
     summary: "协助现场统筹与秩序维护，完成物料管理与嘉宾对接。",
     points: [
@@ -95,7 +191,7 @@ export const activities: Activity[] = [
   {
     slug: "marathon",
     name: "上海马拉松",
-    role: "活动执行",
+    role: "督导",
     period: "2024.12",
     summary: "参与大型赛事现场执行，负责物资分发、秩序维护与氛围引导。",
     points: [
@@ -107,6 +203,11 @@ export const activities: Activity[] = [
 ];
 
 export const otherWorks: OtherWork[] = [
+  {
+    title: "SPIKE 编程课",
+    description:
+      "我带孩子们用积木搭模型，再写程序让它动起来。运行前先猜一猜模型会怎么走，跑完再一起找出和预想不同的那一步。",
+  },
   {
     title: "家教辅导",
     description:

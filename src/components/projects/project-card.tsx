@@ -61,7 +61,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.name}
         </h3>
         <p className="relative mt-1 text-sm text-primary-bright">
-          {project.role}
+          <strong>{project.role}</strong>
         </p>
 
         <p className="relative mt-4 text-sm leading-relaxed text-muted">

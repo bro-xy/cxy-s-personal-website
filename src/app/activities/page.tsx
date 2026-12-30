@@ -25,7 +25,7 @@ export default function ActivitiesPage() {
         eyebrow="活动统筹经历"
         index="01"
         title="从奔驰到马拉松，在真实场景中打磨执行力"
-        description="8 场大型活动，覆盖品牌体验、体育赛事、社群运营与文化教育，从现场执行到活动督导，在不同规模、不同受众的实战中积累统筹协调与临场应变能力。"
+        description={`我在上海参与了 ${activities.length} 项活动，涵盖品牌展会、发布庆典、体育赛事和文娱研学。车展要协调试驾，比赛要守住每个点位，演出要让孩子们按时上台。`}
       >
         <div className="grid gap-5 md:grid-cols-2">
           {activities.map((activity, i) => (
